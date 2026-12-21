@@ -1,0 +1,41 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 30; 30; 30
+    Fixed Frame: world
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid (0.1 m)
+      Cell Size: 0.1
+      Plane Cell Count: 30
+      Color: 90; 90; 90
+      Enabled: true
+    - Class: rviz_default_plugins/Path
+      Name: drone4 planned
+      Topic: {Value: /viz/drone4/plan}
+      Color: 240; 240; 240
+      Line Style: Lines
+      Enabled: true
+    - Class: rviz_default_plugins/Path
+      Name: Flown (camera)
+      Topic: {Value: /viz/drone4/flown}
+      Color: 60; 220; 90
+      Line Style: Billboards
+      Line Width: 0.008
+      Enabled: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Drone (green) / reference (red)
+      Topic: {Value: /viz/drone4/markers}
+      Enabled: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 2.6
+      Focal Point: {X: 0.0, Y: -0.06, Z: 0.6}
+      Pitch: 0.75
+      Yaw: 4.2
+      Name: Current View

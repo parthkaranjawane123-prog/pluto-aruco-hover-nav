@@ -1,0 +1,82 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Property Tree Widget:
+      Expanded: ~
+    Help Height: 0
+    Tree Height: 300
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Ground grid 0.2 m
+      Enabled: true
+      Reference Frame: swarm
+      Cell Size: 0.2
+      Plane Cell Count: 16
+      Line Style:
+        Line Width: 0.03
+        Value: Lines
+      Color: 160; 160; 164
+      Alpha: 0.4
+      Plane: XY
+      Offset: {X: 0, Y: 0, Z: 0}
+    - Class: rviz_default_plugins/Grid
+      Name: Height grid 0.1 m (XZ)
+      Enabled: true
+      Reference Frame: swarm
+      Cell Size: 0.1
+      Plane Cell Count: 32
+      Line Style:
+        Line Width: 0.03
+        Value: Lines
+      Color: 120; 120; 140
+      Alpha: 0.25
+      Plane: XZ
+      Offset: {X: 0, Y: 0.95, Z: 0}
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Swarm commanded (white) vs followed (colour)
+      Enabled: true
+      Topic:
+        Value: /swarm/viz
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+      Namespaces: ~
+    - Class: rviz_default_plugins/Axes
+      Name: swarm frame (x = camera x, y = -camera y, z = height)
+      Enabled: true
+      Reference Frame: swarm
+      Length: 0.2
+      Radius: 0.01
+  Enabled: true
+  Global Options:
+    Background Color: 30; 30; 36
+    Fixed Frame: swarm
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Side view
+      Distance: 4.2
+      Focal Point: {X: 0, Y: 0.3, Z: 1.0}
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05
+      Near Clip Distance: 0.01
+      Pitch: 0.35
+      Yaw: 4.71
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz)
+    Saved: ~
+Window Geometry:
+  Height: 900
+  Width: 1400
+  Hide Left Dock: false
+  Displays:
+    collapsed: false

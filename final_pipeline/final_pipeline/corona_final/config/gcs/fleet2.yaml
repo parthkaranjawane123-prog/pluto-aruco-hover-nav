@@ -1,0 +1,83 @@
+
+gcs:
+  router_ip: 127.0.0.1
+  ssid: Gazebo_SITL
+  bridge_key: pluto-bridge
+
+  ping:
+    enabled: false
+    interval_s: 2.0
+
+  estop:
+    enabled: false
+    topic: /gcs/emergency_stop
+    msg_type: std_msgs/msg/String
+
+
+
+drones:
+  - id: 1
+    name: Pluto 1
+    ip: 127.0.0.1
+    control_state_topic: /pluto/imu
+    tag_id: 0
+    pose_index: 0
+    color: "#4cc9f0"
+
+  - id: 2
+    name: Pluto 2
+    ip: 127.0.0.102
+    control_state_topic: /Pluto_2/drone/control_state
+    tag_id: 1
+    pose_index: 1
+    color: "#a78bfa"
+
+  - id: 3
+    name: Pluto 3
+    ip: 127.0.0.103
+    control_state_topic: /Pluto_3/drone/control_state
+    tag_id: 2
+    pose_index: 2
+    color: "#f472b6"
+
+  - id: 4
+    name: Pluto 4
+    ip: 127.0.0.104
+    control_state_topic: /Pluto_4/drone/control_state
+    tag_id: 3
+    pose_index: 3
+    color: "#e3c9a0"
+
+
+ros:
+  domain_id: null
+
+  control_state:
+    
+    msg_type: sensor_msgs/msg/Imu
+
+    fields:
+      armed: null
+      flying: null
+      mode: null
+      failsafe: null
+      battery: null
+      battery_unit: volts
+
+      target_x: null
+      target_y: null
+      target_z: null
+
+      error_x: null
+      error_y: null
+      error_z: null
+
+      roll: null
+      pitch: null
+      yaw: null
+
+    target_scale: 1.0
+
+  mission:
+    topic: /gcs/mission
+    msg_type: std_msgs/msg/String

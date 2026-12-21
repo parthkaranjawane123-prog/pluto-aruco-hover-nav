@@ -1,0 +1,28 @@
+
+battery:
+  full_v: 4.2          
+  empty_v: 3.3
+  low_pct: 35          
+  critical_pct: 15     
+
+link:                  
+  weak_after_s: 0.6
+  lost_after_s: 2.0
+  weak_latency_ms: 80  
+  weak_rssi_dbm: -75
+  startup_grace_s: 8   
+  
+camera:
+  pose_timeout_s: 1.0        
+  recovered_banner_s: 8      
+
+tracking:
+  deviation_warn_m: 0.35     
+  deviation_hold_s: 1.5
+
+collision:
+  warn_m: 0.50
+  critical_m: 0.30
+
+video:
+  stale_after_s: 2.0

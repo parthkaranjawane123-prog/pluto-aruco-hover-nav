@@ -1,0 +1,24 @@
+[INFO] [1796328281.869707123] [elq_sitl_link_drone1]: drone1: sim drone pluto_1, firmware 127.0.0.1:2323, firmware x/y law, 23 params from sim/sim2real/real_config/params_0441.yaml
+[INFO] [1796328289.092121575] [elq_sitl_link_drone1]: drone1: 18 parameters set
+[INFO] [1796328290.237268054] [elq_sitl_link_drone1]: drone1: command enable
+[INFO] [1796328290.485335045] [elq_sitl_link_drone1]: drone1: command arm
+[INFO] [1796328306.936535256] [elq_sitl_link_drone1]: drone1: command takeoff
+[INFO] [1796328325.738513406] [elq_sitl_link_drone1]: drone1: command stream
+[INFO] [1796328376.484603465] [elq_sitl_link_drone1]: drone1: command land
+[INFO] [1796328385.425977283] [elq_sitl_link_drone1]: drone1: LANDED -> disarm
+Traceback (most recent call last):
+  File "sim/sim2real/elq_sitl_link.py", line 511, in <module>
+    main()
+  File "sim/sim2real/elq_sitl_link.py", line 501, in main
+    rclpy.spin(node)
+  File "<ros2_humble>/install/rclpy/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "<ros2_humble>/install/rclpy/local/lib/python3.10/dist-packages/rclpy/executors.py", line 808, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "<ros2_humble>/install/rclpy/local/lib/python3.10/dist-packages/rclpy/executors.py", line 797, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "<ros2_humble>/install/rclpy/local/lib/python3.10/dist-packages/rclpy/executors.py", line 780, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "<ros2_humble>/install/rclpy/local/lib/python3.10/dist-packages/rclpy/executors.py", line 653, in _wait_for_ready_callbacks
+    wait_set = _rclpy.WaitSet(
+rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at <ros2_humble>/src/ros2/rcl/rcl/src/rcl/wait.c:130

@@ -1,0 +1,6 @@
+drone:
+  name: drone5
+  ip: 192.168.0.60
+  port: 23
+elq:
+  drone_id: 5

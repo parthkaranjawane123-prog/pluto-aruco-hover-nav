@@ -1,0 +1,258 @@
+[
+  {
+    "timestamp": "2026-12-16 10:52:20",
+    "logfile": "flight_20261216_104919.log",
+    "old": {
+      "roll_trim": 0,
+      "pitch_trim": -6
+    },
+    "new": {
+      "roll_trim": -3,
+      "pitch_trim": -9
+    },
+    "median_errors": {
+      "roll_px": 40.0,
+      "pitch_px": 36.0
+    }
+  },
+  {
+    "timestamp": "2026-12-16 10:54:38",
+    "logfile": "flight_20261216_104919.log",
+    "old": {
+      "roll_trim": -3,
+      "pitch_trim": -9
+    },
+    "new": {
+      "roll_trim": -6,
+      "pitch_trim": -12
+    },
+    "median_errors": {
+      "roll_px": 40.0,
+      "pitch_px": 36.0
+    }
+  },
+  {
+    "timestamp": "2026-12-16 10:58:40",
+    "logfile": "flight_20261216_105443.log",
+    "old": {
+      "roll_trim": -6,
+      "pitch_trim": -12
+    },
+    "new": {
+      "roll_trim": -6,
+      "pitch_trim": -12
+    },
+    "median_errors": {
+      "roll_px": 10.0,
+      "pitch_px": 24.0
+    }
+  },
+  {
+    "timestamp": "2026-12-16 11:09:59",
+    "logfile": "flight_20261216_105443.log",
+    "old": {
+      "roll_trim": -6,
+      "pitch_trim": -12
+    },
+    "new": {
+      "roll_trim": -6,
+      "pitch_trim": -12
+    },
+    "median_errors": {
+      "roll_px": 10.0,
+      "pitch_px": 24.0
+    }
+  },
+  {
+    "timestamp": "2026-12-16 11:47:55",
+    "logfile": "flight_20261216_114436.log",
+    "old": {
+      "roll_trim": -14,
+      "pitch_trim": -15
+    },
+    "new": {
+      "roll_trim": -14,
+      "pitch_trim": -17
+    },
+    "median_errors": {
+      "roll_px": 14.0,
+      "pitch_px": 19.0
+    }
+  },
+  {
+    "timestamp": "2026-12-16 11:50:05",
+    "logfile": "flight_20261216_114436.log",
+    "old": {
+      "roll_trim": -14,
+      "pitch_trim": -17
+    },
+    "new": {
+      "roll_trim": -14,
+      "pitch_trim": -19
+    },
+    "median_errors": {
+      "roll_px": 14.0,
+      "pitch_px": 19.0
+    }
+  },
+  {
+    "timestamp": "2026-12-16 11:50:14",
+    "logfile": "flight_20261216_114436.log",
+    "old": {
+      "roll_trim": -14,
+      "pitch_trim": -19
+    },
+    "new": {
+      "roll_trim": -14,
+      "pitch_trim": -21
+    },
+    "median_errors": {
+      "roll_px": 14.0,
+      "pitch_px": 19.0
+    }
+  },
+  {
+    "timestamp": "2026-12-16 11:51:10",
+    "logfile": "flight_20261216_114436.log",
+    "old": {
+      "roll_trim": -14,
+      "pitch_trim": -21
+    },
+    "new": {
+      "roll_trim": -14,
+      "pitch_trim": -23
+    },
+    "median_errors": {
+      "roll_px": 14.0,
+      "pitch_px": 19.0
+    }
+  },
+  {
+    "timestamp": "2026-12-16 12:12:12",
+    "logfile": "flight_20261216_120802.log",
+    "old": {
+      "roll_trim": -14,
+      "pitch_trim": -23
+    },
+    "new": {
+      "roll_trim": -16,
+      "pitch_trim": -23
+    },
+    "median_errors": {
+      "roll_px": 19.0,
+      "pitch_px": 14.5
+    }
+  },
+  {
+    "timestamp": "2026-12-16 12:17:09",
+    "logfile": "flight_20261216_121311.log",
+    "old": {
+      "roll_trim": -16,
+      "pitch_trim": -23
+    },
+    "new": {
+      "roll_trim": -18,
+      "pitch_trim": -23
+    },
+    "median_errors": {
+      "roll_px": 26.5,
+      "pitch_px": -1.0
+    }
+  },
+  {
+    "timestamp": "2026-12-16 12:20:01",
+    "logfile": "flight_20261216_121311.log",
+    "old": {
+      "roll_trim": -18,
+      "pitch_trim": -23
+    },
+    "new": {
+      "roll_trim": -20,
+      "pitch_trim": -23
+    },
+    "median_errors": {
+      "roll_px": 26.5,
+      "pitch_px": -1.0
+    }
+  },
+  {
+    "timestamp": "2026-12-16 12:25:20",
+    "logfile": "flight_20261216_122410.log",
+    "old": {
+      "roll_trim": -20,
+      "pitch_trim": -23
+    },
+    "new": {
+      "roll_trim": -20,
+      "pitch_trim": -23
+    },
+    "median_errors": {
+      "roll_px": 3.0,
+      "pitch_px": 8.0
+    }
+  },
+  {
+    "timestamp": "2026-12-16 12:28:07",
+    "logfile": "flight_20261216_122410.log",
+    "old": {
+      "roll_trim": -20,
+      "pitch_trim": -23
+    },
+    "new": {
+      "roll_trim": -20,
+      "pitch_trim": -23
+    },
+    "median_errors": {
+      "roll_px": 3.0,
+      "pitch_px": 8.0
+    }
+  },
+  {
+    "timestamp": "2026-12-16 12:31:25",
+    "logfile": "flight_20261216_122811.log",
+    "old": {
+      "roll_trim": -20,
+      "pitch_trim": -23
+    },
+    "new": {
+      "roll_trim": -20,
+      "pitch_trim": -24
+    },
+    "median_errors": {
+      "roll_px": 9.0,
+      "pitch_px": 14.0
+    }
+  },
+  {
+    "timestamp": "2026-12-16 12:32:38",
+    "logfile": "flight_20261216_122811.log",
+    "old": {
+      "roll_trim": -20,
+      "pitch_trim": -24
+    },
+    "new": {
+      "roll_trim": -20,
+      "pitch_trim": -25
+    },
+    "median_errors": {
+      "roll_px": 9.0,
+      "pitch_px": 14.0
+    }
+  },
+  {
+    "timestamp": "2026-12-16 14:42:31",
+    "logfile": "flight_20261216_144036.log",
+    "old": {
+      "roll_trim": -23,
+      "pitch_trim": -24
+    },
+    "new": {
+      "roll_trim": -23,
+      "pitch_trim": -24
+    },
+    "median_errors": {
+      "roll_px": 11.0,
+      "pitch_px": 8.0
+    }
+  }
+]

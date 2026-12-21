@@ -1,0 +1,16 @@
+# Only what the image needs: the swarm platform code, the simulation, configs and the Docker scripts.
+# The physical-flight logs stay out ( not needed to run ); sim/ros builds inside the image.
+# logs/: only sim/sim2real's comparison data ( real logs + results ) goes in; raw runs are written at run time
+logs/*
+!logs/sim2real
+logs/sim2real/logs
+.git
+**/node_modules
+**/__pycache__
+build/
+install/
+log/
+docker/gcs_config/
+.venv/
+**/.pytest_cache
+sim/elq/build/

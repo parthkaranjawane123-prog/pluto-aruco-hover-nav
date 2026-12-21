@@ -1,0 +1,781 @@
+{
+  "version": 1,
+  "created": "2026-11-15 01:06:20",
+  "complete": true,
+  "units_per_metre": 1.0,
+  "gain_units": "RC us per metre (control_sim.py value = this x 0.01)",
+  "axes": [
+    "x/pitch",
+    "y/roll",
+    "z/throttle"
+  ],
+  "selected": {
+    "Kp": [
+      200.0,
+      300.0,
+      250.0
+    ],
+    "Kd": [
+      180.0,
+      100.0,
+      200.0
+    ],
+    "Ki": [
+      10.0,
+      10.0,
+      80.0
+    ]
+  },
+  "results": {
+    "kp": [
+      [
+        {
+          "value": 150.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.295586391306016,
+          "metrics": {
+            "overshoot": 0.1281,
+            "crossings": 1,
+            "settle_time": 4.9999,
+            "sse": 0.0409,
+            "vmax": 0.1099,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 200.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 0.6294281383252833,
+          "metrics": {
+            "overshoot": 0.0897,
+            "crossings": 0,
+            "settle_time": 4.5502,
+            "sse": 0.0236,
+            "vmax": 0.1678,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 250.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.1537092764010093,
+          "metrics": {
+            "overshoot": 0.1041,
+            "crossings": 1,
+            "settle_time": 4.575,
+            "sse": 0.0214,
+            "vmax": 0.149,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 300.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 0.6431296425762111,
+          "metrics": {
+            "overshoot": 0.0956,
+            "crossings": 0,
+            "settle_time": 4.55,
+            "sse": 0.0242,
+            "vmax": 0.1217,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        }
+      ],
+      [
+        {
+          "value": 150.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.922027103295011,
+          "metrics": {
+            "overshoot": 0.1111,
+            "crossings": 2,
+            "settle_time": 7.6249,
+            "sse": 0.0215,
+            "vmax": 0.1228,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 200.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.2518341280622587,
+          "metrics": {
+            "overshoot": 0.1375,
+            "crossings": 1,
+            "settle_time": 4.775,
+            "sse": 0.0263,
+            "vmax": 0.116,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 250.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.1851081706521924,
+          "metrics": {
+            "overshoot": 0.1216,
+            "crossings": 1,
+            "settle_time": 4.625,
+            "sse": 0.0189,
+            "vmax": 0.1133,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 300.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.1730538277011928,
+          "metrics": {
+            "overshoot": 0.1038,
+            "crossings": 1,
+            "settle_time": 4.875,
+            "sse": 0.0197,
+            "vmax": 0.1455,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        }
+      ],
+      [
+        {
+          "value": 250.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.9141302691546804,
+          "metrics": {
+            "overshoot": 0.1514,
+            "crossings": 1,
+            "settle_time": 11.6249,
+            "sse": 0.0475,
+            "vmax": 0.1778,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 300.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 3.395403769218745,
+          "metrics": {
+            "overshoot": 0.1616,
+            "crossings": 4,
+            "settle_time": 11.65,
+            "sse": 0.0338,
+            "vmax": 0.2127,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 400.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 3.4056652097195674,
+          "metrics": {
+            "overshoot": 0.1376,
+            "crossings": 4,
+            "settle_time": 11.925,
+            "sse": 0.0456,
+            "vmax": 0.2132,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 500.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 2.418823653706362,
+          "metrics": {
+            "overshoot": 0.1626,
+            "crossings": 2,
+            "settle_time": 11.425,
+            "sse": 0.0472,
+            "vmax": 0.2199,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 600.0,
+          "ok": false,
+          "reason": "oscillatory",
+          "score": 9.537651244318113,
+          "metrics": {
+            "overshoot": 0.1824,
+            "crossings": 16,
+            "settle_time": null,
+            "sse": 0.0576,
+            "vmax": 0.2442,
+            "growth": false,
+            "settled": false,
+            "n": 480
+          }
+        }
+      ]
+    ],
+    "kd": [
+      [
+        {
+          "value": 80.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.9868132885117034,
+          "metrics": {
+            "overshoot": 0.1453,
+            "crossings": 2,
+            "settle_time": 7.3749,
+            "sse": 0.0272,
+            "vmax": 0.1283,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 100.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.4716495386075956,
+          "metrics": {
+            "overshoot": 0.1545,
+            "crossings": 1,
+            "settle_time": 6.725,
+            "sse": 0.0341,
+            "vmax": 0.1103,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 130.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.2777691156331759,
+          "metrics": {
+            "overshoot": 0.136,
+            "crossings": 1,
+            "settle_time": 4.9249,
+            "sse": 0.0318,
+            "vmax": 0.1302,
+            "growth": false,
+            "settled": true,
+            "n": 480
+          }
+        },
+        {
+          "value": 180.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 0.5373322156257927,
+          "metrics": {
+            "overshoot": 0.056,
+            "crossings": 0,
+            "settle_time": 3.5501,
+            "sse": 0.0432,
+            "vmax": 0.0932,
+            "growth": false,
+            "settled": true,
+            "n": 480
+          }
+        },
+        {
+          "value": 250.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 0.5639684005594666,
+          "metrics": {
+            "overshoot": 0.0809,
+            "crossings": 0,
+            "settle_time": 4.15,
+            "sse": 0.0188,
+            "vmax": 0.1252,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        }
+      ],
+      [
+        {
+          "value": 80.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 0.8279627802532894,
+          "metrics": {
+            "overshoot": 0.0945,
+            "crossings": 0,
+            "settle_time": 6.7249,
+            "sse": 0.0262,
+            "vmax": 0.1576,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 100.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 0.4770035003581323,
+          "metrics": {
+            "overshoot": 0.0681,
+            "crossings": 0,
+            "settle_time": 3.175,
+            "sse": 0.0254,
+            "vmax": 0.1482,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 130.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 0.6328036221365134,
+          "metrics": {
+            "overshoot": 0.0986,
+            "crossings": 0,
+            "settle_time": 4.5999,
+            "sse": 0.0174,
+            "vmax": 0.1341,
+            "growth": false,
+            "settled": true,
+            "n": 480
+          }
+        },
+        {
+          "value": 180.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 0.5683853504558404,
+          "metrics": {
+            "overshoot": 0.0877,
+            "crossings": 0,
+            "settle_time": 4.2001,
+            "sse": 0.0143,
+            "vmax": 0.1056,
+            "growth": false,
+            "settled": true,
+            "n": 480
+          }
+        },
+        {
+          "value": 250.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.115332183143324,
+          "metrics": {
+            "overshoot": 0.118,
+            "crossings": 1,
+            "settle_time": 4.05,
+            "sse": 0.014,
+            "vmax": 0.1109,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        }
+      ],
+      [
+        {
+          "value": 150.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 2.2440048737974823,
+          "metrics": {
+            "overshoot": 0.1277,
+            "crossings": 2,
+            "settle_time": 10.7,
+            "sse": 0.0323,
+            "vmax": 0.1476,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 200.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 0.5357806529752274,
+          "metrics": {
+            "overshoot": 0.0907,
+            "crossings": 0,
+            "settle_time": 2.975,
+            "sse": 0.0355,
+            "vmax": 0.1414,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 250.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 0.8954842158593237,
+          "metrics": {
+            "overshoot": 0.0924,
+            "crossings": 0,
+            "settle_time": 7.7249,
+            "sse": 0.0223,
+            "vmax": 0.1567,
+            "growth": false,
+            "settled": true,
+            "n": 480
+          }
+        },
+        {
+          "value": 300.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 2.3401647774036975,
+          "metrics": {
+            "overshoot": 0.1312,
+            "crossings": 2,
+            "settle_time": 11.7,
+            "sse": 0.0343,
+            "vmax": 0.1837,
+            "growth": false,
+            "settled": true,
+            "n": 480
+          }
+        },
+        {
+          "value": 350.0,
+          "ok": false,
+          "reason": "sluggish",
+          "score": 2.4631612418250235,
+          "metrics": {
+            "overshoot": 0.1488,
+            "crossings": 2,
+            "settle_time": null,
+            "sse": 0.0552,
+            "vmax": 0.1586,
+            "growth": false,
+            "settled": false,
+            "n": 481
+          }
+        }
+      ]
+    ],
+    "ki": [
+      [
+        {
+          "value": 5.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.2003917583718526,
+          "metrics": {
+            "overshoot": 0.1093,
+            "crossings": 1,
+            "settle_time": 4.6501,
+            "sse": 0.0315,
+            "vmax": 0.1284,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 10.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.1070779810275986,
+          "metrics": {
+            "overshoot": 0.1001,
+            "crossings": 1,
+            "settle_time": 4.4999,
+            "sse": 0.0106,
+            "vmax": 0.1039,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 15.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.1793425963734876,
+          "metrics": {
+            "overshoot": 0.1133,
+            "crossings": 1,
+            "settle_time": 4.4748,
+            "sse": 0.0266,
+            "vmax": 0.1045,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 20.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.1699161559918039,
+          "metrics": {
+            "overshoot": 0.1006,
+            "crossings": 1,
+            "settle_time": 4.5001,
+            "sse": 0.0312,
+            "vmax": 0.1122,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        }
+      ],
+      [
+        {
+          "value": 5.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 0.6634731501669267,
+          "metrics": {
+            "overshoot": 0.0973,
+            "crossings": 0,
+            "settle_time": 4.475,
+            "sse": 0.032,
+            "vmax": 0.1266,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 10.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 0.48607610322062966,
+          "metrics": {
+            "overshoot": 0.0782,
+            "crossings": 0,
+            "settle_time": 3.3247,
+            "sse": 0.0175,
+            "vmax": 0.1201,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 15.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 0.794206721272022,
+          "metrics": {
+            "overshoot": 0.0852,
+            "crossings": 0,
+            "settle_time": 6.65,
+            "sse": 0.0232,
+            "vmax": 0.1373,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 20.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.4823982779234235,
+          "metrics": {
+            "overshoot": 0.1129,
+            "crossings": 1,
+            "settle_time": 8.4001,
+            "sse": 0.0189,
+            "vmax": 0.1266,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        }
+      ],
+      [
+        {
+          "value": 20.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 3.3918711614279338,
+          "metrics": {
+            "overshoot": 0.1184,
+            "crossings": 4,
+            "settle_time": 12.025,
+            "sse": 0.051,
+            "vmax": 0.1469,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 40.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 2.3548911945514646,
+          "metrics": {
+            "overshoot": 0.1337,
+            "crossings": 2,
+            "settle_time": 11.6997,
+            "sse": 0.0375,
+            "vmax": 0.1758,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 80.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.869257487092403,
+          "metrics": {
+            "overshoot": 0.1267,
+            "crossings": 1,
+            "settle_time": 11.8999,
+            "sse": 0.0414,
+            "vmax": 0.1683,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        },
+        {
+          "value": 120.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 2.3969540856496403,
+          "metrics": {
+            "overshoot": 0.1421,
+            "crossings": 2,
+            "settle_time": 11.925,
+            "sse": 0.0397,
+            "vmax": 0.1648,
+            "growth": false,
+            "settled": true,
+            "n": 481
+          }
+        }
+      ]
+    ],
+    "final": [
+      [
+        {
+          "value": 0.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.3285442738910205,
+          "metrics": {
+            "overshoot": 0.1461,
+            "crossings": 1,
+            "settle_time": 4.75,
+            "sse": 0.0469,
+            "vmax": 0.1167,
+            "growth": false,
+            "settled": true,
+            "n": 480
+          }
+        }
+      ],
+      [
+        {
+          "value": 0.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.1472100429236889,
+          "metrics": {
+            "overshoot": 0.1034,
+            "crossings": 1,
+            "settle_time": 4.5501,
+            "sse": 0.0204,
+            "vmax": 0.1269,
+            "growth": false,
+            "settled": true,
+            "n": 480
+          }
+        }
+      ],
+      [
+        {
+          "value": 0.0,
+          "ok": true,
+          "reason": "ok",
+          "score": 1.844071435322985,
+          "metrics": {
+            "overshoot": 0.1747,
+            "crossings": 1,
+            "settle_time": 10.8752,
+            "sse": 0.0295,
+            "vmax": 0.1783,
+            "growth": false,
+            "settled": true,
+            "n": 480
+          }
+        }
+      ]
+    ]
+  },
+  "Kp_min": [
+    150.0,
+    180.0,
+    250.0
+  ],
+  "Kp_max": [
+    260.0,
+    300.0,
+    325.0
+  ],
+  "Kd_min": [
+    108.0,
+    80.0,
+    150.0
+  ],
+  "Kd_max": [
+    234.0,
+    130.0,
+    260.0
+  ],
+  "Ki_min": [
+    6.0,
+    6.0,
+    48.0
+  ],
+  "Ki_max": [
+    13.0,
+    13.0,
+    104.0
+  ]
+}

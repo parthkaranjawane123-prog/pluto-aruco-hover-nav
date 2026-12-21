@@ -1,0 +1,189 @@
+plan: line, 4 drones, closest approach 0.40 m, mission 40.0 s
+  drone1: slot start (-0.00, -0.60, 1.00) m, wave phase -0 deg
+  drone4: slot start (-0.00, -0.20, 1.00) m, wave phase -90 deg
+  drone2: slot start (+0.00, +0.20, 1.00) m, wave phase -180 deg
+  drone3: slot start (+0.00, +0.60, 1.00) m, wave phase +90 deg
+  PROBLEM: drone1 leaves the camera view at (-0.00, -0.60, 1.00)
+  PROBLEM: drone3 leaves the camera view at (+0.00, +0.60, 1.00)
+slots: moves to the slots keep >= 0.30 m apart (no pair closer than min(0.25, its start gap) by 0.00 m; total path 1.33 m); closest approach on the formation 0.40 m
+  drone1: from (-0.23, -0.23) to slot (-0.00, -0.60), wave phase -0 deg
+  drone4: from (+0.23, -0.23) to slot (-0.00, -0.20), wave phase -90 deg
+  drone2: from (-0.23, +0.23) to slot (+0.00, +0.20), wave phase -180 deg
+  drone3: from (+0.23, +0.23) to slot (+0.00, +0.60), wave phase +90 deg
+battery before: {'drone1': nan, 'drone4': nan, 'drone2': nan, 'drone3': nan}
+drone3: take-off
+drone3: holding at 1.02 m
+drone2: take-off
+drone2: holding at 1.01 m
+drone1: take-off
+drone1: holding at 1.02 m
+drone4: take-off
+drone4: holding at 1.01 m
+00:52:54 drone1 HOLD h 1.00 age 42ms rtt 4 V nan  | drone4 HOLD h 1.01 age 61ms rtt 4 V nan  | drone2 HOLD h 1.00 age 30ms rtt 4 V nan  | drone3 HOLD h 1.00 age 54ms rtt 4 V nan 
+00:52:55 drone1 HOLD h 1.00 age 58ms rtt 4 V nan  | drone4 HOLD h 0.99 age 54ms rtt 4 V nan  | drone2 HOLD h 1.00 age 47ms rtt 4 V nan  | drone3 HOLD h 1.00 age 70ms rtt 4 V nan 
+00:52:55 drone1 HOLD h 1.00 age 25ms rtt 4 V nan  | drone4 HOLD h 1.01 age 38ms rtt 4 V nan  | drone2 HOLD h 1.00 age 24ms rtt 4 V nan  | drone3 HOLD h 1.00 age 54ms rtt 4 V nan 
+00:52:56 drone1 HOLD h 1.00 age 42ms rtt 4 V nan  | drone4 HOLD h 1.00 age 55ms rtt 4 V nan  | drone2 HOLD h 1.00 age 41ms rtt 4 V nan  | drone3 HOLD h 1.00 age 54ms rtt 4 V nan 
+inter-drone distance failsafe OFF (monitor only): hold the pair below 0.23 m, land the faster below 0.19 m (distances after the predicted stopping distance; braking 0.58 m/s^2)
+00:52:57 drone1 MISSION h 1.00 age 58ms rtt 4 V nan  | drone4 MISSION h 1.00 age 55ms rtt 4 V nan  | drone2 MISSION h 1.00 age 24ms rtt 4 V nan  | drone3 MISSION h 1.00 age 54ms rtt 4 V nan 
+00:52:58 drone1 MISSION h 1.00 age 58ms rtt 4 V nan  | drone4 MISSION h 1.00 age 38ms rtt 4 V nan  | drone2 MISSION h 1.00 age 30ms rtt 4 V nan  | drone3 MISSION h 1.00 age 37ms rtt 4 V nan 
+00:53:00 drone1 MISSION h 1.00 age 42ms rtt 4 V nan  | drone4 MISSION h 1.00 age 55ms rtt 4 V nan  | drone2 MISSION h 1.00 age 40ms rtt 4 V nan  | drone3 MISSION h 1.00 age 54ms rtt 4 V nan 
+00:53:01 drone1 MISSION h 1.00 age 42ms rtt 4 V nan  | drone4 MISSION h 1.00 age 61ms rtt 4 V nan  | drone2 MISSION h 1.00 age 57ms rtt 4 V nan  | drone3 MISSION h 1.00 age 36ms rtt 4 V nan 
+00:53:02 drone1 MISSION h 1.00 age 25ms rtt 4 V nan  | drone4 MISSION h 1.00 age 55ms rtt 4 V nan  | drone2 MISSION h 1.00 age 40ms rtt 4 V nan  | drone3 MISSION h 1.00 age 54ms rtt 4 V nan 
+00:53:03 drone1 MISSION h 1.00 age 42ms rtt 4 V nan  | drone4 MISSION h 1.00 age 55ms rtt 4 V nan  | drone2 MISSION h 1.00 age 47ms rtt 4 V nan  | drone3 MISSION h 1.00 age 54ms rtt 4 V nan 
+00:53:04 drone1 MISSION h 1.00 age 35ms rtt 4 V nan  | drone4 MISSION h 1.00 age 38ms rtt 4 V nan  | drone2 MISSION h 1.00 age 64ms rtt 4 V nan  | drone3 MISSION h 1.00 age 36ms rtt 4 V nan 
+00:53:06 drone1 MISSION h 1.03 age 59ms rtt 4 V nan  | drone4 MISSION h 0.99 age 28ms rtt 4 V nan  | drone2 MISSION h 0.98 age 47ms rtt 4 V nan  | drone3 MISSION h 1.01 age 54ms rtt 4 V nan 
+00:53:07 drone1 MISSION h 1.07 age 42ms rtt 4 V nan  | drone4 MISSION h 1.04 age 37ms rtt 4 V nan  | drone2 MISSION h 0.93 age 30ms rtt 4 V nan  | drone3 MISSION h 0.95 age 36ms rtt 4 V nan 
+00:53:08 drone1 MISSION h 0.98 age 58ms rtt 4 V nan  | drone4 MISSION h 1.12 age 61ms rtt 4 V nan  | drone2 MISSION h 1.01 age 40ms rtt 4 V nan  | drone3 MISSION h 0.88 age 70ms rtt 4 V nan 
+00:53:09 drone1 MISSION h 0.89 age 59ms rtt 4 V nan  | drone4 MISSION h 1.06 age 61ms rtt 4 V nan  | drone2 MISSION h 1.11 age 31ms rtt 4 V nan  | drone3 MISSION h 0.96 age 54ms rtt 4 V nan 
+00:53:10 drone1 MISSION h 0.90 age 35ms rtt 4 V nan  | drone4 MISSION h 0.94 age 28ms rtt 4 V nan  | drone2 MISSION h 1.10 age 47ms rtt 4 V nan  | drone3 MISSION h 1.08 age 37ms rtt 4 V nan 
+SEP_GUARD (off, not applied) hold drone2: drone2-drone4 0.28 m, closing 0.13 m/s -> stops at ~0.22 m (< 0.23 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.28 m, closing 0.13 m/s -> stops at ~0.22 m (< 0.23 m)
+SEP_GUARD (off, not applied) hold drone2: drone2-drone4 0.28 m, closing 0.13 m/s -> stops at ~0.22 m (< 0.23 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.28 m, closing 0.13 m/s -> stops at ~0.22 m (< 0.23 m)
+00:53:12 drone1 MISSION h 1.02 age 52ms rtt 4 V nan  | drone4 MISSION h 0.88 age 55ms rtt 4 V nan  | drone2 MISSION h 0.99 age 57ms rtt 4 V nan  | drone3 MISSION h 1.12 age 70ms rtt 4 V nan 
+SEP_GUARD (off, not applied) hold drone2: drone2-drone4 0.26 m, closing 0.13 m/s -> stops at ~0.19 m (< 0.23 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.26 m, closing 0.13 m/s -> stops at ~0.19 m (< 0.23 m)
+SEP_GUARD (off, not applied) hold drone2: drone2-drone4 0.26 m, closing 0.13 m/s -> stops at ~0.19 m (< 0.23 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.26 m, closing 0.13 m/s -> stops at ~0.19 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.23 m, closing 0.13 m/s -> stops at ~0.16 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.23 m, closing 0.13 m/s -> stops at ~0.16 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.21 m, closing 0.12 m/s -> stops at ~0.14 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.21 m, closing 0.12 m/s -> stops at ~0.14 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.21 m, closing 0.12 m/s -> stops at ~0.15 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.21 m, closing 0.12 m/s -> stops at ~0.15 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.18 m, closing 0.11 m/s -> stops at ~0.13 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.18 m, closing 0.11 m/s -> stops at ~0.13 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.18 m, closing 0.11 m/s -> stops at ~0.13 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.18 m, closing 0.11 m/s -> stops at ~0.13 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.17 m, closing 0.08 m/s -> stops at ~0.13 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.17 m, closing 0.08 m/s -> stops at ~0.13 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone4: drone2-drone4 0.16 m, closing 0.03 m/s -> stops at ~0.15 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone2: drone2-drone4 0.16 m, closing 0.03 m/s -> stops at ~0.15 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone4: drone2-drone4 0.16 m, closing 0.03 m/s -> stops at ~0.15 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone2: drone2-drone4 0.16 m, closing 0.03 m/s -> stops at ~0.15 m (< 0.23 m)
+00:53:13 drone1 MISSION h 1.11 age 35ms rtt 4 V nan  | drone4 MISSION h 0.95 age 55ms rtt 4 V nan  | drone2 MISSION h 0.90 age 40ms rtt 4 V nan  | drone3 MISSION h 1.04 age 37ms rtt 4 V nan 
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.18 m, closing 0.01 m/s -> stops at ~0.18 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.18 m, closing 0.01 m/s -> stops at ~0.18 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.18 m, closing 0.01 m/s -> stops at ~0.18 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.18 m, closing 0.01 m/s -> stops at ~0.18 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone4: drone2-drone4 0.17 m, closing 0.01 m/s -> stops at ~0.17 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone2: drone2-drone4 0.17 m, closing 0.01 m/s -> stops at ~0.17 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone4: drone2-drone4 0.17 m, closing 0.01 m/s -> stops at ~0.17 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone2: drone2-drone4 0.17 m, closing 0.01 m/s -> stops at ~0.17 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.17 m, closing 0.01 m/s -> stops at ~0.16 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.17 m, closing 0.01 m/s -> stops at ~0.16 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.16 m, closing 0.02 m/s -> stops at ~0.16 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.16 m, closing 0.02 m/s -> stops at ~0.16 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.16 m, closing 0.02 m/s -> stops at ~0.16 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.16 m, closing 0.02 m/s -> stops at ~0.16 m (< 0.23 m)
+00:53:14 drone1 MISSION h 1.09 age 52ms rtt 4 V nan  | drone4 MISSION h 1.06 age 37ms rtt 4 V nan  | drone2 MISSION h 0.90 age 30ms rtt 4 V nan  | drone3 MISSION h 0.93 age 54ms rtt 4 V nan 
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.16 m, closing 0.05 m/s -> stops at ~0.14 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.16 m, closing 0.05 m/s -> stops at ~0.14 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.16 m, closing 0.05 m/s -> stops at ~0.14 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.16 m, closing 0.05 m/s -> stops at ~0.14 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.15 m, closing 0.09 m/s -> stops at ~0.10 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.15 m, closing 0.09 m/s -> stops at ~0.10 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.15 m, closing 0.09 m/s -> stops at ~0.10 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.15 m, closing 0.09 m/s -> stops at ~0.10 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.13 m, closing 0.10 m/s -> stops at ~0.07 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.13 m, closing 0.10 m/s -> stops at ~0.07 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.10 m, closing 0.10 m/s -> stops at ~0.05 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.10 m, closing 0.10 m/s -> stops at ~0.05 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.10 m, closing 0.10 m/s -> stops at ~0.05 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.10 m, closing 0.10 m/s -> stops at ~0.05 m (< 0.23 m)
+00:53:15 drone1 MISSION h 0.98 age 68ms rtt 4 V nan  | drone4 MISSION h 1.12 age 37ms rtt 4 V nan  | drone2 MISSION h 1.01 age 40ms rtt 4 V nan  | drone3 MISSION h 0.89 age 37ms rtt 4 V nan 
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.09 m, closing 0.11 m/s -> stops at ~0.03 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.09 m, closing 0.11 m/s -> stops at ~0.03 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.09 m, closing 0.11 m/s -> stops at ~0.03 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.09 m, closing 0.11 m/s -> stops at ~0.03 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.06 m, closing 0.13 m/s -> stops at ~0.00 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.06 m, closing 0.13 m/s -> stops at ~0.00 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.04 m, closing 0.12 m/s -> stops at ~0.00 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.04 m, closing 0.12 m/s -> stops at ~0.00 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.04 m, closing 0.12 m/s -> stops at ~0.00 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.04 m, closing 0.12 m/s -> stops at ~0.00 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.04 m, closing 0.04 m/s -> stops at ~0.02 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.04 m, closing 0.04 m/s -> stops at ~0.02 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone4 0.04 m, closing 0.04 m/s -> stops at ~0.02 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone4: drone2-drone4 0.04 m, closing 0.04 m/s -> stops at ~0.02 m (< 0.23 m)
+00:53:16 drone1 MISSION h 0.89 age 58ms rtt 4 V nan  | drone4 MISSION h 1.11 age 45ms rtt 4 V nan  | drone2 MISSION h 1.06 age 47ms rtt 4 V nan  | drone3 MISSION h 0.96 age 37ms rtt 4 V nan 
+00:53:18 drone1 MISSION h 0.91 age 52ms rtt 4 V nan  | drone4 MISSION h 1.04 age 54ms rtt 4 V nan  | drone2 MISSION h 0.99 age 57ms rtt 4 V nan  | drone3 MISSION h 1.08 age 36ms rtt 4 V nan 
+SEP_GUARD (off, not applied) land drone4: drone2-drone4 0.05 m, closing 0.01 m/s -> stops at ~0.05 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone2: drone2-drone4 0.05 m, closing 0.01 m/s -> stops at ~0.05 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone4: drone2-drone4 0.05 m, closing 0.01 m/s -> stops at ~0.05 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone2: drone2-drone4 0.05 m, closing 0.01 m/s -> stops at ~0.05 m (< 0.23 m)
+00:53:19 drone1 MISSION h 1.02 age 52ms rtt 4 V nan  | drone4 MISSION h 0.85 age 44ms rtt 4 V nan  | drone2 MISSION h 0.80 age 39ms rtt 4 V nan  | drone3 MISSION h 1.12 age 54ms rtt 4 V nan 
+00:53:20 drone1 MISSION h 1.11 age 58ms rtt 4 V nan  | drone4 MISSION h 0.93 age 62ms rtt 4 V nan  | drone2 MISSION h 0.88 age 30ms rtt 4 V nan  | drone3 MISSION h 1.04 age 54ms rtt 4 V nan 
+00:53:21 drone1 MISSION h 1.09 age 59ms rtt 4 V nan  | drone4 MISSION h 1.01 age 44ms rtt 4 V nan  | drone2 MISSION h 0.97 age 47ms rtt 4 V nan  | drone3 MISSION h 0.92 age 53ms rtt 4 V nan 
+00:53:22 drone1 MISSION h 0.97 age 52ms rtt 4 V nan  | drone4 MISSION h 1.08 age 28ms rtt 4 V nan  | drone2 MISSION h 1.03 age 41ms rtt 4 V nan  | drone3 MISSION h 0.89 age 54ms rtt 4 V nan 
+00:53:24 drone1 MISSION h 0.89 age 41ms rtt 4 V nan  | drone4 MISSION h 1.00 age 54ms rtt 4 V nan  | drone2 MISSION h 0.95 age 57ms rtt 4 V nan  | drone3 MISSION h 0.97 age 37ms rtt 4 V nan 
+SEP_GUARD (off, not applied) land drone4: drone2-drone4 0.05 m, closing 0.01 m/s -> stops at ~0.05 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone2: drone2-drone4 0.05 m, closing 0.01 m/s -> stops at ~0.05 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone4: drone2-drone4 0.05 m, closing 0.01 m/s -> stops at ~0.05 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone2: drone2-drone4 0.05 m, closing 0.01 m/s -> stops at ~0.05 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone4: drone2-drone4 0.05 m, closing 0.02 m/s -> stops at ~0.04 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone2: drone2-drone4 0.05 m, closing 0.02 m/s -> stops at ~0.04 m (< 0.23 m)
+00:53:25 drone1 MISSION h 0.91 age 59ms rtt 4 V nan  | drone4 MISSION h 0.93 age 45ms rtt 4 V nan  | drone2 MISSION h 0.88 age 41ms rtt 4 V nan  | drone3 MISSION h 1.09 age 53ms rtt 4 V nan 
+SEP_GUARD (off, not applied) land drone4: drone1-drone4 0.42 m, closing 0.35 m/s -> stops at ~0.16 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone1: drone1-drone4 0.42 m, closing 0.35 m/s -> stops at ~0.16 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone4: drone1-drone4 0.42 m, closing 0.34 m/s -> stops at ~0.19 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone1: drone1-drone4 0.42 m, closing 0.34 m/s -> stops at ~0.19 m (< 0.23 m)
+00:53:26 drone1 MISSION h 1.03 age 58ms rtt 4 V nan  | drone4 MISSION h 0.87 age 45ms rtt 4 V nan  | drone2 MISSION h 0.80 age 57ms rtt 4 V nan  | drone3 MISSION h 1.12 age 53ms rtt 4 V nan 
+SEP_GUARD (off, not applied) land drone4: drone2-drone4 0.06 m, closing 0.02 m/s -> stops at ~0.05 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone2: drone2-drone4 0.06 m, closing 0.02 m/s -> stops at ~0.05 m (< 0.23 m)
+00:53:27 drone1 MISSION h 1.11 age 35ms rtt 4 V nan  | drone4 MISSION h 0.98 age 28ms rtt 4 V nan  | drone2 MISSION h 0.91 age 31ms rtt 4 V nan  | drone3 MISSION h 1.03 age 37ms rtt 4 V nan 
+SEP_GUARD (off, not applied) land drone4: drone1-drone4 0.39 m, closing 0.36 m/s -> stops at ~0.13 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone1: drone1-drone4 0.39 m, closing 0.36 m/s -> stops at ~0.13 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone4: drone1-drone4 0.39 m, closing 0.37 m/s -> stops at ~0.12 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone1: drone1-drone4 0.39 m, closing 0.37 m/s -> stops at ~0.12 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone4: drone1-drone4 0.34 m, closing 0.48 m/s -> stops at ~0.00 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone1: drone1-drone4 0.34 m, closing 0.48 m/s -> stops at ~0.00 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone4: drone1-drone4 0.30 m, closing 0.20 m/s -> stops at ~0.18 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone1: drone1-drone4 0.30 m, closing 0.20 m/s -> stops at ~0.18 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone4: drone1-drone4 0.30 m, closing 0.21 m/s -> stops at ~0.18 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone1: drone1-drone4 0.30 m, closing 0.21 m/s -> stops at ~0.18 m (< 0.23 m)
+00:53:28 drone1 MISSION h 1.08 age 52ms rtt 4 V nan  | drone4 MISSION h 1.07 age 55ms rtt 4 V nan  | drone2 MISSION h 1.02 age 57ms rtt 4 V nan  | drone3 MISSION h 0.92 age 54ms rtt 4 V nan 
+SEP_GUARD (off, not applied) land drone2: drone2-drone3 0.64 m, closing 0.56 m/s -> stops at ~0.14 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone3: drone2-drone3 0.64 m, closing 0.56 m/s -> stops at ~0.14 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone3 0.64 m, closing 0.56 m/s -> stops at ~0.16 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone3: drone2-drone3 0.64 m, closing 0.56 m/s -> stops at ~0.16 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone3 0.51 m, closing 0.50 m/s -> stops at ~0.09 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone3: drone2-drone3 0.51 m, closing 0.50 m/s -> stops at ~0.09 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone3 0.51 m, closing 0.50 m/s -> stops at ~0.08 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone3: drone2-drone3 0.51 m, closing 0.50 m/s -> stops at ~0.08 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone3 0.39 m, closing 0.41 m/s -> stops at ~0.07 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone3: drone2-drone3 0.39 m, closing 0.41 m/s -> stops at ~0.07 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone3 0.29 m, closing 0.26 m/s -> stops at ~0.12 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone3: drone2-drone3 0.29 m, closing 0.26 m/s -> stops at ~0.12 m (< 0.23 m)
+SEP_GUARD (off, not applied) land drone2: drone2-drone3 0.28 m, closing 0.28 m/s -> stops at ~0.10 m (< 0.19 m)
+SEP_GUARD (off, not applied) hold drone3: drone2-drone3 0.28 m, closing 0.28 m/s -> stops at ~0.10 m (< 0.23 m)
+00:53:30 drone1 MISSION h 0.97 age 52ms rtt 4 V nan  | drone4 MISSION h 1.10 age 71ms rtt 4 V nan  | drone2 MISSION h 1.10 age 41ms rtt 4 V nan  | drone3 MISSION h 0.89 age 53ms rtt 4 V nan 
+left the mission: ['drone2'] (faults [1]) - the others continue
+00:53:31 drone1 MISSION h 0.88 age 52ms rtt 4 V nan  | drone4 MISSION h 1.05 age 55ms rtt 4 V nan  | drone2 LAND h 0.93 age 41ms rtt 4 V nan F1 | drone3 MISSION h 0.97 age 54ms rtt 4 V nan 
+left the mission: ['drone2'] (faults [1]) - the others continue
+00:53:32 drone1 MISSION h 0.92 age 51ms rtt 4 V nan  | drone4 MISSION h 0.94 age 55ms rtt 4 V nan  | drone2 LAND h 0.76 age 41ms rtt 4 V nan F1 | drone3 MISSION h 1.09 age 54ms rtt 4 V nan 
+left the mission: ['drone2'] (faults [1]) - the others continue
+00:53:33 drone1 MISSION h 1.03 age 35ms rtt 4 V nan  | drone4 MISSION h 0.90 age 45ms rtt 4 V nan  | drone2 LAND h 0.61 age 47ms rtt 4 V nan F1 | drone3 MISSION h 1.11 age 54ms rtt 4 V nan 
+left the mission: ['drone2'] (faults [1]) - the others continue
+00:53:34 drone1 MISSION h 1.12 age 25ms rtt 4 V nan  | drone4 MISSION h 0.98 age 55ms rtt 4 V nan  | drone2 LAND h 0.47 age 41ms rtt 4 V nan F1 | drone3 MISSION h 1.03 age 54ms rtt 4 V nan 
+left the mission: ['drone2'] (faults [1]) - the others continue
+00:53:36 drone1 MISSION h 1.08 age 25ms rtt 4 V nan  | drone4 MISSION h 1.09 age 61ms rtt 4 V nan  | drone2 LAND h 0.32 age 31ms rtt 4 V nan F1 | drone3 MISSION h 0.91 age 54ms rtt 4 V nan 
+left the mission: ['drone2'] (faults [1]) - the others continue
+00:53:37 drone1 MISSION h 0.96 age 35ms rtt 4 V nan  | drone4 MISSION h 1.12 age 45ms rtt 4 V nan  | drone2 LAND h 0.18 age 40ms rtt 4 V nan F1 | drone3 MISSION h 0.89 age 37ms rtt 4 V nan 
+left the mission: ['drone2'] (faults [1]) - the others continue
+00:53:38 drone1 MISSION h 0.88 age 35ms rtt 4 V nan  | drone4 MISSION h 1.04 age 62ms rtt 4 V nan  | drone2 LAND h 0.04 age 47ms rtt 4 V nan F1 | drone3 MISSION h 0.98 age 54ms rtt 4 V nan 
+left the mission: ['drone2'] (faults [0]) - the others continue
+00:53:39 drone1 MISSION h 0.92 age 35ms rtt 4 V nan  | drone4 MISSION h 0.92 age 28ms rtt 4 V nan  | drone2 OFF h -0.00 age 47ms rtt 4 V nan  | drone3 MISSION h 1.09 age 54ms rtt 4 V nan 
+left the mission: ['drone2'] (faults [0]) - the others continue
+00:53:40 drone1 MISSION h 1.04 age 58ms rtt 4 V nan  | drone4 MISSION h 0.88 age 55ms rtt 4 V nan  | drone2 OFF h -0.00 age 57ms rtt 4 V nan  | drone3 MISSION h 1.11 age 37ms rtt 4 V nan 
+left the mission: ['drone2'] (faults [0]) - the others continue
+00:53:42 drone1 MISSION h 1.09 age 52ms rtt 4 V nan  | drone4 MISSION h 0.98 age 45ms rtt 4 V nan  | drone2 OFF h -0.00 age 57ms rtt 4 V nan  | drone3 MISSION h 1.01 age 54ms rtt 4 V nan 
+left the mission: ['drone2'] (faults [0]) - the others continue
+00:53:43 drone1 MISSION h 1.02 age 35ms rtt 4 V nan  | drone4 MISSION h 1.03 age 37ms rtt 4 V nan  | drone2 OFF h 0.00 age 57ms rtt 4 V nan  | drone3 MISSION h 0.97 age 54ms rtt 4 V nan 
+left the mission: ['drone2'] (faults [0]) - the others continue
+00:53:44 drone1 MISSION h 1.00 age 51ms rtt 4 V nan  | drone4 MISSION h 1.00 age 38ms rtt 4 V nan  | drone2 OFF h 0.00 age 41ms rtt 4 V nan  | drone3 MISSION h 1.00 age 36ms rtt 4 V nan 
+left the mission: ['drone2'] (faults [0]) - the others continue
+00:53:45 drone1 MISSION h 1.00 age 52ms rtt 4 V nan  | drone4 MISSION h 1.00 age 54ms rtt 4 V nan  | drone2 OFF h 0.00 age 24ms rtt 4 V nan  | drone3 MISSION h 1.00 age 37ms rtt 4 V nan 
+left the mission: ['drone2'] (faults [0]) - the others continue
+SEP_GUARD summary: off, min distance 0.039 m (drone2-drone4) (every airborne drone), conflicts 53, held [], landed []
+battery after: {'drone1': nan, 'drone4': nan, 'drone2': nan, 'drone3': nan}

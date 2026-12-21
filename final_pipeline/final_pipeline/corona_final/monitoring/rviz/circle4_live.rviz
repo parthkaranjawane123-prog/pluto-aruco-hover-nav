@@ -1,0 +1,88 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 30; 30; 30
+    Fixed Frame: world
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid (0.1 m)
+      Cell Size: 0.1
+      Plane Cell Count: 30
+      Color: 90; 90; 90
+      Enabled: true
+    - Class: rviz_default_plugins/Path
+      Name: drone1 planned
+      Topic: {Value: /viz/drone1/plan}
+      Color: 255; 153; 38
+      Enabled: true
+    - Class: rviz_default_plugins/Path
+      Name: drone1 flown (camera)
+      Topic: {Value: /viz/drone1/flown}
+      Color: 255; 153; 38
+      Line Style: Billboards
+      Line Width: 0.01
+      Enabled: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: drone1 position / reference
+      Topic: {Value: /viz/drone1/markers}
+      Enabled: true
+    - Class: rviz_default_plugins/Path
+      Name: drone2 planned
+      Topic: {Value: /viz/drone2/plan}
+      Color: 77; 153; 255
+      Enabled: true
+    - Class: rviz_default_plugins/Path
+      Name: drone2 flown (camera)
+      Topic: {Value: /viz/drone2/flown}
+      Color: 77; 153; 255
+      Line Style: Billboards
+      Line Width: 0.01
+      Enabled: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: drone2 position / reference
+      Topic: {Value: /viz/drone2/markers}
+      Enabled: true
+    - Class: rviz_default_plugins/Path
+      Name: drone3 planned
+      Topic: {Value: /viz/drone3/plan}
+      Color: 89; 230; 102
+      Enabled: true
+    - Class: rviz_default_plugins/Path
+      Name: drone3 flown (camera)
+      Topic: {Value: /viz/drone3/flown}
+      Color: 89; 230; 102
+      Line Style: Billboards
+      Line Width: 0.01
+      Enabled: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: drone3 position / reference
+      Topic: {Value: /viz/drone3/markers}
+      Enabled: true
+    - Class: rviz_default_plugins/Path
+      Name: drone4 planned
+      Topic: {Value: /viz/drone4/plan}
+      Color: 242; 89; 217
+      Enabled: true
+    - Class: rviz_default_plugins/Path
+      Name: drone4 flown (camera)
+      Topic: {Value: /viz/drone4/flown}
+      Color: 242; 89; 217
+      Line Style: Billboards
+      Line Width: 0.01
+      Enabled: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: drone4 position / reference
+      Topic: {Value: /viz/drone4/markers}
+      Enabled: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 2.8
+      Focal Point: {X: 0.0, Y: -0.06, Z: 0.6}
+      Pitch: 0.6
+      Yaw: 4.3
+      Name: Current View

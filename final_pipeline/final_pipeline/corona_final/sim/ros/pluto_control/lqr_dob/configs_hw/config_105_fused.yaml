@@ -1,0 +1,105 @@
+# pluto_ws copy of corona 05_lqr_dob_trajectory_controller configs/config_105_fused.yaml (gains / log_dir paths -> pluto_ws, arm_service added).
+# FUSED config (drone .105, 18 Nov 15:xx): LQR + disturbance observer + trim memory + in-flight tuning, tuner-speed
+# take-off, rate-law height, speed ladder 6/10/15 cm/s with the 0.15 Hz wave.
+# Use case 01: one drone flies a circle and lands. Every setting is here (no hidden defaults elsewhere).
+# Units: positions m (camera frame x = image right, y = image down), height m above the drone's floor spot.
+
+drone:
+  name: drone4               # topic prefix: /drone4/whycon/poses (from the camera estimator you run)
+  ip: 192.168.0.105          # its Wi-Fi address (port 23)
+  yaw_ref_deg: takeoff       # heading reference: 'takeoff' = tag yaw at arming (as the tuner), or degrees
+
+# Tuned gains: a 6-row gain file (Kp/Kd/Ki rows of x y z, min==max) or a gains.json saved by the auto-tuner.
+gains: autotune/tuned_drone105_z_althold.json   # 18 Nov 12:4x: x/y (drone .60 tune) + z tuned on .105 (alt-hold)
+
+trajectory:                  # generated with drona_swarm_ws pluto_swarm (waypoint_plan legs + oscillation_plan orbit)
+  mode: circle               # circle = climb, ring (+ wave), descend | steps = height steps over the take-off spot
+  step_heights_m: [1.0, 0.7, 1.2, 0.9]   # mode steps (the team's T2): heights, each held step_hold_s
+  step_hold_s: 5.0
+  height_m: 1.0              # flight height
+  radius_m: 0.35             # circle radius
+  speed_mps: 0.044           # speed along the circle (18 Nov: 0.03 -> 0.044 = the team's circle test)
+  centre_limit_m: [1.0, 0.6] # circle centre = take-off spot pulled inside |x| <= 1.0 - r, |y| <= 0.6 - r (stays in view)
+  centre_m: [0.0, 0.0]       # fixed circle centre (camera frame m; null = use the take-off spot). (0,0) = the team's test
+  wave_amplitude_m: 0.10     # vertical wave on the circle (planner oscillation_plan), +- m; 0 = flat circle
+  wave_frequency_hz: 0.15    # 18 Nov 14:3x: faster wave (6.7 s per wave), peak 9.4 cm/s
+  wave_max_vz_mps: 0.10      # planner check: peak wave speed amplitude*2*pi*f must stay below this
+  climb_vmax: 0.15           # FUSED: tuner-speed climb (out of ground effect quickly)
+  climb_amax: 0.20
+  circle_speeds_mps: [0.06, 0.10, 0.15]   # FUSED: speed ladder, one lap each (empty = one lap at speed_mps)
+  vmax: 0.08                 # legs (climb, move, descend): pluto_swarm motion profile
+  amax: 0.10
+  alat: 0.10
+  hold_s: 3.0                # hover before and after the circle
+  ramp_s: 3.0                # the circle speeds up / slows down over this (was 5.0)
+  descend_to_m: 0.15         # end of the controlled descent; then firmware land
+  rate_hz: 40.0              # setpoint rate
+
+controller:                  # the auto-tuner's control law (see controller.py)
+  arm_service: true         # pluto_ws run_hw.sh: wait for /<name>/drone/arm (Enter in run_hw.sh) instead of arming at start
+  rate_hz: 43.0              # control steps per second (the tuner: one step whenever 23 ms have passed)
+  out_limit_xy: 120          # RC units, roll/pitch output limit
+  out_limit_z: 250           # RC units, throttle output limit
+  arm_time_s: 3.0            # throttle 1000 + AUX4 1500 before control starts
+  pose_stale_s: 0.5          # drone .105: tag id 0 drops out near the floor (was 0.2)
+  pose_lost_land_s: 2.0      # (was 1.0)
+  land_throttle: 1420        # while landing (firmware alt-hold: < 1500 = descend)
+  land_time_s: 6.0           # then disarm
+  floor_samples: 15          # poses on the ground averaged (median) for the floor distance
+  z_law: rate                # height: 'rate' = climb rate through the firmware alt-hold law + plan feed-forward
+                             #         (no z integrator of ours); 'pid' = throttle = 1500 - PID (before 18 Nov 13:30)
+  kz: 1.0                    # 1/s: climb rate per m of height error (bench 18 Nov: 1.0 better than the team's 0.7)
+  vz_up_max: 0.30            # m/s climb-rate limits (fw 3.9.1 can do +0.40 / -0.30)
+  vz_down_max: 0.20
+  alt_law: fw391             # MagisV2 3.9.1 stick law (altlaw.py); 'legacy' = older firmware
+  xy_law: lqr                # (config_105_lqr.yaml: LQR x/y)
+  xy_law_by_phase: {}        # fusion: per trajectory phase, e.g. {circle: lqr, hold: lqr} (bench: no better than lqr everywhere)
+  lqr:                       # model (the team's p1 fit) and weights; bench 18 Nov: default q/r best unless the drone is stronger
+    k: 0.0096                #   m/s^2 per RC
+    tau: 0.11                #   attitude lag, s
+    drag: 0.05
+    u_delay: 0.06            #   stick -> drone, s
+    q: [400, 2500, 100, 1]   #   [integral, position, velocity, accel]; 'mid' = [200, 1000, 70, 1] with r 0.0004 if it shakes
+    r: 0.000278              #   1/60^2
+    l_p: 0.35                #   observer gains (position, velocity) per camera frame
+    l_v: 2.5
+    autotune: true           #   FUSED: in-flight stiffness tuning on, strict 'no jitter' limits below
+    scale0: 0.30             #   TUNED on drone .105, 18 Nov 14:51 (K p 1838, v 842 RC). jitter < 3 RC + error > 1.5 cm -> stiffer x1.15
+    jitter_hi_rc: 3.0        #   soften above (smooth PID flight: 2.0 RC)
+    jitter_lo_rc: 2.0
+    err_target_cm: 1.0
+    l_b: 5.0                 #   disturbance observer (the team's dob.py idea): unexplained push estimated + cancelled; bench best 5
+    trim_memory: true        #   save b + integral at landing (autotune/trim_drone4.json), preload next take-off
+  ff_acc_xy: 0               # RC per m/s^2 of planned acceleration (bench: no gain at circle speed 4.4 cm/s)
+  z_lead_s: 0                # real 14:11 flight: the wave already leads 0.24 s, no lead needed
+  down_gain: 0.7             # descents run at ~0.7x the law (p1 fit): downward rate commands / this
+  integrate_above_m: 0.15    # LQR integral frozen below this height (ground effect at take-off)
+
+log_dir: logs/runtime/hardware   # controller + plan logs of real flights (not shipped)
+
+link:                        # link.py
+  cmd_timeout_s: 0.5         # armed and no rc_command for this long: firmware land, 6 s at 1420, disarm
+  proxy_port: 2323           # 127.0.0.1 port another MSP program can fly through this link (0 = off)
+
+autotune:                    # autotune/autotune.py (the iteration-based auto-tuner, wired to link.py)
+  axes: xyz                  # xyz | xy | z: which axes' errors drive the tuning (all axes are always controlled)
+  z_mode: manual             # manual = AUX3 1000, baro alt-hold OFF, throttle = hover + PID | althold = firmware alt-hold
+  ranges: autotune/ranges_drone4_manual.txt   # gain ranges (6 rows); ranges_drone4.txt = the alt-hold ones
+  takeoff_start_throttle: 1450   # manual take-off: throttle ramps from here (skids on the floor from ~1480)...
+  takeoff_ramp_per_s: 60         # ... at this rate ...
+  takeoff_max_throttle: 1850     # ... and lands if no lift-off by here
+  liftoff_dm: 0.5                # camera sees the drone 5 cm up = lift-off; that throttle = hover throttle
+  manual_span: 200               # throttle limited to hover +- this
+  throttle_slew_per_s: 600       # max throttle change per second (pose glitches)
+  ceiling_m: 1.6                 # higher above the floor -> land
+  save: autotune/tuned_drone4.json     # tuned gains (written every 0.5 s); controller.py loads it as `gains:`
+  height_m: 1.0              # hover height for tuning (same as the circle)
+  climb_mps: 0.15            # target climbs to height_m at this rate (the original jumped)
+  # Stage thresholds, dm (0.2 dm = 2 cm).                   original      meaning
+  kp_done_dm: [0.5, 0.5, 0.5]   # Kp stage ends: |error| < this on all axes for stage_hold_s   [1.8, 1.8, 2.0]
+  kd_pp_dm:   [0.4, 0.4, 0.4]   # Kd stage ends: peak-to-peak error over the window <= this     [1, 1, 1.6]
+                                #   (0.4 dm p-p = +-2 cm); Kd goes up between 1x and 2x this, down above 2x
+  ki_done_dm: [0.2, 0.2, 0.2]   # Ki stage ends: |mean error over the window| < this, 10 checks 1 s apart  [0.8, 0.8, 1.0]
+  window_samples: 54         # error window for peak-to-peak and mean (54 at ~30 Hz = 1.8 s)       54
+  stage_hold_s: 2.0          # Kp / Kd stage condition must hold this long
+  done_hold_s: 10.0          # after tuning completes: hover this long, then land

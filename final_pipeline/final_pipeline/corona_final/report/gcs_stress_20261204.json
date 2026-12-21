@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-04",
+  "scope": "Gazebo SITL, GCS software, Live software with fake links only; no physical-drone commands",
+  "gazebo_communication_and_stall": {
+    "min_airborne_separation_m": 0.44288948895275193,
+    "last_heights_m": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "gazebo_camera_blackout": {
+    "min_airborne_separation_m": 0.4534705954088952,
+    "last_heights_m": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "blackout_samples": 180,
+    "max_pose_age_s": 3.022
+  },
+  "api_load": {
+    "requests": 300,
+    "errors": [],
+    "p95_ms": 392.4791270001151,
+    "max_ms": 472.60484999969776,
+    "websocket_snapshots": [
+      72,
+      73,
+      73,
+      73,
+      73,
+      73,
+      73,
+      73,
+      73,
+      73,
+      73,
+      73
+    ]
+  },
+  "live_fake_links": {
+    "result": "PASS",
+    "drones": 4,
+    "shared_start_time": true,
+    "landing_command_spread_ms": 2,
+    "ros_domain": 93
+  },
+  "fixes": [
+    "Idempotent Gazebo Land and shutdown interrupts",
+    "Serialized concurrent Live mission starts",
+    "Reject out-of-range mission fields",
+    "Camera blackout injection now covers streamed missions",
+    "Bounded large-fleet slot assignment with vectorized transit separation"
+  ],
+  "limitations": [
+    "Physical aircraft, radio links and firmware on hardware were not tested",
+    "Ten-drone planning was tested, not ten-drone Gazebo flight",
+    "Larger-fleet bounded search can conservatively reject a layout instead of finding every feasible assignment",
+    "Load figures describe this laptop during the test, not a production capacity guarantee",
+    "Fault flights preceded the final GCS circle phase change; that change was verified numerically, not in another fault flight."
+  ],
+  "raw_evidence_directory": "logs/verification_20261204",
+  "mission": {
+    "formation": "circle",
+    "drones": 4,
+    "radius_m": 0.4,
+    "height_m": 0.8,
+    "amplitude_m": 0.1,
+    "period_s": 8,
+    "speed_mps": 0.08,
+    "sep_guard": true
+  },
+  "restored_state": {
+    "gcs_url": "http://localhost:8000",
+    "gazebo_drones": 4,
+    "fault_injection": false,
+    "physical_links": [],
+    "invalid_radius_and_amplitude_http_status": 422
+  },
+  "tests": {
+    "full_suite_before_final_circle_change": "119 passed",
+    "final_circle_and_slot_regressions": "6 passed",
+    "circle_path_comparisons": 120,
+    "all_paths_full_suite": "120 passed after shared defaults across Live/CLI and simulations",
+    "shared_path_regressions": "9 passed, including clockwise, counterclockwise, GCS and legacy ROS"
+  },
+  "circle_path": "GCS circle wave phase is derived from orbital time offset. Constant speed and amplitude during the orbit preserve the shared 3D path; takeoff and slot transit remain separate.",
+  "updated_paths": [
+    "swarm/elq_mission.py (Live/CLI and firmware-in-loop)",
+    "swarm/elq_swarm.py",
+    "monitoring/gcs/backend/tools/elq_swarm_gcs.py",
+    "monitoring/gcs/backend/app/ros/simulator.py",
+    "sim/ros/pluto_swarm/scripts/oscillation_plan.py"
+  ],
+  "already_shared_path": "sim/ros/pluto_control/lqr_dob/trajectory_swarm.py",
+  "closed_circle_followup": {
+    "reason": "Time-shifted circles with fractional crests per lap did not retrace one closed spatial curve.",
+    "change": "All GCS modes use nearest whole crests per lap, preserving radius and speed; actual period shown in dialog. Live radius/frequency are not truncated.",
+    "verification": {
+      "pytest": "126 passed",
+      "frontend_tests": "2 passed",
+      "frontend_build": "passed"
+    }
+  }
+}

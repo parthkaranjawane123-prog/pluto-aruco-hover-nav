@@ -1,0 +1,56 @@
+plan: circle, 4 drones, closest approach 0.57 m, mission 29.1 s
+  drone3: slot start (+0.28, +0.28, 1.00) m, wave phase +45 deg
+  drone2: slot start (-0.28, +0.28, 1.00) m, wave phase +135 deg
+  drone1: slot start (-0.28, -0.28, 1.00) m, wave phase -135 deg
+  drone4: slot start (+0.28, -0.28, 1.00) m, wave phase -45 deg
+slots: moves to the slots keep >= 0.46 m apart (no pair closer than min(0.25, its start gap) by 0.00 m; total path 0.30 m); closest approach on the formation 0.57 m
+  drone3: from (+0.23, +0.23) to slot (+0.28, +0.28), wave phase +45 deg
+  drone2: from (-0.23, +0.23) to slot (-0.28, +0.28), wave phase +135 deg
+  drone1: from (-0.23, -0.23) to slot (-0.28, -0.28), wave phase -135 deg
+  drone4: from (+0.23, -0.23) to slot (+0.28, -0.28), wave phase -45 deg
+battery before: {'drone3': nan, 'drone2': nan, 'drone1': nan, 'drone4': nan}
+drone3: take-off
+drone3: holding at 1.02 m
+drone2: take-off
+drone2: holding at 1.02 m
+drone1: take-off
+drone1: holding at 1.01 m
+drone4: take-off
+drone4: holding at 1.02 m
+01:37:54 drone3 HOLD h 1.00 age 44ms rtt 4 V nan  | drone2 HOLD h 1.00 age 64ms rtt 4 V nan  | drone1 HOLD h 1.00 age 35ms rtt 4 V nan  | drone4 HOLD h 1.02 age 44ms rtt 4 V nan 
+01:37:54 drone3 HOLD h 1.00 age 60ms rtt 4 V nan  | drone2 HOLD h 1.00 age 46ms rtt 4 V nan  | drone1 HOLD h 1.00 age 75ms rtt 4 V nan  | drone4 HOLD h 0.99 age 60ms rtt 4 V nan 
+01:37:55 drone3 HOLD h 1.00 age 60ms rtt 4 V nan  | drone2 HOLD h 1.00 age 63ms rtt 4 V nan  | drone1 HOLD h 1.00 age 68ms rtt 4 V nan  | drone4 HOLD h 1.00 age 43ms rtt 4 V nan 
+01:37:56 drone3 HOLD h 1.00 age 28ms rtt 4 V nan  | drone2 HOLD h 1.00 age 47ms rtt 4 V nan  | drone1 HOLD h 1.00 age 35ms rtt 4 V nan  | drone4 HOLD h 1.00 age 61ms rtt 4 V nan 
+inter-drone distance failsafe OFF: onboard mission, distances only logged
+01:37:57 drone3 MISSION h 1.00 age 44ms rtt 4 V nan  | drone2 MISSION h 1.00 age 30ms rtt 4 V nan  | drone1 MISSION h 1.00 age 52ms rtt 4 V nan  | drone4 MISSION h 1.00 age 43ms rtt 4 V nan 
+01:37:58 drone3 MISSION h 1.00 age 61ms rtt 4 V nan  | drone2 MISSION h 1.00 age 47ms rtt 4 V nan  | drone1 MISSION h 1.00 age 24ms rtt 4 V nan  | drone4 MISSION h 1.00 age 61ms rtt 4 V nan 
+01:37:59 drone3 MISSION h 1.00 age 44ms rtt 4 V nan  | drone2 MISSION h 1.00 age 47ms rtt 4 V nan  | drone1 MISSION h 1.00 age 52ms rtt 4 V nan  | drone4 MISSION h 1.00 age 44ms rtt 4 V nan 
+01:38:01 drone3 MISSION h 1.00 age 44ms rtt 4 V nan  | drone2 MISSION h 1.00 age 47ms rtt 4 V nan  | drone1 MISSION h 1.00 age 41ms rtt 4 V nan  | drone4 MISSION h 1.00 age 61ms rtt 4 V nan 
+01:38:02 drone3 MISSION h 1.00 age 44ms rtt 4 V nan  | drone2 MISSION h 1.00 age 31ms rtt 4 V nan  | drone1 MISSION h 1.00 age 41ms rtt 4 V nan  | drone4 MISSION h 1.00 age 43ms rtt 4 V nan 
+01:38:03 drone3 MISSION h 1.00 age 41ms rtt 4 V nan  | drone2 MISSION h 1.00 age 47ms rtt 4 V nan  | drone1 MISSION h 1.00 age 35ms rtt 4 V nan  | drone4 MISSION h 1.00 age 43ms rtt 4 V nan 
+01:38:05 drone3 MISSION h 1.00 age 35ms rtt 4 V nan  | drone2 MISSION h 1.00 age 64ms rtt 4 V nan  | drone1 MISSION h 1.00 age 25ms rtt 4 V nan  | drone4 MISSION h 1.00 age 61ms rtt 4 V nan 
+01:38:06 drone3 MISSION h 1.04 age 35ms rtt 4 V nan  | drone2 MISSION h 0.97 age 31ms rtt 4 V nan  | drone1 MISSION h 0.96 age 35ms rtt 4 V nan  | drone4 MISSION h 1.04 age 43ms rtt 4 V nan 
+01:38:07 drone3 MISSION h 0.96 age 52ms rtt 4 V nan  | drone2 MISSION h 0.90 age 47ms rtt 4 V nan  | drone1 MISSION h 1.05 age 35ms rtt 4 V nan  | drone4 MISSION h 1.10 age 60ms rtt 4 V nan 
+01:38:09 drone3 MISSION h 0.88 age 42ms rtt 4 V nan  | drone2 MISSION h 0.99 age 30ms rtt 4 V nan  | drone1 MISSION h 1.12 age 35ms rtt 4 V nan  | drone4 MISSION h 1.00 age 44ms rtt 4 V nan 
+01:38:10 drone3 MISSION h 0.95 age 42ms rtt 4 V nan  | drone2 MISSION h 1.11 age 47ms rtt 4 V nan  | drone1 MISSION h 1.04 age 35ms rtt 4 V nan  | drone4 MISSION h 0.89 age 43ms rtt 4 V nan 
+01:38:11 drone3 MISSION h 1.09 age 42ms rtt 4 V nan  | drone2 MISSION h 1.08 age 46ms rtt 4 V nan  | drone1 MISSION h 0.91 age 41ms rtt 4 V nan  | drone4 MISSION h 0.91 age 43ms rtt 4 V nan 
+01:38:13 drone3 MISSION h 1.11 age 42ms rtt 4 V nan  | drone2 MISSION h 0.96 age 30ms rtt 4 V nan  | drone1 MISSION h 0.89 age 42ms rtt 4 V nan  | drone4 MISSION h 1.04 age 42ms rtt 4 V nan 
+01:38:14 drone3 MISSION h 1.00 age 52ms rtt 4 V nan  | drone2 MISSION h 0.88 age 24ms rtt 4 V nan  | drone1 MISSION h 1.00 age 42ms rtt 4 V nan  | drone4 MISSION h 1.12 age 33ms rtt 4 V nan 
+01:38:15 drone3 MISSION h 0.89 age 52ms rtt 4 V nan  | drone2 MISSION h 0.96 age 41ms rtt 4 V nan  | drone1 MISSION h 1.11 age 25ms rtt 4 V nan  | drone4 MISSION h 1.06 age 51ms rtt 4 V nan 
+01:38:17 drone3 MISSION h 0.91 age 35ms rtt 4 V nan  | drone2 MISSION h 1.08 age 73ms rtt 4 V nan  | drone1 MISSION h 1.09 age 35ms rtt 4 V nan  | drone4 MISSION h 0.92 age 33ms rtt 4 V nan 
+01:38:18 drone3 MISSION h 1.04 age 35ms rtt 4 V nan  | drone2 MISSION h 1.11 age 74ms rtt 4 V nan  | drone1 MISSION h 0.96 age 52ms rtt 4 V nan  | drone4 MISSION h 0.89 age 34ms rtt 4 V nan 
+01:38:19 drone3 MISSION h 1.12 age 35ms rtt 4 V nan  | drone2 MISSION h 1.02 age 40ms rtt 4 V nan  | drone1 MISSION h 0.88 age 35ms rtt 4 V nan  | drone4 MISSION h 0.99 age 51ms rtt 4 V nan 
+01:38:21 drone3 MISSION h 1.06 age 36ms rtt 4 V nan  | drone2 MISSION h 0.90 age 41ms rtt 4 V nan  | drone1 MISSION h 0.94 age 52ms rtt 4 V nan  | drone4 MISSION h 1.11 age 51ms rtt 4 V nan 
+01:38:22 drone3 MISSION h 0.92 age 69ms rtt 4 V nan  | drone2 MISSION h 0.91 age 58ms rtt 4 V nan  | drone1 MISSION h 1.08 age 35ms rtt 4 V nan  | drone4 MISSION h 1.10 age 34ms rtt 4 V nan 
+01:38:23 drone3 MISSION h 0.88 age 51ms rtt 4 V nan  | drone2 MISSION h 1.03 age 40ms rtt 4 V nan  | drone1 MISSION h 1.12 age 51ms rtt 4 V nan  | drone4 MISSION h 0.97 age 50ms rtt 4 V nan 
+01:38:25 drone3 MISSION h 0.98 age 35ms rtt 4 V nan  | drone2 MISSION h 1.12 age 57ms rtt 4 V nan  | drone1 MISSION h 1.02 age 51ms rtt 4 V nan  | drone4 MISSION h 0.88 age 50ms rtt 4 V nan 
+01:38:26 drone3 MISSION h 1.11 age 35ms rtt 4 V nan  | drone2 MISSION h 1.05 age 40ms rtt 4 V nan  | drone1 MISSION h 0.89 age 75ms rtt 4 V nan  | drone4 MISSION h 0.93 age 34ms rtt 4 V nan 
+01:38:27 drone3 MISSION h 1.10 age 35ms rtt 4 V nan  | drone2 MISSION h 0.93 age 58ms rtt 4 V nan  | drone1 MISSION h 0.90 age 34ms rtt 4 V nan  | drone4 MISSION h 1.07 age 34ms rtt 4 V nan 
+01:38:29 drone3 MISSION h 0.98 age 59ms rtt 4 V nan  | drone2 MISSION h 0.89 age 47ms rtt 4 V nan  | drone1 MISSION h 1.03 age 58ms rtt 4 V nan  | drone4 MISSION h 1.11 age 60ms rtt 4 V nan 
+01:38:30 drone3 MISSION h 0.89 age 42ms rtt 4 V nan  | drone2 MISSION h 0.99 age 64ms rtt 4 V nan  | drone1 MISSION h 1.11 age 35ms rtt 4 V nan  | drone4 MISSION h 1.02 age 43ms rtt 4 V nan 
+01:38:31 drone3 MISSION h 0.96 age 42ms rtt 4 V nan  | drone2 MISSION h 1.05 age 31ms rtt 4 V nan  | drone1 MISSION h 1.04 age 52ms rtt 4 V nan  | drone4 MISSION h 0.95 age 44ms rtt 4 V nan 
+01:38:33 drone3 MISSION h 1.00 age 42ms rtt 4 V nan  | drone2 MISSION h 1.01 age 30ms rtt 4 V nan  | drone1 MISSION h 1.00 age 35ms rtt 4 V nan  | drone4 MISSION h 0.99 age 61ms rtt 4 V nan 
+01:38:34 drone3 MISSION h 1.00 age 42ms rtt 4 V nan  | drone2 MISSION h 1.00 age 31ms rtt 4 V nan  | drone1 MISSION h 1.00 age 52ms rtt 4 V nan  | drone4 MISSION h 1.00 age 61ms rtt 4 V nan 
+01:38:35 drone3 MISSION h 1.00 age 58ms rtt 4 V nan  | drone2 MISSION h 1.00 age 47ms rtt 4 V nan  | drone1 MISSION h 1.00 age 41ms rtt 4 V nan  | drone4 MISSION h 1.00 age 61ms rtt 4 V nan 
+SEP_GUARD summary: off, min distance 0.458 m (drone2-drone1) (every airborne drone)
+battery after: {'drone3': nan, 'drone2': nan, 'drone1': nan, 'drone4': nan}

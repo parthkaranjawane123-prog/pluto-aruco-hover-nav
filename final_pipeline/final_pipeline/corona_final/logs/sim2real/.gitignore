@@ -1,0 +1,2 @@
+# raw Gazebo runs ( tens of MB each ): commit only the runs a report cites, with git add -f
+logs/

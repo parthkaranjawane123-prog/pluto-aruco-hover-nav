@@ -1,0 +1,7 @@
+[INFO] [1796329938.377866746] [elq_sitl_link_drone3]: drone3: sim drone pluto_3, firmware 127.0.0.1:2325, firmware x/y law, 23 params from sim/sim2real/real_config/params_0441.yaml
+[INFO] [1796329947.949574636] [elq_sitl_link_drone3]: drone3: 18 parameters set
+[INFO] [1796329949.028487891] [elq_sitl_link_drone3]: drone3: command enable
+[INFO] [1796329949.228464958] [elq_sitl_link_drone3]: drone3: command arm
+[INFO] [1796329949.578705812] [elq_sitl_link_drone3]: drone3: command takeoff
+[INFO] [1796329984.178273701] [elq_sitl_link_drone3]: drone3: command stream
+[WARN] [1796329999.225021299] [elq_sitl_link_drone3]: drone3: INJECTED communication loss (link silent from now on)

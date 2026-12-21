@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Flight logs, recorded video, and captured images
+**/flight_logs/
+**/captures/
+*.log
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.wav
+
+# Local IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large raw archives and upstream firmware source tree
+7882/*.tar.gz
+firmware_ws28py/ws28py_source/

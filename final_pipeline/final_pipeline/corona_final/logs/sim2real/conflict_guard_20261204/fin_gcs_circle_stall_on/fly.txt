@@ -1,0 +1,70 @@
+plan: circle, 4 drones, closest approach 0.57 m, mission 29.1 s
+  drone3: slot start (+0.28, +0.28, 1.00) m, wave phase +45 deg
+  drone2: slot start (-0.28, +0.28, 1.00) m, wave phase +135 deg
+  drone1: slot start (-0.28, -0.28, 1.00) m, wave phase -135 deg
+  drone4: slot start (+0.28, -0.28, 1.00) m, wave phase -45 deg
+slots: moves to the slots keep >= 0.46 m apart (no pair closer than min(0.25, its start gap) by 0.00 m; total path 0.30 m); closest approach on the formation 0.57 m
+  drone3: from (+0.23, +0.23) to slot (+0.28, +0.28), wave phase +45 deg
+  drone2: from (-0.23, +0.23) to slot (-0.28, +0.28), wave phase +135 deg
+  drone1: from (-0.23, -0.23) to slot (-0.28, -0.28), wave phase -135 deg
+  drone4: from (+0.23, -0.23) to slot (+0.28, -0.28), wave phase -45 deg
+battery before: {'drone3': nan, 'drone2': nan, 'drone1': nan, 'drone4': nan}
+drone3: take-off
+drone3: holding at 1.03 m
+drone2: take-off
+drone2: holding at 1.02 m
+drone1: take-off
+drone1: holding at 1.02 m
+drone4: take-off
+drone4: holding at 1.02 m
+01:40:14 drone3 HOLD h 1.00 age 45ms rtt 4 V nan  | drone2 HOLD h 1.00 age 30ms rtt 4 V nan  | drone1 HOLD h 1.00 age 55ms rtt 4 V nan  | drone4 HOLD h 1.02 age 41ms rtt 4 V nan 
+01:40:15 drone3 HOLD h 1.00 age 45ms rtt 4 V nan  | drone2 HOLD h 1.00 age 39ms rtt 4 V nan  | drone1 HOLD h 1.00 age 29ms rtt 4 V nan  | drone4 HOLD h 0.98 age 58ms rtt 4 V nan 
+01:40:15 drone3 HOLD h 1.00 age 28ms rtt 4 V nan  | drone2 HOLD h 1.00 age 22ms rtt 4 V nan  | drone1 HOLD h 1.00 age 44ms rtt 4 V nan  | drone4 HOLD h 1.01 age 42ms rtt 4 V nan 
+01:40:16 drone3 HOLD h 1.00 age 45ms rtt 4 V nan  | drone2 HOLD h 1.00 age 57ms rtt 4 V nan  | drone1 HOLD h 1.00 age 71ms rtt 4 V nan  | drone4 HOLD h 0.99 age 57ms rtt 4 V nan 
+GCS_TIMER 1796328616.955 1796328656.087
+inter-drone distance failsafe ON (conflict guard, laptop-streamed, synchronised clocks): floor 0.150 m, conflict < 0.320 m, clear > 0.382 m, plan >= 0.351 m, braking 0.58 m/s^2, closest planned approach 0.460 m
+01:40:18 drone3 STREAM h 1.00 age 60ms rtt 4 V nan  | drone2 STREAM h 1.00 age 56ms rtt 4 V nan  | drone1 STREAM h 1.00 age 29ms rtt 4 V nan  | drone4 STREAM h 1.03 age 42ms rtt 4 V nan 
+01:40:19 drone3 STREAM h 1.00 age 28ms rtt 4 V nan  | drone2 STREAM h 1.00 age 56ms rtt 4 V nan  | drone1 STREAM h 1.00 age 29ms rtt 4 V nan  | drone4 STREAM h 1.03 age 58ms rtt 4 V nan 
+01:40:20 drone3 STREAM h 1.00 age 28ms rtt 4 V nan  | drone2 STREAM h 1.00 age 30ms rtt 4 V nan  | drone1 STREAM h 1.00 age 29ms rtt 4 V nan  | drone4 STREAM h 1.02 age 58ms rtt 4 V nan 
+01:40:21 drone3 STREAM h 1.00 age 45ms rtt 4 V nan  | drone2 STREAM h 1.00 age 29ms rtt 4 V nan  | drone1 STREAM h 1.00 age 61ms rtt 4 V nan  | drone4 STREAM h 1.01 age 41ms rtt 4 V nan 
+01:40:22 drone3 STREAM h 1.00 age 45ms rtt 4 V nan  | drone2 STREAM h 1.00 age 39ms rtt 4 V nan  | drone1 STREAM h 1.00 age 28ms rtt 4 V nan  | drone4 STREAM h 1.01 age 58ms rtt 4 V nan 
+01:40:23 drone3 STREAM h 1.00 age 60ms rtt 4 V nan  | drone2 STREAM h 1.00 age 23ms rtt 4 V nan  | drone1 STREAM h 1.00 age 29ms rtt 4 V nan  | drone4 STREAM h 1.00 age 57ms rtt 4 V nan 
+01:40:24 drone3 STREAM h 1.00 age 44ms rtt 4 V nan  | drone2 STREAM h 1.00 age 46ms rtt 4 V nan  | drone1 STREAM h 1.00 age 29ms rtt 4 V nan  | drone4 STREAM h 1.00 age 58ms rtt 4 V nan 
+01:40:25 drone3 STREAM h 1.00 age 44ms rtt 4 V nan  | drone2 STREAM h 1.00 age 39ms rtt 4 V nan  | drone1 STREAM h 1.00 age 62ms rtt 4 V nan  | drone4 STREAM h 1.00 age 58ms rtt 4 V nan 
+01:40:26 drone3 STREAM h 1.02 age 45ms rtt 4 V nan  | drone2 STREAM h 1.00 age 30ms rtt 4 V nan  | drone1 STREAM h 0.98 age 45ms rtt 4 V nan  | drone4 STREAM h 1.00 age 41ms rtt 4 V nan 
+01:40:27 drone3 STREAM h 1.03 age 61ms rtt 4 V nan  | drone2 STREAM h 0.94 age 39ms rtt 4 V nan  | drone1 STREAM h 0.97 age 45ms rtt 4 V nan  | drone4 STREAM h 1.07 age 58ms rtt 4 V nan 
+01:40:28 drone3 STREAM h 0.94 age 78ms rtt 4 V nan  | drone2 STREAM h 0.90 age 56ms rtt 4 V nan  | drone1 STREAM h 1.06 age 45ms rtt 4 V nan  | drone4 STREAM h 1.10 age 42ms rtt 4 V nan 
+01:40:29 drone3 STREAM h 0.88 age 61ms rtt 4 V nan  | drone2 STREAM h 0.99 age 30ms rtt 4 V nan  | drone1 STREAM h 1.13 age 29ms rtt 4 V nan  | drone4 STREAM h 1.02 age 42ms rtt 4 V nan 
+01:40:30 drone3 STREAM h 0.90 age 45ms rtt 4 V nan  | drone2 STREAM h 1.08 age 38ms rtt 4 V nan  | drone1 STREAM h 1.09 age 29ms rtt 4 V nan  | drone4 STREAM h 0.92 age 41ms rtt 4 V nan 
+01:40:31 drone3 STREAM h 1.00 age 78ms rtt 4 V nan  | drone2 STREAM h 1.12 age 56ms rtt 4 V nan  | drone1 STREAM h 0.99 age 39ms rtt 4 V nan  | drone4 STREAM h 0.88 age 42ms rtt 4 V nan 
+01:40:32 drone3 STREAM h 1.10 age 61ms rtt 4 V nan  | drone2 STREAM h 1.07 age 39ms rtt 4 V nan  | drone1 STREAM h 0.90 age 29ms rtt 4 V nan  | drone4 STREAM h 0.92 age 58ms rtt 4 V nan 
+01:40:33 drone3 STREAM h 1.12 age 60ms rtt 4 V nan  | drone2 STREAM h 1.09 age 47ms rtt 4 V nan  | drone1 STREAM h 0.88 age 45ms rtt 4 V nan  | drone4 STREAM h 1.03 age 41ms rtt 4 V nan 
+01:40:34 drone3 STREAM h 1.06 age 61ms rtt 4 V nan  | drone2 STREAM h 1.09 age 56ms rtt 4 V nan  | drone1 STREAM h 0.94 age 29ms rtt 4 V nan  | drone4 STREAM h 1.11 age 42ms rtt 4 V nan 
+01:40:35 drone3 STREAM h 1.02 age 45ms rtt 4 V nan  | drone2 STREAM h 1.09 age 40ms rtt 4 V nan  | drone1 STREAM h 0.98 age 39ms rtt 4 V nan  | drone4 STREAM h 1.12 age 58ms rtt 4 V nan 
+01:40:36 drone3 STREAM h 1.01 age 61ms rtt 4 V nan  | drone2 STREAM h 1.09 age 40ms rtt 4 V nan  | drone1 STREAM h 0.98 age 45ms rtt 4 V nan  | drone4 STREAM h 1.12 age 42ms rtt 4 V nan 
+01:40:37 drone3 STREAM h 1.01 age 28ms rtt 4 V nan  | drone2 STREAM h 1.08 age 23ms rtt 4 V nan  | drone1 STREAM h 0.99 age 29ms rtt 4 V nan  | drone4 STREAM h 1.12 age 41ms rtt 4 V nan 
+01:40:38 drone3 STREAM h 1.01 age 44ms rtt 4 V nan  | drone2 STREAM h 1.08 age 30ms rtt 4 V nan  | drone1 STREAM h 0.99 age 45ms rtt 4 V nan  | drone4 STREAM h 1.12 age 41ms rtt 4 V nan 
+01:40:39 drone3 STREAM h 1.01 age 78ms rtt 4 V nan  | drone2 STREAM h 1.08 age 40ms rtt 4 V nan  | drone1 STREAM h 0.99 age 28ms rtt 4 V nan  | drone4 STREAM h 1.12 age 41ms rtt 4 V nan 
+01:40:41 drone3 STREAM h 1.01 age 45ms rtt 4 V nan  | drone2 STREAM h 1.01 age 23ms rtt 4 V nan  | drone1 STREAM h 0.99 age 45ms rtt 4 V nan  | drone4 STREAM h 1.12 age 41ms rtt 4 V nan 
+01:40:42 drone3 STREAM h 1.01 age 45ms rtt 4 V nan  | drone2 STREAM h 0.97 age 57ms rtt 4 V nan  | drone1 STREAM h 0.99 age 28ms rtt 4 V nan  | drone4 STREAM h 1.12 age 58ms rtt 4 V nan 
+01:40:43 drone3 STREAM h 0.97 age 45ms rtt 4 V nan  | drone2 STREAM h 0.88 age 23ms rtt 4 V nan  | drone1 STREAM h 1.04 age 38ms rtt 4 V nan  | drone4 STREAM h 1.12 age 42ms rtt 4 V nan 
+01:40:44 drone3 STREAM h 0.90 age 61ms rtt 4 V nan  | drone2 STREAM h 0.88 age 57ms rtt 4 V nan  | drone1 STREAM h 1.11 age 45ms rtt 4 V nan  | drone4 STREAM h 1.07 age 25ms rtt 4 V nan 
+01:40:45 drone3 STREAM h 0.88 age 60ms rtt 4 V nan  | drone2 STREAM h 0.97 age 23ms rtt 4 V nan  | drone1 STREAM h 1.12 age 55ms rtt 4 V nan  | drone4 STREAM h 0.97 age 58ms rtt 4 V nan 
+01:40:46 drone3 STREAM h 0.96 age 28ms rtt 4 V nan  | drone2 STREAM h 1.08 age 23ms rtt 4 V nan  | drone1 STREAM h 1.03 age 45ms rtt 4 V nan  | drone4 STREAM h 0.88 age 58ms rtt 4 V nan 
+01:40:47 drone3 STREAM h 1.07 age 61ms rtt 4 V nan  | drone2 STREAM h 1.13 age 57ms rtt 4 V nan  | drone1 STREAM h 0.93 age 39ms rtt 4 V nan  | drone4 STREAM h 0.90 age 42ms rtt 4 V nan 
+01:40:48 drone3 STREAM h 1.12 age 45ms rtt 4 V nan  | drone2 STREAM h 1.06 age 57ms rtt 4 V nan  | drone1 STREAM h 0.88 age 29ms rtt 4 V nan  | drone4 STREAM h 0.99 age 41ms rtt 4 V nan 
+01:40:49 drone3 STREAM h 1.09 age 45ms rtt 4 V nan  | drone2 STREAM h 0.95 age 38ms rtt 4 V nan  | drone1 STREAM h 0.91 age 38ms rtt 4 V nan  | drone4 STREAM h 1.09 age 41ms rtt 4 V nan 
+01:40:50 drone3 STREAM h 1.00 age 44ms rtt 4 V nan  | drone2 STREAM h 0.88 age 23ms rtt 4 V nan  | drone1 STREAM h 1.01 age 29ms rtt 4 V nan  | drone4 STREAM h 1.13 age 58ms rtt 4 V nan 
+01:40:51 drone3 STREAM h 0.89 age 61ms rtt 4 V nan  | drone2 STREAM h 0.89 age 73ms rtt 4 V nan  | drone1 STREAM h 1.11 age 45ms rtt 4 V nan  | drone4 STREAM h 1.05 age 58ms rtt 4 V nan 
+01:40:52 drone3 STREAM h 0.89 age 44ms rtt 4 V nan  | drone2 STREAM h 1.01 age 56ms rtt 4 V nan  | drone1 STREAM h 1.11 age 29ms rtt 4 V nan  | drone4 STREAM h 0.95 age 41ms rtt 4 V nan 
+01:40:53 drone3 STREAM h 0.97 age 45ms rtt 4 V nan  | drone2 STREAM h 1.10 age 39ms rtt 4 V nan  | drone1 STREAM h 1.03 age 29ms rtt 4 V nan  | drone4 STREAM h 0.88 age 41ms rtt 4 V nan 
+01:40:54 drone3 STREAM h 1.07 age 45ms rtt 4 V nan  | drone2 STREAM h 1.12 age 40ms rtt 4 V nan  | drone1 STREAM h 0.93 age 29ms rtt 4 V nan  | drone4 STREAM h 0.90 age 41ms rtt 4 V nan 
+01:40:55 drone3 STREAM h 1.13 age 28ms rtt 4 V nan  | drone2 STREAM h 1.05 age 28ms rtt 4 V nan  | drone1 STREAM h 0.88 age 54ms rtt 4 V nan  | drone4 STREAM h 1.02 age 57ms rtt 4 V nan 
+01:40:56 drone3 STREAM h 1.07 age 60ms rtt 4 V nan  | drone2 STREAM h 0.93 age 57ms rtt 4 V nan  | drone1 STREAM h 0.93 age 28ms rtt 4 V nan  | drone4 STREAM h 1.10 age 42ms rtt 4 V nan 
+01:40:57 drone3 STREAM h 0.97 age 45ms rtt 4 V nan  | drone2 STREAM h 0.87 age 39ms rtt 4 V nan  | drone1 STREAM h 1.04 age 29ms rtt 4 V nan  | drone4 STREAM h 1.12 age 58ms rtt 4 V nan 
+01:40:58 drone3 STREAM h 0.88 age 27ms rtt 4 V nan  | drone2 STREAM h 0.93 age 30ms rtt 4 V nan  | drone1 STREAM h 1.12 age 72ms rtt 4 V nan  | drone4 STREAM h 1.02 age 75ms rtt 4 V nan 
+01:40:59 drone3 STREAM h 0.93 age 27ms rtt 4 V nan  | drone2 STREAM h 1.03 age 38ms rtt 4 V nan  | drone1 STREAM h 1.06 age 44ms rtt 4 V nan  | drone4 STREAM h 0.94 age 42ms rtt 4 V nan 
+01:41:00 drone3 STREAM h 1.01 age 45ms rtt 4 V nan  | drone2 STREAM h 1.06 age 56ms rtt 4 V nan  | drone1 STREAM h 0.99 age 62ms rtt 4 V nan  | drone4 STREAM h 0.96 age 58ms rtt 4 V nan 
+01:41:02 drone3 STREAM h 1.00 age 45ms rtt 4 V nan  | drone2 STREAM h 1.01 age 56ms rtt 4 V nan  | drone1 STREAM h 1.00 age 44ms rtt 4 V nan  | drone4 STREAM h 1.00 age 75ms rtt 4 V nan 
+SEP_GUARD summary: on, min distance 0.373 m (drone3-drone2) (every airborne drone), events 0, landed []
+battery after: {'drone3': nan, 'drone2': nan, 'drone1': nan, 'drone4': nan}

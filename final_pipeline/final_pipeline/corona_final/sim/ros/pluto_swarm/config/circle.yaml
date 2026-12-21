@@ -1,0 +1,11 @@
+# CIRCLE formation (ros2 launch pluto_swarm circle.launch.py). Any key of swarm.yaml may be overridden here.
+formation:
+  type: circle
+  height: 1.0            # m above ground
+  # radius: 0.5          # m; default from spacing (gap between neighbours = flow.cell)
+  # spacing: 0.40
+  # start_angle_deg: 0   # first slot direction, from camera +x towards +y
+  # centre: [0.0, 0.0]   # camera frame; default: centre of the drones (moved into the view if needed)
+
+oscillation:
+  orbit: true            # the ring turns about its centre while it waves (orbit_period_s in swarm.yaml)

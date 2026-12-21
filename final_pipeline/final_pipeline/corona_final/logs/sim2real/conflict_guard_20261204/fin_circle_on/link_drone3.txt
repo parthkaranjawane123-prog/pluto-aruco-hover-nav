@@ -1,0 +1,24 @@
+[INFO] [1796327827.126707900] [elq_sitl_link_drone3]: drone3: sim drone pluto_3, firmware 127.0.0.1:2325, firmware x/y law, 23 params from sim/sim2real/real_config/params_0441.yaml
+[INFO] [1796327836.369748230] [elq_sitl_link_drone3]: drone3: 18 parameters set
+[INFO] [1796327837.526867820] [elq_sitl_link_drone3]: drone3: command enable
+[INFO] [1796327837.728314422] [elq_sitl_link_drone3]: drone3: command arm
+[INFO] [1796327838.031054123] [elq_sitl_link_drone3]: drone3: command takeoff
+[INFO] [1796327872.380707861] [elq_sitl_link_drone3]: drone3: command stream
+[INFO] [1796327912.233795801] [elq_sitl_link_drone3]: drone3: command land
+[INFO] [1796327921.093643594] [elq_sitl_link_drone3]: drone3: LANDED -> disarm
+Traceback (most recent call last):
+  File "sim/sim2real/elq_sitl_link.py", line 490, in <module>
+    main()
+  File "sim/sim2real/elq_sitl_link.py", line 480, in main
+    rclpy.spin(node)
+  File "<ros2_humble>/install/rclpy/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "<ros2_humble>/install/rclpy/local/lib/python3.10/dist-packages/rclpy/executors.py", line 808, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "<ros2_humble>/install/rclpy/local/lib/python3.10/dist-packages/rclpy/executors.py", line 797, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "<ros2_humble>/install/rclpy/local/lib/python3.10/dist-packages/rclpy/executors.py", line 780, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "<ros2_humble>/install/rclpy/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException

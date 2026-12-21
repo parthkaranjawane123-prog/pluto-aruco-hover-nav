@@ -1,0 +1,1 @@
+MagisV2 tag v3.9.1 (commit 678e1a4), exported unmodified from github.com/DronaAviation/MagisV2 on 2026-11-20 - the firmware real drone4 runs.

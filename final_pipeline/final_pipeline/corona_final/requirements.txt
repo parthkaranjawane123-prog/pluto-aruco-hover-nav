@@ -1,0 +1,10 @@
+# Python dependencies ( pip, into ROS 2 Humble's python 3.10 ). The Dockerfile installs these.
+# System / ROS 2 packages ( apt ): see the Dockerfile - ros-humble-desktop, ros-humble-ros-gz ( Gazebo Fortress ),
+# ros-humble-apriltag-ros, cv-bridge, rviz2, python3-numpy / scipy / yaml / matplotlib / pytest, adb, dfu-util.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+websockets>=13
+pyyaml>=6
+numpy<2                       # keep apt's cv_bridge / scipy working
+opencv-python-headless<4.11
+pytest>=7.4                   # sim/tests ( apt pytest 6 breaks with the ROS plugins )

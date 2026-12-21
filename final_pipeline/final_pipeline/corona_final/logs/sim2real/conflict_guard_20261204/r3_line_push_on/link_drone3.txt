@@ -1,0 +1,7 @@
+[INFO] [1796329562.145141272] [elq_sitl_link_drone3]: drone3: sim drone pluto_3, firmware 127.0.0.1:2325, firmware x/y law, 23 params from sim/sim2real/real_config/params_0441.yaml
+[INFO] [1796329569.502436529] [elq_sitl_link_drone3]: drone3: 18 parameters set
+[INFO] [1796329570.611647130] [elq_sitl_link_drone3]: drone3: command enable
+[INFO] [1796329570.811666228] [elq_sitl_link_drone3]: drone3: command arm
+[INFO] [1796329571.182321524] [elq_sitl_link_drone3]: drone3: command takeoff
+[INFO] [1796329605.610401982] [elq_sitl_link_drone3]: drone3: command stream
+[INFO] [1796329667.346192666] [elq_sitl_link_drone3]: drone3: command land

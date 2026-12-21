@@ -1,0 +1,115 @@
+gcs:
+  router_ip: 192.168.0.1
+  ssid: Gazebo-SITL
+  bridge_key: pluto-bridge
+  ping:
+    enabled: true
+    interval_s: 2.0
+  estop:
+    enabled: false
+    topic: /gcs/emergency_stop
+    msg_type: std_msgs/msg/String
+  
+  commands:
+    enabled: false
+    topic: /gcs/command
+    msg_type: std_msgs/msg/String
+  
+  maintenance:
+    firmware: ../../../control/firmware/hex/elq_final2_PRIMUS_V5.bin  
+    backup_dir: ../../../logs/runtime/fw_backups     
+    port: 23
+
+  elq:
+    enabled: true
+    dir: ../../../
+    host_dir: ../../../control
+    mission_dir: ../../../swarm
+    config_dir: ../../../config/drones
+    extra_host: [../../../monitoring]
+    log_dir: ../../../logs/runtime/live
+    link_args: [--params, config/params/params_d3_final.yaml, --pose-hz, "20", --stat-hz, "5", --diag-hz, "0", --fc-hz, "2", --raw]
+    swarm_args: [--stagger]
+    auto_connect: true          
+    auto_connect_s: 5
+    low_battery_v: 3.6          
+  camera:
+    script: ../../../localization/start_camera_gcs.sh   
+    process: shapecam_ros_bridge.py
+  
+  sim:
+    autostart: true
+    drones: 10                  
+  
+  gazebo:
+    camera_model: synthetic     
+    max_drones: 10             
+    max_speed: 1.1              
+    window: true                
+
+
+drones:
+  - id: 1
+    name: drone1
+    control_state_topic: /drone1/drone/control_state
+    pose_topic: /drone1/whycon/poses
+    tag_id: 3
+    pose_index: 0
+    color: "#4cc9f0"
+  - id: 2
+    name: drone2
+    control_state_topic: /drone2/drone/control_state
+    pose_topic: /drone2/whycon/poses
+    tag_id: 5
+    pose_index: 0
+    color: "#a78bfa"
+  - id: 3
+    name: drone3
+    control_state_topic: /drone3/drone/control_state
+    pose_topic: /drone3/whycon/poses
+    tag_id: 7
+    pose_index: 0
+    color: "#f472b6"
+  - id: 4
+    name: drone4
+    control_state_topic: /drone4/drone/control_state
+    pose_topic: /drone4/whycon/poses
+    tag_id: 6
+    pose_index: 0
+    color: "#e3c9a0"
+  - id: 5
+    name: drone5
+    control_state_topic: /drone5/drone/control_state
+    pose_topic: /drone5/whycon/poses
+    tag_id: null    
+    pose_index: 0
+    color: "#5eead4"
+
+
+ros:
+  domain_id: null
+  control_state:
+    msg_type: drona/msg/ControlState
+    fields:
+      armed:        state          # bool(state): 0 = disarmed, 1..4 = armed
+      flying:       null
+      mode:         state          
+      failsafe:     null
+      battery:      null
+      battery_unit: volts
+      target_x:     tgt_x_m
+      target_y:     tgt_y_m
+      target_z:     tgt_h_m
+      error_x:      null           
+      error_y:      null
+      error_z:      null
+      roll:         null
+      pitch:        null
+      yaw:          null
+    target_scale: 1.0              
+    mode_names: [DISARMED, ARMED, TAKEOFF, FLYING, LANDING]   
+
+  
+  mission:
+    topic: /gcs/mission
+    msg_type: std_msgs/msg/String

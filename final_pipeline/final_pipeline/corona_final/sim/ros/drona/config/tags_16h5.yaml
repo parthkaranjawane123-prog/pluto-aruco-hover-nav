@@ -1,0 +1,12 @@
+apriltag:
+  ros__parameters:
+    family: "16h5"
+    size: 0.05   # black-square edge in metres (was 0.08, before that 0.025823655)
+    image_transport: "raw"
+    detector:
+      threads: 4      # was 2: decode keeps up when other programs load the CPU
+      decimate: 1.0   # sim camera now 1280x720 (tags ~14 px): quads on the full image (was 2.0 at 2560x1440)
+      blur: 0.0
+      refine: true
+      sharpening: 0.25
+    pose_estimation_method: "pnp"

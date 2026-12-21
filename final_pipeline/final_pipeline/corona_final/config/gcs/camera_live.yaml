@@ -1,0 +1,31 @@
+arena:
+  x_min: -1.5
+  x_max: 1.5
+  y_min: -2.0
+  y_max: 2.0
+  z_max: 2.0
+  home: []
+localization:
+  topic: /drone1/whycon/poses
+  msg_type: geometry_msgs/msg/PoseArray
+  scale: 0.1
+  swap_xy: false
+  invert_x: false
+  invert_y: false
+  invert_z: true
+  offset:
+  - 0.0
+  - 0.0
+  - 3.0
+projection:
+  mode: camera_info
+  info_topic: /camera/camera/color/camera_info
+  overlay: true
+image:
+  stream_url: http://192.168.0.239:8080/stream
+  topic: /camera/camera/color/image_raw
+  msg_type: sensor_msgs/msg/Image
+  rotate: ccw
+  width: 1280
+  max_fps: 60
+  jpeg_quality: 70

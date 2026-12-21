@@ -1,0 +1,31 @@
+arena:
+  x_min: -0.8
+  x_max:  0.8
+  y_min: -0.8
+  y_max:  0.8
+  z_max:  1.55
+  
+  home: [[-0.23, -0.23], [-0.23, 0.23], [0.23, 0.23], [0.23, -0.23]]
+
+localization:
+  topic: /apriltag/poses
+  msg_type: geometry_msgs/msg/PoseArray
+
+  scale: 1.0
+  swap_xy: false
+  invert_x: false
+  invert_y: false
+  invert_z: false
+
+  offset: [0.0, 0.0, 0.0]
+
+projection:
+  height_m: 4.0
+  hfov_deg: 60
+  overlay: true
+
+image:
+  topic: /image_raw
+  msg_type: sensor_msgs/msg/Image
+  max_fps: 8
+  jpeg_quality: 60

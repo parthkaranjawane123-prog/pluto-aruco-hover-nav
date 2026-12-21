@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime logs
+*.log
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+
+# per-drone runtime state (trim memory)
+swarm/state/
+
+# SITL workspace colcon outputs (./build.sh), generated GUI settings and GUI frontend dependencies
+build/
+install/
+log/
+docker/gcs_config/
+monitoring/gcs/frontend/node_modules/
+scripts/run_logs/
+scripts/flight_logs/
+
+# Runtime output (logs, firmware backups, GUI data, Docker /data)
+logs/runtime/

@@ -1,0 +1,7 @@
+# elq link config for drone1 (router, direct TCP; from swarm_test/config/drone1.yaml)
+drone:
+  name: drone1
+  ip: 192.168.0.60
+  port: 23
+elq:
+  drone_id: 1

@@ -1,0 +1,8 @@
+kind: circle
+drones: 1
+spacing_m: 0.4
+radius_m: 0.5
+height_m: 0.8
+amplitude_m: 0.15
+period_s: 6.0
+speed_mps: 0.08

@@ -1,0 +1,102 @@
+# =============================================================================================
+#  swarm.yaml - EVERY setting of the swarm mission. Edit, then restart the launch (no rebuild).
+#  line.yaml / circle.yaml only describe the formation and may override any key of this file.
+#  Units: metres, seconds, Hz. Camera frame: x, y as the overhead camera sees them, z = height.
+# =============================================================================================
+
+# ---- simulator (line/circle.launch.py sim:=true) ---------------------------------------------
+sim:
+  drones: 4                      # how many drones Gazebo spawns (1-10)
+  auto_start: true               # start the mission as soon as every drone is ready
+  image_topic: /image_raw
+  camera_info_topic: /camera_info
+
+# ---- real hardware (line/circle.launch.py sim:=false) ----------------------------------------
+# One entry per drone. Each Pluto must be reachable at its own IP (drones joined to one Wi-Fi
+# router in station mode). tag_id = the AprilTag (family 16h5) printed on that drone.
+# Drones may stand anywhere inside the camera view, at least min_separation apart.
+hardware:
+  auto_start: false              # real drones: arm only on  ros2 service call /swarm/start std_srvs/srv/Trigger
+  image_topic: /camera/image_raw          # your camera driver's topics
+  camera_info_topic: /camera/camera_info
+  drones:
+    - {name: pluto_1, tag_id: 0, ip: 192.168.0.35, port: 23}
+    - {name: pluto_2, tag_id: 1, ip: 192.168.0.105, port: 23}
+    - {name: pluto_3, tag_id: 2, ip: 192.168.0.147, port: 23}
+    - {name: pluto_4, tag_id: 3, ip: 192.168.0.60, port: 23}
+
+# ---- mission flow ------------------------------------------------------------------------------
+land_at_end: true
+
+takeoff_height: 0.5
+hold_time: 5.0
+takeoff_settle_s: 3.0
+# ---- oscillation once the formation is reached ----------------------------------------------
+# z = slot height + amplitude * sin(2*pi*frequency*t + phase); phase from the left-to-right order
+# of the slots (leftmost = 0 deg, next + phase_step_deg). Speeds are checked before arming.
+oscillation:
+  enabled: false
+  amplitude: 0.05
+  frequency: 0.025
+  phase_step_deg: auto
+  order_axis: 0
+  leftmost_is_min: true
+
+  start_delay_s: 5.0
+  ramp_s: 20.0
+  duration_s: 60.0
+
+  rate_hz: 40
+  max_tracking_error: 0.25
+
+  orbit: false
+  orbit_period_s: 40.0
+  orbit_direction: 1
+# ---- safety ------------------------------------------------------------------------------------
+height_limits: [0.20, 1.60]
+camera_margin_px: 80
+min_separation: 0.30
+
+separation_freeze_factor: 0.8
+arrive_tolerance: 0.05
+settle_speed: 0.05
+
+max_tracking_error: 0.25
+fresh_s: 0.5
+
+arm_timeout_s: 8.0
+takeoff_timeout_s: 60.0
+waypoint_timeout_s: 45.0
+
+# ---- motion profile of the formation flight (pluto_swarm smoothing) ----------------------
+
+vmax: 0.025
+amax: 0.020
+alat: 0.020
+tick_s: 0.05
+# ---- must match pluto_control/control_sim.py ---------------------------------------------------
+controller:
+  land_height: 0.05              # LAND_HEIGHT_M: setpoint z <= this means LAND
+  min_takeoff_height: 0.20       # take-off ends at 0.15 m; plan above that
+  setpoint_speed_xy: 0.10        # SETPOINT_SPEED_XY
+  setpoint_speed_z: 0.10         # SETPOINT_SPEED_Z
+
+# ---- formation planner (min-cost flow on a lattice + smoothing) ---------------------------
+flow:
+  cell: 0.40                     # lattice step (m); cell - 2*corridor must be >= min_separation
+  corridor: 0.05
+  obstacle_buffer: 0.10
+  vertical_cost: 5
+  kappa_max: 4.0
+  seed: 7
+  ga_population: 24
+  ga_generations: 25
+  refine_iterations: 40
+  weights: [5.0, 2.0, 2.0, 1.0, 0.05]
+  obstacles: []                  # camera-frame boxes [xmin, ymin, zmin, xmax, ymax, zmax]
+  lattice_margin_cells: 2
+  separation_resolution: 0.008
+
+# ---- files -------------------------------------------------------------------------------------
+swarm_file: ~/.ros/pluto_swarm.yaml   # drone list (written by the launch / simulator at start)
+log_directory: /tmp/pluto_swarm_run   # plan.json, planned CSVs, tracking.csv (flown)

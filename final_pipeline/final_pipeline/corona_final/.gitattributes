@@ -1,0 +1,32 @@
+# Normalize line endings for text files (team works across OSes)
+* text=auto
+
+# Large binaries go through Git LFS
+*.avi filter=lfs diff=lfs merge=lfs -text
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.mov filter=lfs diff=lfs merge=lfs -text
+overhead_localization/calibration/calib_views*.npz filter=lfs diff=lfs merge=lfs -text
+
+# Binary files: never diff or merge as text
+*.pdf binary
+*.png binary
+*.jpg binary
+*.npz binary
+*.npy binary
+*.SLDPRT binary
+*.SLDASM binary
+*.SLDDRW binary
+*.STL binary
+*.stl binary
+*.step binary
+*.STEP binary
+
+# Shell scripts run inside the Linux container: keep LF even on Windows checkouts
+*.sh text eol=lf
+
+# udev rules and the Ubuntu setup scripts are read on Linux: LF
+*.rules text eol=lf
+scripts/drona-env.sh text eol=lf
+docker/**/*.sh text eol=lf
+*.apk binary
+*.bin binary

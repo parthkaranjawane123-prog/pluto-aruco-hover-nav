@@ -1,0 +1,153 @@
+# SWARM SITL config: corona 05_lqr_dob_trajectory_controller configs/config_sitl.yaml, flown by pluto_swarm.
+# Controller values = HARDWARE config_105_best.yaml (pose_stale_s 0.5, alt_law fw391, down_gain 0.7): the SITL drone
+# model was matched to the real drone. Added: controller.arm_service + controller.land_setpoint_z (swarm_controller arms
+# and lands the drones). drone.name / drone.port / gains / log_dir are filled in per drone by lqr_swarm.py.
+# SITL config: config_105_best.yaml flown on the Gazebo SITL (sim/ros/magis_sitl), see sitl/README.md.
+# Changed from BEST: name/ip/port, alt_law legacy, down_gain 1.0, pose timeouts, log_dir, link proxy off.
+# BEST config (drone .105, 18 Nov): the 15:31 fused flight (0.94 / 1.48 cm x/y) + kz 2.0.
+# FUSED config (drone .105, 18 Nov 15:xx): LQR + disturbance observer + trim memory + in-flight tuning, tuner-speed
+# take-off, rate-law height, speed ladder 6/10/15 cm/s with the 0.15 Hz wave.
+# Use case 01: one drone flies a circle and lands. Every setting is here (no hidden defaults elsewhere).
+# Units: positions m (camera frame x = image right, y = image down), height m above the drone's floor spot.
+
+drone:
+  name: sitl                 # SITL: topic prefix /sitl/... (sitl_bridge.py); trim memory autotune/trim_sitl.json
+  ip: 127.0.0.1              # SITL: the firmware's MSP port (launch with msp_tcp_port:=12323)
+  port: 12323
+  yaw_ref_deg: takeoff       # heading reference: 'takeoff' = tag yaw at arming (as the tuner), or degrees
+
+# Tuned gains: a 6-row gain file (Kp/Kd/Ki rows of x y z, min==max) or a gains.json saved by the auto-tuner.
+gains: autotune/tuned_drone105_z_althold.json   # (in lqr_dob/autotune; lqr_swarm.py makes it absolute) 18 Nov 12:4x: x/y (drone .60 tune) + z tuned on .105 (alt-hold)
+
+trajectory:                  # generated with drona_swarm_ws pluto_swarm (waypoint_plan legs + oscillation_plan orbit)
+  mode: circle               # circle = climb, ring (+ wave), descend | steps = height steps over the take-off spot
+  step_heights_m: [1.0, 0.7, 1.2, 0.9]   # mode steps (the team's T2): heights, each held step_hold_s
+  step_hold_s: 5.0
+  height_m: 1.0              # flight height
+  radius_m: 0.35             # circle radius
+  speed_mps: 0.044           # speed along the circle (18 Nov: 0.03 -> 0.044 = the team's circle test)
+  centre_limit_m: [1.0, 0.6] # circle centre = take-off spot pulled inside |x| <= 1.0 - r, |y| <= 0.6 - r (stays in view)
+  centre_m: [0.0, 0.0]       # fixed circle centre (camera frame m; null = use the take-off spot). (0,0) = the team's test
+  wave_amplitude_m: 0.10     # vertical wave on the circle (planner oscillation_plan), +- m; 0 = flat circle
+  wave_frequency_hz: 0.15    # 18 Nov 14:3x: faster wave (6.7 s per wave), peak 9.4 cm/s
+  wave_max_vz_mps: 0.10      # planner check: peak wave speed amplitude*2*pi*f must stay below this
+  climb_vmax: 0.15           # out of ground effect quickly ( 0.08 tested 22 Nov: a drone bounced at 2-19 cm for 10 s )
+  climb_amax: 0.20
+  circle_speeds_mps: [0.10, 0.10, 0.10]   # SMOOTH (22 Nov, user): one constant speed for all 3 laps ( was 0.06 / 0.10 / 0.15 )
+  view_half_m: [0.6, 0.6]    # GCS missions: slots stay inside |x|, |y| <= 0.6 m. Further out (|x| 0.9 m, 16 deg off the
+                             # camera axis) the 5 cm tag (~17 px) gives bad poses and those drones jitter (22 Nov line
+                             # runs: drones at |x| 0.3 m clean in every run, at 0.9 m not)
+  line_wave_periods: 3       # GCS line formation: waves flown (amplitude fades in over the first, out over the last)
+  smooth_legs: true          # SMOOTH (22 Nov): climb / to-ring / descend as jerk-limited S-curves (no velocity steps)
+  vmax: 0.025                # SMOOTH (22 Nov, user): legs to the slots ( was 0.08 )
+  descend_vmax: 0.06         #   descent: brisker near the floor ( 0.025 lingered in ground effect: a drone oscillated )
+  descend_amax: 0.05
+  amax: 0.02                 #   ( was 0.10 )
+  alat: 0.10
+  hold_s: 5.0                # hover before and after the circle / wave ( was 3.0 )
+  ramp_s: 5.0                # the circle speeds up / slows down over this ( SMOOTH 22 Nov: 3.0 -> 5.0 )
+  descend_to_m: 0.15         # end of the controlled descent; then firmware land
+  rate_hz: 40.0              # setpoint rate
+
+controller:                  # the auto-tuner's control law (see controller.py)
+  yaw_hold_kp: 4.0          # SMOOTH (22 Nov): heading hold, yaw stick RC per deg of heading offset ( 0 = off, the drift was 12-14 deg )
+  yaw_hold_lim: 40           #   max yaw stick offset, RC
+  z_ctrl: lqr                # SMOOTH (22 Nov): height by LQR + delay-compensating observer inside the direct law
+  z_lqr:                     #   (pid = the old direct PID). Model: throttle offset (us) -> climb acceleration
+    k: 0.0156                #   m/s^2 per us ( ground-truth fit 0.0143 + 80 ms delay flew worse in closed loop )
+    tau: 0.08                #   thrust lag, s
+    drag: 0.1
+    u_delay: 0.05            #   stick -> motors, s
+    q: [400, 2500, 400, 1]   #   [integral, height, climb rate, accel] weights; r = 1/60^2 ( climb-rate weight 100 -> 400: damping )
+    scale: 0.07              #   stiffness ( 0.05: smoother, 1.6 cm wave error; 0.1: 1.3-1.8 cm, more throttle jitter )
+    l_p: 0.12                #   observer gains per camera frame ( 23 Nov: 0.2 -> 0.12, less raw-depth noise into the throttle )
+    l_v: 0.5                 #   ( 23 Nov: 1.0 -> 0.5 )
+    l_b: 0.3                 #   disturbance observer: hover-throttle drift ( battery ); 1.0 let the wave wobble +-5-10 cm
+    liftoff_h_m: 0.10        #   below 10 cm the target leads the drone by at most liftoff_lead_m ( no lift-off overshoot )
+    liftoff_lead_m: 0.03
+    noise_p0_m: 1.0          #   mild: 74% trust at 0.6 m from the camera axis ( 0.5 = 41%: outer drones flew 112-129% of the wave )
+  publish_filtered_est: true # 23 Nov: ControlState est_x/y/h = observer state (smooth) instead of the raw tag frame -> swarm_viz chart/trails
+  direct_in_climb: true      # SMOOTH (22 Nov): direct height law from direct_min_h in the climb, not after it (no 18 cm step)
+  direct_min_h: 0.0          #   height (m) where the climb hands over from the firmware alt-hold to the direct law
+  motor_tau_s: 0.5           #   low-pass of the motor mean (direct_hover_seed: motors)
+  direct_hover_seed: config  #   hover throttle the direct law starts from: config = direct_hover | motors = measured motor mean
+  direct_hover: 1617         #   SITL hover throttle (every drone's direct-law integral converged to 1614-1619, 22 Nov)
+  direct_i_outside: true     #   hover integral keeps learning (capped) when the height error is outside direct_i_band_m
+  direct_span_us: 200
+  direct_e_clip_m: 0.20
+  direct_i_band_m: 0.10
+  direct_vel_window_s: 0.25
+  direct_kd: 200
+  direct_kp: 250
+  rate_hz: 43.0              # control steps per second (the tuner: one step whenever 23 ms have passed)
+  out_limit_xy: 120          # RC units, roll/pitch output limit
+  out_limit_z: 250           # RC units, throttle output limit
+  arm_time_s: 3.0            # throttle 1000 + AUX4 1500 before control starts
+  pose_stale_s: 0.5          # HARDWARE value (config_105_best); the sim now behaves like the drone
+  pose_lost_land_s: 2.0      # (was 1.0)
+  land_throttle: 1420        # while landing (firmware alt-hold: < 1500 = descend)
+  land_time_s: 6.0           # then disarm
+  floor_samples: 15          # poses on the ground averaged (median) for the floor distance
+  z_law: direct                # height: 'rate' = climb rate through the firmware alt-hold law + plan feed-forward
+                             #         (no z integrator of ours); 'pid' = throttle = 1500 - PID (before 18 Nov 13:30)
+  z_err_deadband_m: 0.0   # height errors below this are ignored (smooth hover; 0 = off)
+  kz: 0.5                    # BEST (bench 18 Nov 16:xx): rate law kz 2.0 -> height RMS 1.6-1.7 cm vs 2.3-2.6 at 1.0; z tuning in flight backfires
+  vz_up_max: 0.30            # m/s climb-rate limits (fw 3.9.1 can do +0.40 / -0.30)
+  vz_down_max: 0.20
+  alt_law: fw391             # HARDWARE value: the SITL firmware now has the 3.9.1 stick law (altitudehold.cpp)
+  xy_law: lqr                # (config_105_lqr.yaml: LQR x/y)
+  xy_law_by_phase: {}        # fusion: per trajectory phase, e.g. {circle: lqr, hold: lqr} (bench: no better than lqr everywhere)
+  lqr:                       # model (the team's p1 fit) and weights; bench 18 Nov: default q/r best unless the drone is stronger
+    k: 0.0096                #   m/s^2 per RC
+    tau: 0.11                #   attitude lag, s
+    drag: 0.05
+    u_delay: 0.06            #   stick -> drone, s
+    q: [400, 2500, 100, 1]   #   [integral, position, velocity, accel]; 'mid' = [200, 1000, 70, 1] with r 0.0004 if it shakes
+    r: 0.000278              #   1/60^2
+    l_p: 0.20                #   observer gains (position, velocity) per camera frame
+    l_v: 1.0
+    autotune: true           #   SMOOTH (22 Nov): safety net only - softens a drone whose sticks jitter (> jitter_hi_rc)
+    autotune_soften_only: true   #   never stiffens ( stiffening at the fast lap made a drone oscillate )
+    scale0: 0.075            #   SMOOTH (22 Nov): SITL converged stiffness (in-flight autotune went 0.15 -> 0.073 in the first 15 s). Hardware drone .105: 0.15
+    autotune_skip_phases: [to_ring]   #   SMOOTH (22 Nov): the move to the ring's accelerations read as jitter -> needless softening
+    jitter_hi_rc: 3.0        #   soften above (smooth PID flight: 2.0 RC)
+    jitter_lo_rc: 2.0
+    err_target_cm: 1.0
+    noise_p0_m: 0.5          #   SMOOTH (22 Nov): observer trusts frames less far from the camera axis: gains x 1/(1+(|p|/0.5)^2)
+    l_b: 1.0                 #   disturbance observer (the team's dob.py idea): unexplained push estimated + cancelled; bench best 5
+    trim_memory: true        #   save b + integral at landing (autotune/trim_drone4.json), preload next take-off
+  ff_acc_xy: 0               # RC per m/s^2 of planned acceleration (bench: no gain at circle speed 4.4 cm/s)
+  z_lead_s: 0.4                # real 14:11 flight: the wave already leads 0.24 s, no lead needed
+  down_gain: 0.7             # HARDWARE value: the SITL firmware now sinks at 0.7x the law like the drone
+  integrate_above_m: 0.15    # LQR integral frozen below this height (ground effect at take-off)
+  arm_service: true          # SWARM: wait for drone/arm (pluto_swarm swarm_controller) instead of arming by itself
+  land_setpoint_z: 0.05      # SWARM: setpoint z <= this = swarm_controller's land command -> LANDING
+
+log_dir: /tmp/pluto_swarm_run/lqr   # lqr_swarm.py writes per-drone configs + controller logs here
+
+link:                        # link.py
+  cmd_timeout_s: 0.5         # armed and no rc_command for this long: firmware land, 6 s at 1420, disarm
+  proxy_port: 0              # SITL: off (12323 is the simulator's own MSP port)
+
+autotune:                    # autotune/autotune.py (the iteration-based auto-tuner, wired to link.py)
+  axes: xyz                  # xyz | xy | z: which axes' errors drive the tuning (all axes are always controlled)
+  z_mode: manual             # manual = AUX3 1000, baro alt-hold OFF, throttle = hover + PID | althold = firmware alt-hold
+  ranges: autotune/ranges_drone4_manual.txt   # gain ranges (6 rows); ranges_drone4.txt = the alt-hold ones
+  takeoff_start_throttle: 1450   # manual take-off: throttle ramps from here (skids on the floor from ~1480)...
+  takeoff_ramp_per_s: 60         # ... at this rate ...
+  takeoff_max_throttle: 1850     # ... and lands if no lift-off by here
+  liftoff_dm: 0.5                # camera sees the drone 5 cm up = lift-off; that throttle = hover throttle
+  manual_span: 200               # throttle limited to hover +- this
+  throttle_slew_per_s: 600       # max throttle change per second (pose glitches)
+  ceiling_m: 1.6                 # higher above the floor -> land
+  save: autotune/tuned_drone4.json     # tuned gains (written every 0.5 s); controller.py loads it as `gains:`
+  height_m: 1.0              # hover height for tuning (same as the circle)
+  climb_mps: 0.15            # target climbs to height_m at this rate (the original jumped)
+  # Stage thresholds, dm (0.2 dm = 2 cm).                   original      meaning
+  kp_done_dm: [0.5, 0.5, 0.5]   # Kp stage ends: |error| < this on all axes for stage_hold_s   [1.8, 1.8, 2.0]
+  kd_pp_dm:   [0.4, 0.4, 0.4]   # Kd stage ends: peak-to-peak error over the window <= this     [1, 1, 1.6]
+                                #   (0.4 dm p-p = +-2 cm); Kd goes up between 1x and 2x this, down above 2x
+  ki_done_dm: [0.2, 0.2, 0.2]   # Ki stage ends: |mean error over the window| < this, 10 checks 1 s apart  [0.8, 0.8, 1.0]
+  window_samples: 54         # error window for peak-to-peak and mean (54 at ~30 Hz = 1.8 s)       54
+  stage_hold_s: 2.0          # Kp / Kd stage condition must hold this long
+  done_hold_s: 10.0          # after tuning completes: hover this long, then land

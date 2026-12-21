@@ -1,0 +1,109 @@
+"""
+Telemetry polling loop, ToF staleness safety guard, and snapshot builder.
+"""
+
+import time
+
+import config
+import state
+from commands import get_target_altitude, trigger_auto_land
+from logger import _log_filename, log_event
+
+
+def imu_loop(pluto):
+    while not state.stop_event.is_set():
+        if getattr(pluto, "connected", False):
+            try:
+                if hasattr(pluto, "drain_debug"):
+                    pluto.drain_debug()
+                att_r, att_p, att_t = pluto.get_attitude()
+                if att_t is not None:
+                    with state._imu_lock:
+                        state._imu_att["roll"] = att_r
+                        state._imu_att["pitch"] = att_p
+                        state._imu_att["t"] = att_t
+            except Exception:
+                pass
+        time.sleep(0.025)
+
+
+def telemetry_loop(pluto):
+    consecutive_failures = 0
+    tof_stale_triggered = False
+    while not state.stop_event.is_set():
+        try:
+            rx_lock = getattr(pluto, "_rx_lock", None)
+            if rx_lock is not None:
+                with rx_lock:
+                    altitude = pluto.get_height()
+            else:
+                altitude = pluto.get_height()
+            tof_cm = pluto.get_tof_cm()
+            tof_age = pluto.get_tof_age()
+            down_state, alt_init_ok = pluto.get_laser_status()
+            with state.airborne_lock:
+                is_airborne = state.airborne_state["airborne"]
+            if is_airborne and (tof_age is None or tof_age > config.TOF_MAX_AGE_SEC):
+                if not tof_stale_triggered:
+                    log_event("WARN", f"ToF stale while airborne (age={tof_age}) -- triggering auto land")
+                    trigger_auto_land()
+                    tof_stale_triggered = True
+            else:
+                tof_stale_triggered = False
+            with state._telemetry_lock:
+                state._telemetry_snapshot["baro_alt_cm"] = altitude
+                state._telemetry_snapshot["tof_cm"] = tof_cm
+                state._telemetry_snapshot["tof_age_s"] = round(tof_age, 2) if tof_age is not None else None
+                state._telemetry_snapshot["laser_down"] = down_state
+                state._telemetry_snapshot["alt_init_ok"] = alt_init_ok
+            consecutive_failures = 0
+            tof_str = f"{tof_cm:.1f}cm(age={tof_age:.2f}s)" if tof_cm is not None and tof_age is not None else "none"
+            laser_str = f"{down_state}/ALTINIT={'YES' if alt_init_ok else 'NO'}" if down_state else "unknown"
+            log_event("TELEM", f"baro={altitude}cm tof={tof_str} laser={laser_str} target={get_target_altitude()}cm connected={getattr(pluto, 'connected', False)}")
+        except (ConnectionResetError, ConnectionAbortedError, BrokenPipeError, OSError) as exc:
+            consecutive_failures += 1
+            log_event("WARN", f"Wi-Fi glitch #{consecutive_failures}/20 ({type(exc).__name__})")
+            if consecutive_failures >= 20:
+                log_event("FATAL", "Lost connection to drone after 20 Wi-Fi retries")
+                state.stop_event.set()
+                break
+            time.sleep(1.0)
+            continue
+        except Exception as exc:
+            log_event("WARN", f"Telemetry error: {exc}")
+        time.sleep(config.TELEMETRY_PRINT_INTERVAL)
+
+
+def get_telemetry_snapshot(pluto=None):
+    with state._telemetry_lock:
+        snap = dict(state._telemetry_snapshot)
+    if pluto is not None:
+        tof_age = pluto.get_tof_age()
+        snap["tof_cm"] = pluto.get_tof_cm()
+        snap["tof_age_s"] = round(tof_age, 2) if tof_age is not None else None
+        down_state, alt_init_ok = pluto.get_laser_status()
+        snap["laser_down"] = down_state
+        snap["alt_init_ok"] = alt_init_ok
+        snap["connected"] = bool(getattr(pluto, "connected", False))
+    else:
+        snap["connected"] = False
+    with state.airborne_lock:
+        snap["airborne"] = state.airborne_state["airborne"]
+    with state.hover_lock:
+        snap["hover_active"] = state.hover_state["active"]
+    snap["target_altitude_cm"] = get_target_altitude()
+    snap["auto_actions_enabled"] = config.AUTO_ACTIONS_ENABLED
+    snap["log_file"] = _log_filename
+    snap["tuning"] = {
+        "kp_roll": config.KP_ROLL, "ki_roll": config.KI_ROLL, "kd_roll": config.KD_ROLL, "roll_deadzone": config.ROLL_DEADZONE_PX,
+        "kp_pitch": config.KP_PITCH, "ki_pitch": config.KI_PITCH, "kd_pitch": config.KD_PITCH, "pitch_deadzone": config.PITCH_DEADZONE_PX,
+        "kp_yaw": config.KP_YAW, "kd_yaw": config.KD_YAW, "yaw_deadzone": config.YAW_DEADZONE_DEG,
+        "roll_trim": config.ROLL_TRIM, "pitch_trim": config.PITCH_TRIM, "yaw_trim": config.YAW_TRIM,
+        "takeoff_roll_trim": config.TAKEOFF_ROLL_TRIM, "takeoff_pitch_trim": config.TAKEOFF_PITCH_TRIM,
+        "invert_roll": config.INVERT_ROLL, "invert_pitch": config.INVERT_PITCH,
+        "roll_hold_enabled": config.ROLL_HOLD_ENABLED, "pitch_hold_enabled": config.PITCH_HOLD_ENABLED,
+        "yaw_hold_enabled": config.YAW_HOLD_ENABLED,
+    }
+    with state._recent_logs_lock:
+        snap["logs"] = list(state._recent_logs[-60:])
+    return snap

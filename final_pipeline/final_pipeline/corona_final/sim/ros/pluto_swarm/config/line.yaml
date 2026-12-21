@@ -1,0 +1,7 @@
+# LINE formation (ros2 launch pluto_swarm line.launch.py). Any key of swarm.yaml may be overridden here.
+formation:
+  type: line
+  axis: x                # camera axis the line runs along (x = long side of the image)
+  height: 1.0            # m above ground
+  # spacing: 0.40        # m between drones, a multiple of flow.cell (default flow.cell)
+  # centre: [0.0, 0.0]   # camera frame; default: centre of the drones (moved into the view if needed)

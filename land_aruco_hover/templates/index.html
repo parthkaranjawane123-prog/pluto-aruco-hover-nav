@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pluto Downward ArUco Hover</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --panel-2: #1f2630;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #3b82f6;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { font-size: 1.05rem; margin: 0; font-weight: 600; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--muted);
+    }
+    .pill.ok { color: var(--green); border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.1); }
+    .pill.warn { color: var(--amber); border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.1); }
+    .pill.bad { color: var(--red); border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.1); }
+
+    .conn-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    select, input[type="text"], input[type="number"] {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 0.85rem;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { background: #293240; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.primary:hover { background: #2563eb; }
+    button.success { background: #16a34a; border-color: #16a34a; color: #fff; }
+    button.success:hover { background: #15803d; }
+    button.danger { background: var(--red); border-color: var(--red); color: #fff; }
+    button.danger:hover { background: #dc2626; }
+    button.warn { background: #d97706; border-color: #d97706; color: #fff; }
+
+    nav.tabs {
+      display: flex;
+      gap: 4px;
+      padding: 0 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      padding: 10px 16px;
+      color: var(--muted);
+    }
+    .tab-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    main { padding: 18px 20px; max-width: 1400px; margin: 0 auto; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid-flight {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 960px) { .grid-flight { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .video-wrap {
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .video-wrap img { width: 100%; height: 100%; object-fit: contain; }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .stat-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+    .stat-val { font-size: 1.15rem; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+    .alt-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+      padding: 10px;
+      background: var(--panel-2);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .alt-box input[type="range"] { flex: 1; }
+
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      max-width: 260px;
+      margin: 10px auto 0;
+    }
+    .dpad button { padding: 10px 6px; }
+
+    .sensors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .log-box {
+      background: #090c10;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      height: 280px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: #c9d1d9;
+      white-space: pre-wrap;
+    }
+
+    .tuning-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .form-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .form-row label { font-size: 0.85rem; color: var(--muted); }
+    .form-row input[type="number"] { width: 95px; text-align: right; }
+    .hint { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Pluto Downward ArUco Hover</h1>
+      <div class="pills">
+        <span id="pill-conn" class="pill bad">DISCONNECTED</span>
+        <span id="pill-air" class="pill">GROUNDED</span>
+        <span id="pill-marker" class="pill">MARKER: SEARCHING</span>
+        <span id="pill-laser" class="pill">VL53L1X: --</span>
+      </div>
+    </div>
+    <div class="conn-bar">
+      <select id="src-select">
+        <option value="usb">USB Video (192.168.4.1)</option>
+        <option value="pluto">Pluto Cam (192.168.0.1)</option>
+      </select>
+      <select id="usb-dev" style="max-width:210px" title="USB camera device">
+        <option value="0">0 (Default)</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+      </select>
+      <button onclick="startVideo()">Start / Switch Video</button>
+      <button class="primary" onclick="connectDrone()">Connect Drone</button>
+      <button class="danger" onclick="sendCmd('disarm')">E-STOP DISARM (Z)</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('flight', this)">Flight &amp; Hover</button>
+    <button class="tab-btn" onclick="switchTab('sensors', this)">Sensors</button>
+    <button class="tab-btn" onclick="switchTab('tuning', this)">Tuning</button>
+  </nav>
+
+  <main>
+    <!-- FLIGHT TAB -->
+    <section id="tab-flight" class="tab-panel active">
+      <div class="grid-flight">
+        <div class="card">
+          <h2>Downward Camera Feed (ArUco ID 0 Hover)</h2>
+          <div class="video-wrap">
+            <img id="video-img" src="/video_feed" alt="Live Camera Feed" />
+          </div>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Image X Err / Roll</div>
+              <div class="stat-val" id="val-roll">0 px / 0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Image Y Err / Pitch</div>
+              <div class="stat-val" id="val-pitch">0 px / 0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Tag Angle / Yaw</div>
+              <div class="stat-val" id="val-yaw">0.0° / 0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Flight Controls</h2>
+          <div class="btn-row">
+            <button class="success" onclick="sendCmd('takeoff')">Arm + Takeoff (Space)</button>
+            <button class="warn" onclick="sendCmd('land')">Land (X)</button>
+            <button onclick="sendCmd('photo')">Photo (P)</button>
+          </div>
+
+          <div class="alt-box">
+            <div>
+              <div class="stat-label">Target Height (MSP 227)</div>
+              <div class="stat-val"><span id="val-target-alt">120</span> cm</div>
+            </div>
+            <button onclick="setHeightDelta(-5)">-5 cm</button>
+            <input id="alt-slider" type="range" min="20" max="180" step="5" value="120"
+                   oninput="document.getElementById('val-target-alt').textContent=this.value"
+                   onchange="setHeightAbs(this.value)" />
+            <button onclick="setHeightDelta(5)">+5 cm</button>
+          </div>
+
+          <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr);">
+            <div class="stat-box">
+              <div class="stat-label">Down Laser (VL53L1X)</div>
+              <div class="stat-val" id="val-tof-flight">-- cm</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Baro / Fused Alt</div>
+              <div class="stat-val" id="val-baro-flight">-- cm</div>
+            </div>
+          </div>
+
+          <h2 style="margin-top:16px;">Manual Nudge</h2>
+          <div class="dpad">
+            <button onclick="sendCmd('left_yaw')">Yaw L</button>
+            <button onclick="sendCmd('forward')">Fwd (W)</button>
+            <button onclick="sendCmd('right_yaw')">Yaw R</button>
+            <button onclick="sendCmd('left')">Left (A)</button>
+            <button onclick="sendCmd('backward')">Back (S)</button>
+            <button onclick="sendCmd('right')">Right (D)</button>
+          </div>
+          <p class="hint">Keyboard: Space=Takeoff, X=Land, Z=Disarm, W/A/S/D=Nudge, Arrows=Height &amp; Yaw, P=Photo.</p>
+
+          <h2 style="margin-top:16px;">4x4 Tag Route &amp; Hover Time</h2>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
+              <input type="checkbox" id="wp-enabled" checked onchange="saveWaypoints()" />
+              <span>Loop 4x4 Route</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:4px;font-size:12px;" title="0 = loop forever, N = auto-land after N loops">
+              <span>Loops (0=∞):</span>
+              <input id="wp-max-loops" type="number" min="0" max="99" value="0" onchange="saveWaypoints()" style="width:52px;padding:3px 6px;" />
+            </label>
+            <span id="wp-status" class="pill" style="font-size:12px;">WP: ID 0 (0.0 / 15s)</span>
+          </div>
+          <div id="wp-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px;"></div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <input id="wp-add-id" type="number" min="0" max="49" placeholder="ID (0-49)" style="width:90px;padding:6px 8px;" />
+            <input id="wp-add-sec" type="number" min="1" max="300" value="5" placeholder="Sec" style="width:76px;padding:6px 8px;" />
+            <button class="primary" onclick="addWaypoint()" style="padding:6px 12px;">+ Add 4x4 Tag</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SENSORS TAB -->
+    <section id="tab-sensors" class="tab-panel">
+      <div class="sensors-grid">
+        <div class="card">
+          <h2>VL53L1X Down Laser Status</h2>
+          <div class="stat-val" id="sen-laser-down">--</div>
+          <p class="hint">Expected: <strong>OK</strong> (or <strong>NORANGE</strong> in open space)</p>
+        </div>
+        <div class="card">
+          <h2>ALTINIT (X1Ranging.initAlt)</h2>
+          <div class="stat-val" id="sen-altinit">--</div>
+          <p class="hint">Must be <strong>YES</strong> for VL53L1X altitude hold</p>
+        </div>
+        <div class="card">
+          <h2>Down Laser Distance</h2>
+          <div class="stat-val" id="sen-tof-cm">-- cm</div>
+          <p class="hint">Sample age: <span id="sen-tof-age">--</span> s</p>
+        </div>
+        <div class="card">
+          <h2>FC Altitude (MSP 109)</h2>
+          <div class="stat-val" id="sen-baro-cm">-- cm</div>
+          <p class="hint">Target height: <span id="sen-target-cm">80</span> cm</p>
+        </div>
+      </div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+          <h2 style="margin:0;">Live Flight &amp; Laser Logs</h2>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="log-file-path" class="hint" style="margin:0;"></span>
+            <button onclick="copyLogs()">Copy Logs</button>
+          </div>
+        </div>
+        <div id="log-box" class="log-box">Waiting for telemetry...</div>
+      </div>
+    </section>
+
+    <!-- TUNING TAB -->
+    <section id="tab-tuning" class="tab-panel">
+      <div class="tuning-grid">
+        <div class="card">
+          <h2>Roll PID (Image X)</h2>
+          <div class="form-row"><label>KP_ROLL</label><input id="t-kp_roll" type="number" step="0.01" /></div>
+          <div class="form-row"><label>KI_ROLL</label><input id="t-ki_roll" type="number" step="0.001" /></div>
+          <div class="form-row"><label>KD_ROLL</label><input id="t-kd_roll" type="number" step="0.01" /></div>
+          <div class="form-row"><label>ROLL_DEADZONE_PX</label><input id="t-roll_deadzone" type="number" step="1" /></div>
+          <div class="form-row"><label>ROLL_TRIM (After 40 cm)</label><input id="t-roll_trim" type="number" step="1" /></div>
+          <div class="form-row"><label>TAKEOFF_ROLL_TRIM (&lt;40 cm)</label><input id="t-takeoff_roll_trim" type="number" step="1" /></div>
+        </div>
+        <div class="card">
+          <h2>Pitch PID (Image Y)</h2>
+          <div class="form-row"><label>KP_PITCH</label><input id="t-kp_pitch" type="number" step="0.01" /></div>
+          <div class="form-row"><label>KI_PITCH</label><input id="t-ki_pitch" type="number" step="0.001" /></div>
+          <div class="form-row"><label>KD_PITCH</label><input id="t-kd_pitch" type="number" step="0.01" /></div>
+          <div class="form-row"><label>PITCH_DEADZONE_PX</label><input id="t-pitch_deadzone" type="number" step="1" /></div>
+          <div class="form-row"><label>PITCH_TRIM (After 40 cm)</label><input id="t-pitch_trim" type="number" step="1" /></div>
+          <div class="form-row"><label>TAKEOFF_PITCH_TRIM (&lt;40 cm)</label><input id="t-takeoff_pitch_trim" type="number" step="1" /></div>
+        </div>
+        <div class="card">
+          <h2>Yaw &amp; Orientation</h2>
+          <div class="form-row"><label>KP_YAW</label><input id="t-kp_yaw" type="number" step="0.05" /></div>
+          <div class="form-row"><label>KD_YAW</label><input id="t-kd_yaw" type="number" step="0.01" /></div>
+          <div class="form-row"><label>YAW_DEADZONE_DEG</label><input id="t-yaw_deadzone" type="number" step="1" /></div>
+          <div class="form-row"><label>YAW_TRIM</label><input id="t-yaw_trim" type="number" step="1" /></div>
+          <div class="form-row"><label>Invert Roll</label><input id="t-invert_roll" type="checkbox" /></div>
+          <div class="form-row"><label>Invert Pitch</label><input id="t-invert_pitch" type="checkbox" /></div>
+          <div class="form-row"><label>Yaw Hold Enabled</label><input id="t-yaw_hold_enabled" type="checkbox" /></div>
+          <div class="form-row"><label>Auto Actions Enabled</label><input id="t-auto_actions_enabled" type="checkbox" /></div>
+          <button class="primary" style="width:100%; margin-top:8px;" onclick="saveTuning()">Apply Tuning Live</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let tuningLoaded = false;
+    let wpItems = [];
+    let wpLoaded = false;
+
+    function renderWaypoints() {
+      const box = document.getElementById('wp-list');
+      if (!box) return;
+      box.innerHTML = '';
+      wpItems.forEach((item, i) => {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);padding:5px 8px;border-radius:6px;';
+        row.innerHTML = `
+          <span style="min-width:20px;color:#94a3b8;font-size:12px;">#${i + 1}</span>
+          <strong style="min-width:40px;font-size:13px;">ID ${item.id}</strong>
+          <input type="number" min="1" max="300" step="1" value="${item.sec}"
+                 onchange="updateWaypointSec(${i}, this.value)"
+                 style="width:50px;padding:4px 5px;" title="Hover time (seconds)" />
+          <span style="font-size:11px;color:#94a3b8;">s</span>
+          <select onchange="updateWaypointDir(${i}, this.value)" style="padding:4px 4px;font-size:12px;" title="Next direction if tag not in FOV">
+            <option value="wait" ${(item.dir || 'forward') === 'wait' ? 'selected' : ''}>Wait</option>
+            <option value="forward" ${(item.dir || 'forward') === 'forward' ? 'selected' : ''}>Pitch Fwd</option>
+            <option value="backward" ${item.dir === 'backward' ? 'selected' : ''}>Pitch Back</option>
+            <option value="left" ${item.dir === 'left' ? 'selected' : ''}>Roll Left</option>
+            <option value="right" ${item.dir === 'right' ? 'selected' : ''}>Roll Right</option>
+          </select>
+          <input type="number" step="10" value="${item.dist_cm ?? 100}"
+                 onchange="updateWaypointDist(${i}, this.value)"
+                 style="width:60px;padding:4px 5px;margin-right:auto;" title="Signed step distance in cm (+ normal, - reverse)" />
+          <span style="font-size:11px;color:#94a3b8;">cm</span>
+          <button onclick="moveWaypoint(${i}, -1)" ${i === 0 ? 'disabled' : ''} style="padding:3px 6px;" title="Move up">&#9650;</button>
+          <button onclick="moveWaypoint(${i}, 1)" ${i === wpItems.length - 1 ? 'disabled' : ''} style="padding:3px 6px;" title="Move down">&#9660;</button>
+          <button class="danger" onclick="removeWaypoint(${i})" ${wpItems.length <= 1 ? 'disabled' : ''} style="padding:3px 6px;" title="Remove">&#10005;</button>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    async function saveWaypoints() {
+      if (!wpItems.length) return;
+      const enabled = document.getElementById('wp-enabled').checked;
+      const max_loops = Math.max(0, parseInt(document.getElementById('wp-max-loops').value || '0', 10) || 0);
+      const res = await postJson('/api/waypoints', { enabled, max_loops, items: wpItems });
+      if (res && res.waypoint) {
+        wpItems = res.waypoint.items;
+        renderWaypoints();
+      }
+    }
+
+    function addWaypoint() {
+      const idEl = document.getElementById('wp-add-id');
+      const secEl = document.getElementById('wp-add-sec');
+      const id = parseInt(idEl.value, 10);
+      const sec = Math.max(1, parseFloat(secEl.value || '15'));
+      if (isNaN(id) || id < 0 || id > 49) return alert('Enter a valid 4x4 Tag ID (0 to 49).');
+      if (wpItems.some(x => x.id === id)) return alert(`Tag ID ${id} is already in the list.`);
+      wpItems.push({ id, sec, dir: 'forward', dist_cm: 100 });
+      idEl.value = '';
+      renderWaypoints();
+      saveWaypoints();
+    }
+
+    function updateWaypointDir(idx, val) {
+      wpItems[idx].dir = val;
+      saveWaypoints();
+    }
+
+    function updateWaypointDist(idx, val) {
+      wpItems[idx].dist_cm = parseFloat(val || '100');
+      saveWaypoints();
+    }
+
+    function removeWaypoint(idx) {
+      if (wpItems.length <= 1) return;
+      wpItems.splice(idx, 1);
+      renderWaypoints();
+      saveWaypoints();
+    }
+
+    function moveWaypoint(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= wpItems.length) return;
+      const tmp = wpItems[idx];
+      wpItems[idx] = wpItems[target];
+      wpItems[target] = tmp;
+      renderWaypoints();
+      saveWaypoints();
+    }
+
+    function updateWaypointSec(idx, val) {
+      wpItems[idx].sec = Math.max(1, parseFloat(val || '15'));
+      saveWaypoints();
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    async function postJson(url, body = {}) {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      return res.json();
+    }
+
+    async function startVideo() {
+      const source = document.getElementById('src-select').value;
+      const usb_device = document.getElementById('usb-dev').value;
+      const r = await postJson('/api/start_video', { source, usb_device });
+      if (!r.ok) alert('Video error: ' + r.error);
+    }
+
+    async function connectDrone() {
+      const source = document.getElementById('src-select').value;
+      const usb_device = document.getElementById('usb-dev').value;
+      const r = await postJson('/api/connect', { source, usb_device });
+      if (!r.ok) alert('Connect error: ' + r.error);
+    }
+
+    function sendCmd(command) { postJson('/api/command', { command }); }
+    function setHeightDelta(delta_cm) { postJson('/api/set_height', { delta_cm }); }
+    function setHeightAbs(height_cm) { postJson('/api/set_height', { height_cm: Number(height_cm) }); }
+
+    function saveTuning() {
+      const payload = {
+        kp_roll: Number(document.getElementById('t-kp_roll').value),
+        ki_roll: Number(document.getElementById('t-ki_roll').value),
+        kd_roll: Number(document.getElementById('t-kd_roll').value),
+        roll_deadzone: Number(document.getElementById('t-roll_deadzone').value),
+        roll_trim: Number(document.getElementById('t-roll_trim').value),
+        takeoff_roll_trim: Number(document.getElementById('t-takeoff_roll_trim').value),
+        kp_pitch: Number(document.getElementById('t-kp_pitch').value),
+        ki_pitch: Number(document.getElementById('t-ki_pitch').value),
+        kd_pitch: Number(document.getElementById('t-kd_pitch').value),
+        pitch_deadzone: Number(document.getElementById('t-pitch_deadzone').value),
+        pitch_trim: Number(document.getElementById('t-pitch_trim').value),
+        takeoff_pitch_trim: Number(document.getElementById('t-takeoff_pitch_trim').value),
+        kp_yaw: Number(document.getElementById('t-kp_yaw').value),
+        kd_yaw: Number(document.getElementById('t-kd_yaw').value),
+        yaw_deadzone: Number(document.getElementById('t-yaw_deadzone').value),
+        yaw_trim: Number(document.getElementById('t-yaw_trim').value),
+        invert_roll: document.getElementById('t-invert_roll').checked,
+        invert_pitch: document.getElementById('t-invert_pitch').checked,
+        yaw_hold_enabled: document.getElementById('t-yaw_hold_enabled').checked,
+        auto_actions_enabled: document.getElementById('t-auto_actions_enabled').checked,
+      };
+      postJson('/api/tuning', payload);
+    }
+
+    async function pollState() {
+      try {
+        const res = await fetch('/api/state');
+        const s = await res.json();
+
+        const pConn = document.getElementById('pill-conn');
+        pConn.textContent = s.connected ? 'CONNECTED' : 'DISCONNECTED';
+        pConn.className = 'pill ' + (s.connected ? 'ok' : 'bad');
+
+        const pAir = document.getElementById('pill-air');
+        pAir.textContent = s.airborne ? 'AIRBORNE' : 'GROUNDED';
+        pAir.className = 'pill ' + (s.airborne ? 'warn' : '');
+
+        const pMarker = document.getElementById('pill-marker');
+        pMarker.textContent = s.marker_seen ? (s.all_ok ? 'MARKER: CENTERED' : 'MARKER: LOCKED') : 'MARKER: SEARCHING';
+        pMarker.className = 'pill ' + (s.marker_seen ? (s.all_ok ? 'ok' : 'warn') : '');
+
+        const pLaser = document.getElementById('pill-laser');
+        pLaser.textContent = 'VL53L1X: ' + (s.laser_down || '--') + (s.alt_init_ok === true ? ' (ALTINIT=YES)' : (s.alt_init_ok === false ? ' (ALTINIT=NO)' : ''));
+        pLaser.className = 'pill ' + (s.laser_down === 'OK' && s.alt_init_ok ? 'ok' : (s.laser_down ? 'warn' : ''));
+
+        document.getElementById('val-roll').textContent = `${s.x_err_px} px / ${s.applied_roll}`;
+        document.getElementById('val-pitch').textContent = `${s.y_err_px} px / ${s.applied_pitch}`;
+        document.getElementById('val-yaw').textContent = `${s.yaw_deg}° / ${s.applied_yaw}`;
+
+        document.getElementById('val-target-alt').textContent = s.target_altitude_cm;
+        document.getElementById('alt-slider').value = s.target_altitude_cm;
+        document.getElementById('val-tof-flight').textContent = s.tof_cm !== null ? `${s.tof_cm.toFixed(1)} cm` : '-- cm';
+        document.getElementById('val-baro-flight').textContent = s.baro_alt_cm !== null ? `${s.baro_alt_cm} cm` : '-- cm';
+
+        document.getElementById('sen-laser-down').textContent = s.laser_down || '--';
+        document.getElementById('sen-altinit').textContent = s.alt_init_ok === null ? '--' : (s.alt_init_ok ? 'YES' : 'NO');
+        document.getElementById('sen-tof-cm').textContent = s.tof_cm !== null ? `${s.tof_cm.toFixed(1)} cm` : '-- cm';
+        document.getElementById('sen-tof-age').textContent = s.tof_age_s !== null ? s.tof_age_s : '--';
+        document.getElementById('sen-baro-cm').textContent = s.baro_alt_cm !== null ? `${s.baro_alt_cm} cm` : '-- cm';
+        document.getElementById('sen-target-cm').textContent = s.target_altitude_cm;
+
+        if (s.log_file) {
+          document.getElementById('log-file-path').textContent = s.log_file;
+        }
+        if (s.logs && s.logs.length) {
+          const box = document.getElementById('log-box');
+          box.textContent = s.logs.join('\n');
+          box.scrollTop = box.scrollHeight;
+        }
+
+        if (s.waypoint) {
+          const wp = s.waypoint;
+          if (!wpLoaded) {
+            wpItems = wp.items || [];
+            document.getElementById('wp-enabled').checked = !!wp.enabled;
+            document.getElementById('wp-max-loops').value = wp.max_loops || 0;
+            renderWaypoints();
+            wpLoaded = true;
+          }
+          const wpPill = document.getElementById('wp-status');
+          const lpLbl = wp.max_loops > 0 ? ` [L${wp.loops_done}/${wp.max_loops}]` : (wp.loops_done > 0 ? ` [L${wp.loops_done}]` : '');
+          if (!wp.enabled || wp.current_id === null) {
+            wpPill.textContent = 'Route: Single Tag';
+            wpPill.className = 'pill';
+          } else if (wp.search_dir) {
+            wpPill.textContent = `SEARCH ${wp.search_dir.toUpperCase()} -> ID ${wp.current_id} (${wp.search_elapsed.toFixed(1)} / ${wp.search_timeout}s)${lpLbl}`;
+            wpPill.className = 'pill warn';
+          } else if (wp.overtime) {
+            const ot = Math.max(0, wp.dwell_sec - wp.hold_sec).toFixed(1);
+            wpPill.textContent = `OVERTIME ID ${wp.current_id} (+${ot}s) — wait ID ${wp.waiting_id}${lpLbl}`;
+            wpPill.className = 'pill warn';
+          } else {
+            wpPill.textContent = `Active: ID ${wp.current_id} (${wp.dwell_sec.toFixed(1)} / ${wp.hold_sec}s)${lpLbl}`;
+            wpPill.className = 'pill ok';
+          }
+        }
+
+        if (!tuningLoaded && s.tuning) {
+          const t = s.tuning;
+          for (const k of ['kp_roll','ki_roll','kd_roll','roll_deadzone','roll_trim','takeoff_roll_trim','kp_pitch','ki_pitch','kd_pitch','pitch_deadzone','pitch_trim','takeoff_pitch_trim','kp_yaw','kd_yaw','yaw_deadzone','yaw_trim']) {
+            document.getElementById('t-' + k).value = t[k];
+          }
+          document.getElementById('t-invert_roll').checked = t.invert_roll;
+          document.getElementById('t-invert_pitch').checked = t.invert_pitch;
+          document.getElementById('t-yaw_hold_enabled').checked = t.yaw_hold_enabled;
+          document.getElementById('t-auto_actions_enabled').checked = s.auto_actions_enabled;
+          tuningLoaded = true;
+        }
+      } catch (_) {}
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (e.code === 'Space') { e.preventDefault(); sendCmd('takeoff'); }
+      else if (k === 'x') sendCmd('land');
+      else if (k === 'z') sendCmd('disarm');
+      else if (k === 'p') sendCmd('photo');
+      else if (k === 'w') sendCmd('forward');
+      else if (k === 's') sendCmd('backward');
+      else if (k === 'a') sendCmd('left');
+      else if (k === 'd') sendCmd('right');
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setHeightDelta(5); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); setHeightDelta(-5); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); sendCmd('left_yaw'); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); sendCmd('right_yaw'); }
+    });
+
+    function copyLogs() {
+      const txt = document.getElementById('log-box').textContent;
+      navigator.clipboard.writeText(txt);
+    }
+
+    async function loadDevices() {
+      try {
+        const res = await fetch('/api/devices');
+        const data = await res.json();
+        if (data.devices && data.devices.length) {
+          const sel = document.getElementById('usb-dev');
+          const cur = sel.value;
+          sel.innerHTML = '';
+          for (const d of data.devices) {
+            const opt = document.createElement('option');
+            opt.value = d.index;
+            opt.textContent = `${d.index}: ${d.name}`;
+            sel.appendChild(opt);
+          }
+          if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+        }
+      } catch (_) {}
+    }
+
+    loadDevices();
+    setInterval(pollState, 250);
+    pollState();
+  </script>
+</body>
+</html>

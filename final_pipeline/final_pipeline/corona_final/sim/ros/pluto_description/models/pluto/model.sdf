@@ -1,0 +1,376 @@
+<?xml version="1.0"?>
+<!-- Pluto 1.2 (Primus V5) with WhyCon marker -->
+<!-- Units: m, kg. Z up, X forward (nose). -->
+
+<sdf version="1.6">
+  <model name="pluto">
+
+    <!-- ================= BASE LINK ================= -->
+
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <!-- PLUTO HARDWARE MODEL 2026-11-20 (was 0.0521521 = 54 g all-up with the rotors): Pluto 1.2 manual p.44,
+             "weight with battery 60 g" (the team's Pluto hardware notes). 0.05815 + 4 rotors
+             0.00185 = 60.0 g. The hover point (mean duty 0.63 at 4.0 V, real p1) is set by the motor law. -->
+        <mass>0.05815</mass>
+        <!-- 2026-11-20 evening: the CAD inertia 6.43e-05 / 6.61e-05 / 1.24e-04 matches the real angular response better in a
+             position-held excitation flight (10.6 vs 9.2-9.7 deg/s^2 per us; 0.74x gives 12.4-12.8), BUT all 4 LQR mission
+             drones were lost with it (slower attitude -> the sim's LQR loop goes unstable, as with stock 3.9.1). Kept the
+             0.74x values so the missions fly. Unresolved: the real drone4 flies the LQR stable with its real inertia.
+             Earlier note: back to the CAD inertia? The 0.74x fit below used excitation
+             flights that drifted tens of m (weak position hold): rotor drag in fast sideways flight held the angular
+             response down. With a position hold that keeps the drone in place (as the real indoor flight), the 0.74x
+             inertia gave 12.4 / 12.8 deg/s^2 per us vs real 9.2 / 9.7 = 1 / 0.74. Old note: Inertia (was CAD) fitted with the motor law so that angular
+             acceleration per us of motor differential matches the real drone (19 Nov 19:42 flight, same fit on sim
+             telemetry: 9.2 / 9.7 deg/s^2 per us roll / pitch). Component estimate (FC 10.4 g, 4 x 4 g motors at 46 mm,
+             600 mAh pack, frame): ixx ~4.9e-05, izz ~9.2e-05, which this matches. izz <= ixx + iyy (the CAD izz was not,
+             once scaled): 0.95 (ixx + iyy). -->
+        <inertia>
+          <ixx>4.79e-05</ixx>
+          <ixy>-4.81e-08</ixy>
+          <ixz>9.29e-08</ixz>
+          <iyy>4.92e-05</iyy>
+          <iyz>4.09e-09</iyz>
+          <izz>9.22e-05</izz>
+        </inertia>
+      </inertial>
+
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>model://pluto/meshes/base_link.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <collision name="collision">
+        <pose>-0.000727873 -0.000256825 0.000993846 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.164421 0.163539 0.0484287</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+
+
+    <!-- ================= APRILTAG MARKER ================= -->
+
+    <link name="marker_link">
+      <pose>0 0 0.03 0 0 0</pose>
+
+      <inertial>
+        <mass>0.000001</mass>
+        <inertia>
+          <ixx>1e-09</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1e-09</iyy>
+          <iyz>0</iyz>
+          <izz>1e-09</izz>
+        </inertia>
+      </inertial>
+
+      <visual name="AprilTag_Marker">
+        <geometry>
+          <mesh>
+            <uri>model://pluto/meshes/apriltag_16h5_0.obj</uri>
+            <scale>0.106492 0.106492 0.106492</scale>  <!-- 5 cm black square (was 0.170386 = 8 cm, 0.055 = 2.58 cm) -->
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+
+    <joint name="marker_joint" type="fixed">
+      <child>marker_link</child>
+      <parent>base_link</parent>
+    </joint>
+
+
+    <!-- ================= ROTOR 0 ================= -->
+
+    <link name="rotor_0">
+      <pose>0.0454771 -0.0463099 0.0110283 0 0 0</pose>
+
+      <inertial>
+        <pose>3.19083e-05 4.81056e-05 0 0 0 0</pose>
+        <mass>0.000461975</mass>
+        <inertia>
+          <ixx>3.28092e-08</ixx>
+          <ixy>-3.20707e-08</ixy>
+          <ixz>2.55253e-13</ixz>
+          <iyy>3.36495e-08</iyy>
+          <iyz>2.34037e-13</iyz>
+          <izz>6.57571e-08</izz>
+        </inertia>
+      </inertial>
+
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>model://pluto/meshes/rotor_0.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+
+    <joint name="rotor_0_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_0</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+      </axis>
+    </joint>
+
+
+    <!-- ================= ROTOR 1 ================= -->
+
+    <link name="rotor_1">
+      <pose>0.0454771 0.0456233 0.0110273 0 0 0</pose>
+
+      <inertial>
+        <pose>3.24864e-05 -3.49449e-08 0 0 0 0</pose>
+        <mass>0.000461975</mass>
+        <inertia>
+          <ixx>3.28523e-08</ixx>
+          <ixy>3.21338e-08</ixy>
+          <ixz>1.65636e-13</ixz>
+          <iyy>3.37349e-08</iyy>
+          <iyz>-1.66685e-13</iyz>
+          <izz>6.58863e-08</izz>
+        </inertia>
+      </inertial>
+
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>model://pluto/meshes/rotor_1.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+
+    <joint name="rotor_1_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+      </axis>
+    </joint>
+
+
+    <!-- ================= ROTOR 2 ================= -->
+
+    <link name="rotor_2">
+      <pose>-0.0463944 0.0456233 0.0112438 0 0 0</pose>
+
+      <inertial>
+        <pose>6.72333e-05 -7.2846e-05 0 0 0 0</pose>
+        <mass>0.000461975</mass>
+        <inertia>
+          <ixx>3.28093e-08</ixx>
+          <ixy>-3.20708e-08</ixy>
+          <ixz>-2.56067e-13</ixz>
+          <iyy>3.36497e-08</iyy>
+          <iyz>-2.33761e-13</iyz>
+          <izz>6.57574e-08</izz>
+        </inertia>
+      </inertial>
+
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>model://pluto/meshes/rotor_2.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+
+    <joint name="rotor_2_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+      </axis>
+    </joint>
+
+
+    <!-- ================= ROTOR 3 ================= -->
+
+    <link name="rotor_3">
+      <pose>-0.0463944 -0.0463099 0.0102428 0 0 0</pose>
+
+      <inertial>
+        <pose>-7.47885e-05 -0.000166164 0 0 0 0</pose>
+        <mass>0.000461975</mass>
+        <inertia>
+          <ixx>3.28522e-08</ixx>
+          <ixy>3.21338e-08</ixy>
+          <ixz>-1.66047e-13</ixz>
+          <iyy>3.37349e-08</iyy>
+          <iyz>1.67972e-13</iyz>
+          <izz>6.58863e-08</izz>
+        </inertia>
+      </inertial>
+
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>model://pluto/meshes/rotor_3.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+
+    <joint name="rotor_3_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+      </axis>
+    </joint>
+
+
+    <!-- ================= MOTOR MODELS ================= -->
+    <!-- PLUTO HARDWARE MODEL 2026-11-20: rotorDragCoefficient 9.8e-07 -> 3.4e-07. Measured on the Gazebo IMU vs odometry
+         (ideal specific force = -0.145 x body velocity, R2 1.00 on both axes): 9.8e-07 gave 0.145 /s, not 0.05 (the
+         coast-down below was wrong), 3x the real drone (p1 fit 0.05 /s, the LQR model; drone4 identification ~0). The
+         drag acceleration reads as tilt in the firmware's attitude filter, so the excess drag made the sim under-read
+         roll/pitch in fast sideways flight and run away (excitation flights: +-30 m on one axis).
+         Old note: rotorDragCoefficient 9.8e-07 (was 1.6e-06): horizontal drag 0.05 /s like the real drone
+         (p1 fit), from sim coast-down tests (coast-down tests: 8.0e-07: 0.031 /s, 9.2e-07: 0.029 /s and 9.5e-07: 0.054 /s (3 flights each), 1.0e-06: 0.057 /s, 1.3e-06: 0.082 /s). -->
+    <!-- PLUTO HARDWARE MODEL 2026-11-20: timeConstantUp/Down 0.04/0.08 -> 0.06/0.10 (real motor -> angular-acceleration
+         lag 0.08 s vs 0.06 s in the sim, same fit on both); maxRotVelocity 3100 -> 3400 so that the new motor law
+         (omega up to 3007 rad/s at full duty, 4.0 V, x V/4.0) is not clipped on a full pack (4.2 V: 3270 rad/s). -->
+    <!-- PLUTO HARDWARE MODEL 2026-11-20 (88 % pass): moment constants x 1.11 tried: no effect on yaw rate per stick (17.4,
+         set by the firmware's yaw rate loop, not torque authority); reverted. timeConstant 0.08/0.12 tried again: the
+         angular-accel-per-us fit rises to 14+ vs real 9.2-9.7; kept 0.06/0.10.
+         (batch 1): p1's 372 us split was tried (CW 0.004228 / CCW 0.007772): RR/FL ran at
+         1880-1934 us and all 4 LQR mission drones were lost (no control headroom). drone4, the drone the missions model,
+         flies the LQR fine, so it is not that imbalanced: drone3's measured 174 us is kept (below).
+         iyy 4.92e-05 -> 4.50e-05 (pitch angular accel per us 8.9 vs real 9.7; real roll/pitch ratio 0.95);
+         timeConstantUp/Down 0.08/0.12 tried (motor lag 0.08 = real) but half the LQR mission drones were lost: kept 0.06/0.10.
+         Previous note: diagonal YAW-TORQUE imbalance (was modelled as an RR/FL thrust deficit in
+         magis_sitl_node). Both real drones with motor telemetry run RR/FL above FR/RL (drone3 ~175 us, p1 330-450 us):
+         the yaw loop balances a torque difference. As a thrust deficit, every us the yaw loop put on RR/FL lost lift, and
+         stock 3.9.1's heading hold (which builds the split on the floor) could barely lift the drone (5 s). Now: the CW
+         pair (rotor_1 FL, rotor_3 RR) has momentConstant 0.006 x 2 x 0.756 / 1.756 = 0.005166, the CCW pair (FR, RL)
+         0.006 x 2 / 1.756 = 0.006834 (mean 0.006 unchanged): torque balance at RR/FL / FR/RL duty 0.7175 / 0.5425 =
+         drone3's 175 us split at hover duty 0.63. Thrust per PWM is equal on all four. -->
+    <!-- Motor numbers (driven by magis_sitl, which maps the MagisV2 QuadX outputs onto them):
+         0 = front-right (ccw), 1 = rear-left (ccw), 2 = front-left (cw), 3 = rear-right (cw).
+         Motor values estimated for 8520-class coreless motors + 55 mm props (Pluto 1.2):
+         max ~30 gf/motor at 3100 rad/s, T/W ~2.2. Commands arrive on /pluto/command/motor_speed. -->
+
+    <plugin
+      filename="ignition-gazebo-multicopter-motor-model-system"
+      name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>pluto</robotNamespace>
+      <jointName>rotor_0_joint</jointName>
+      <linkName>rotor_0</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.06</timeConstantUp>
+      <timeConstantDown>0.10</timeConstantDown>
+      <maxRotVelocity>3400.0</maxRotVelocity>
+      <motorConstant>3.0e-08</motorConstant>
+      <momentConstant>0.006834</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>0</motorNumber>
+      <rotorDragCoefficient>3.4e-07</rotorDragCoefficient>
+      <rollingMomentCoefficient>5e-09</rollingMomentCoefficient>
+      <motorSpeedPubTopic>motor_speed/0</motorSpeedPubTopic>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin
+      filename="ignition-gazebo-multicopter-motor-model-system"
+      name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>pluto</robotNamespace>
+      <jointName>rotor_2_joint</jointName>
+      <linkName>rotor_2</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.06</timeConstantUp>
+      <timeConstantDown>0.10</timeConstantDown>
+      <maxRotVelocity>3400.0</maxRotVelocity>
+      <motorConstant>3.0e-08</motorConstant>
+      <momentConstant>0.006834</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>1</motorNumber>
+      <rotorDragCoefficient>3.4e-07</rotorDragCoefficient>
+      <rollingMomentCoefficient>5e-09</rollingMomentCoefficient>
+      <motorSpeedPubTopic>motor_speed/1</motorSpeedPubTopic>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin
+      filename="ignition-gazebo-multicopter-motor-model-system"
+      name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>pluto</robotNamespace>
+      <jointName>rotor_1_joint</jointName>
+      <linkName>rotor_1</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.06</timeConstantUp>
+      <timeConstantDown>0.10</timeConstantDown>
+      <maxRotVelocity>3400.0</maxRotVelocity>
+      <motorConstant>3.0e-08</motorConstant>
+      <momentConstant>0.005166</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>2</motorNumber>
+      <rotorDragCoefficient>3.4e-07</rotorDragCoefficient>
+      <rollingMomentCoefficient>5e-09</rollingMomentCoefficient>
+      <motorSpeedPubTopic>motor_speed/2</motorSpeedPubTopic>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin
+      filename="ignition-gazebo-multicopter-motor-model-system"
+      name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>pluto</robotNamespace>
+      <jointName>rotor_3_joint</jointName>
+      <linkName>rotor_3</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.06</timeConstantUp>
+      <timeConstantDown>0.10</timeConstantDown>
+      <maxRotVelocity>3400.0</maxRotVelocity>
+      <motorConstant>3.0e-08</motorConstant>
+      <momentConstant>0.005166</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>3</motorNumber>
+      <rotorDragCoefficient>3.4e-07</rotorDragCoefficient>
+      <rollingMomentCoefficient>5e-09</rollingMomentCoefficient>
+      <motorSpeedPubTopic>motor_speed/3</motorSpeedPubTopic>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+
+
+    <!-- ================= ODOMETRY ================= -->
+    <!-- Publishes /model/pluto/odometry (the world includes this model under the name pluto). -->
+
+    <plugin
+      filename="ignition-gazebo-odometry-publisher-system"
+      name="ignition::gazebo::systems::OdometryPublisher">
+      <dimensions>3</dimensions>
+      <odom_publish_frequency>250</odom_publish_frequency>
+    </plugin>
+
+  </model>
+</sdf>
+

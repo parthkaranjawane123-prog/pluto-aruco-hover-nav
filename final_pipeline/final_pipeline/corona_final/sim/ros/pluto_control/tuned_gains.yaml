@@ -1,0 +1,6 @@
+# written by auto_tuning.py 2026-11-15 01:06:20
+# units: control_sim.py (RC us per cm, per cm*s, per cm/s). Edit by hand if you like.
+x:   {kp: 2, ki: 0.1, kd: 1.8}
+y:   {kp: 3, ki: 0.1, kd: 1}
+z:   {kp: 2.5, ki: 0.8, kd: 2}
+yaw: {kp: 0, ki: 0, kd: 0}

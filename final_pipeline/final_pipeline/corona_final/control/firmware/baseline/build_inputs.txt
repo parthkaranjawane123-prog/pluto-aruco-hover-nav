@@ -1,0 +1,4 @@
+TAG=v3.9.1
+BASE_TIME=11:16:12
+MIRROR=${MAGISV2_MIRROR:?set MAGISV2_MIRROR to a git clone of DronaAviation/MagisV2}
+[ "$(git -C "$MIRROR" rev-parse "$TAG^{commit}")" = 678e1a45a69b132d069ddaa86cec98ba2fc5f3a0 ] || { echo "bad tag" >&2; exit 1; }

@@ -1,0 +1,32 @@
+# drone4 (23 Nov): stock 3.9.1 baseline firmware + elq. Yaw and take-off copied from lqr_xyz_off_althold controller.py
+# (option A, flown on drone2/drone4 20 Nov): camera heading hold on the yaw stick (yh_*), ramp 30/s from 1550, lift-off camera 5 cm or IMU 1.08 g,
+# abort 1850, throttle 1150-1900 slewed 600/s, 0.3 m/s to 0.35 m then 0.15 m/s, 1.5 s top hold + hover re-centre; height tuning (0.7 cm) kept
+z_lb: 0.7
+to_climb_v: 0.15
+xy_K_i: 3.5004
+xy_K_p: 12.4244
+xy_K_v: 10.9556
+xy_K_a: 0.8599
+z_K_i: 8.652
+z_K_p: 25.2094
+z_K_v: 9.1292
+z_K_a: 0.4456
+kf_xy_sig_b: 0.05
+yaw_k: 0.15
+to_xy_lim: 120.0
+kf_use_tof: 0.0
+trim_pitch: 0.0
+trim_roll: 0.0
+z_thr_max: 1900
+to_hover_max: 1850
+to_climb_a: 1.0   # theirs: an instant 0.3 m/s; with the 600/s slew the onboard LQR oscillated in SITL at 3.0, clean at 0.5-1.0
+# 23 Nov 04:25 (circle attempt): the copied 600/s throttle slew made the height loop oscillate with growing amplitude in the
+# climb (4.03 V pack; throttle pinned 1408-1894 at the slew rate), and the top-hold hover re-centre then averaged a pinned
+# 1900 (hover 1631 -> 1780: ceiling, hard landing). Both off; the same LQR without them climbed cleanly at 3.75 V (04:01).
+to_slew: 5000.0
+to_hold_s: 0.0
+# 23 Nov ~05:00 (minute jerks in the trajectory following): roll/pitch stick low-pass 8 Hz (in the LQR's model) and a
+# little less trust per camera x/y sample (6 -> 10 mm). SITL circle with Wi-Fi stalls: stick steps p99 24 -> 11, tilt-rate
+# -15 %, tracking 2.7 -> 3.1 cm. Throttle and yaw filters left off (thr_lpf_hz / yh_lpf_hz 0).
+u_lpf_hz: 8.0
+kf_cam_sig_xy: 0.01
