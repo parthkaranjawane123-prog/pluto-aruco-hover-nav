@@ -34,8 +34,9 @@ flowchart LR
 | `122802` | After `rcAUX1 = 1900` (yaw unlocked) | `avg 34.8 px` | `avg 48.2 px` | 52.8% | `+103° → -17.2°` | — |
 | `124846` | Full 7-step route (`wait`, `set_height 100cm`, `overtime`, `photo`, repeat IDs) | 71.4% | 62.7% | 47.1%* | 9.1° | 1 |
 | **`134106`** | **3-tag loop (best multi-tag hover-only, `KD` reverted)** | **86.0%**† | **75.3%**† | **65.3%**† *(51.3% all)* | **5.9°** | 2 |
+| **`150941`** | **Single-tag `ID 3` + `LAND` (trimmed `R:-11, P:-10`)** | **100.0%**† (`9.2 px`) | **86.4%**† (`25.8 px`) | **86.4%**† *(X:+4 px @ 40 cm)* | 15.7° | 2 |
 
-*\*Includes all 6 inter-tag transitions during the 7-step mission. †Hover-only (`≤80 px` from tag center); Roll saturation dropped to `1.3%`.*
+*\*Includes all 6 inter-tag transitions during the 7-step mission. †Hover-only (`≤80 px` from tag center); `150941` had `0.0%` Roll saturation and `2.3%` Pitch saturation.*
 
 ---
 
@@ -93,6 +94,7 @@ Routes are stored as an ordered list (`WAYPOINT_STEPS`), allowing **repeated tag
 | [`best_aruco_hover/`](best_aruco_hover/) | Preserved single-tag hover checkpoint (**96.0%** both axes within `±40 px`). |
 | [`aruco_15cm_loop_checkpoint/`](aruco_15cm_loop_checkpoint/) | Preserved 15 cm `0 → 1 → 2` loop + overtime checkpoint. |
 | [`Pluto_ArUco_Autonomous_Drone_Report.pdf`](Pluto_ArUco_Autonomous_Drone_Report.pdf) | Full engineering report with challenges, telemetry charts, flight comparisons, and final architecture. |
+| [`aruco_4x4_id3_15cm_LAND.png`](aruco_4x4_id3_15cm_LAND.png) | Print-ready A4 `15.0 cm × 15.0 cm` `DICT_4X4_50` **ID 3** landing pad marker with bold `LAND` label (`300 DPI`). |
 | [`final_pipeline/`](final_pipeline/) | Earlier reference pipeline snapshot. |
 
 ---

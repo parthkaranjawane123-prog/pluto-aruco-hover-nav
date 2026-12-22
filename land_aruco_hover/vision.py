@@ -127,8 +127,8 @@ def detect_and_annotate(frame, detector, pluto):
             tof_land = pluto.get_tof_cm()
             tof_land_age = pluto.get_tof_age()
             land_age = time.time() - state._last_land_time["t"]
-            on_floor = (tof_land is not None and tof_land_age is not None and tof_land_age < config.TOF_MAX_AGE_SEC and tof_land < 18.0)
-            if on_floor or land_age > 4.0:
+            on_floor = (tof_land is not None and tof_land_age is not None and tof_land_age < config.TOF_MAX_AGE_SEC and tof_land < 22.0)
+            if on_floor or land_age > 12.0:
                 with state.airborne_lock:
                     state.landing_state["landing"] = False
                 is_landing = False
@@ -185,21 +185,24 @@ def detect_and_annotate(frame, detector, pluto):
                 tof_now = pluto.get_tof_cm()
                 tof_age_now = pluto.get_tof_age()
                 if tof_now is not None and tof_age_now is not None and tof_age_now < config.TOF_MAX_AGE_SEC and tof_now > 10.0:
-                    h_scale = max(config.HEIGHT_SCALE_MIN, min(config.HEIGHT_SCALE_MAX, tof_now / config.HEIGHT_REF_CM))
+                    h_min = 0.85 if is_landing else config.HEIGHT_SCALE_MIN
+                    h_scale = max(h_min, min(config.HEIGHT_SCALE_MAX, tof_now / config.HEIGHT_REF_CM))
                     raw_x_err *= h_scale
                     raw_y_err *= h_scale
 
             if track_active:
+                r_max = config.LAND_MAX_ADJUST if is_landing else config.HOVER_ROLL_MAX_ADJUST
+                p_max = config.LAND_MAX_ADJUST if is_landing else config.HOVER_PITCH_MAX_ADJUST
                 ok_x, app_r = pid.run_axis_pid(
                     pluto, "roll", "rcRoll", config.ROLL_TRIM, raw_x_err,
                     config.ROLL_DEADZONE_PX, config.KP_ROLL, config.KI_ROLL, config.KD_ROLL,
-                    config.ROLL_DERIV_FILTER, config.INTEGRAL_ROLL_MAX, config.HOVER_ROLL_MAX_ADJUST,
+                    config.ROLL_DERIV_FILTER, config.INTEGRAL_ROLL_MAX, r_max,
                 ) if config.ROLL_HOLD_ENABLED else (True, 0.0)
 
                 ok_y, app_p = pid.run_axis_pid(
                     pluto, "pitch", "rcPitch", config.PITCH_TRIM, raw_y_err,
                     config.PITCH_DEADZONE_PX, config.KP_PITCH, config.KI_PITCH, config.KD_PITCH,
-                    config.PITCH_DERIV_FILTER, config.INTEGRAL_PITCH_MAX, config.HOVER_PITCH_MAX_ADJUST,
+                    config.PITCH_DERIV_FILTER, config.INTEGRAL_PITCH_MAX, p_max,
                 ) if config.PITCH_HOLD_ENABLED else (True, 0.0)
 
                 yaw_hover_zone = (abs(raw_x_err) <= config.YAW_ALIGN_BOX_PX and abs(raw_y_err) <= config.YAW_ALIGN_BOX_PX)
@@ -273,14 +276,20 @@ def detect_and_annotate(frame, detector, pluto):
                     waiting_for = None
                     if dwell_now >= hold_sec:
                         if cur_wp_action == "land":
-                            state.waypoint_state["dwell_sec"] = 0.0
-                            state.waypoint_state["last_t"] = 0.0
-                            state.waypoint_state["overtime"] = False
-                            state.waypoint_state["waiting_id"] = None
-                            state.waypoint_state["search_dir"] = None
-                            state.waypoint_state["search_start_t"] = 0.0
-                            state.waypoint_state["_height_applied_key"] = None
-                            action_land = True
+                            tight_center = (abs(raw_x_err) <= 25.0 and abs(raw_y_err) <= 25.0)
+                            if tight_center or dwell_now >= hold_sec + 2.0:
+                                state.waypoint_state["dwell_sec"] = 0.0
+                                state.waypoint_state["last_t"] = 0.0
+                                state.waypoint_state["overtime"] = False
+                                state.waypoint_state["waiting_id"] = None
+                                state.waypoint_state["search_dir"] = None
+                                state.waypoint_state["search_start_t"] = 0.0
+                                state.waypoint_state["_height_applied_key"] = None
+                                action_land = True
+                            else:
+                                state.waypoint_state["overtime"] = True
+                                is_ot = True
+                                waiting_for = target_wp_id
                         else:
                             if not was_overtime and cur_wp_action == "photo":
                                 action_photo = True
