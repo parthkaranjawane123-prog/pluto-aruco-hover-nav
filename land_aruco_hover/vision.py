@@ -263,6 +263,11 @@ def detect_and_annotate(frame, detector, pluto):
                         state.waypoint_state["last_t"] = now_wp
                     else:
                         state.waypoint_state["last_t"] = 0.0
+                    if in_box and cur_wp_action == "set_height":
+                        h_key = (state.waypoint_state["loops_done"], state.waypoint_state["idx"])
+                        if state.waypoint_state.get("_height_applied_key") != h_key:
+                            state.waypoint_state["_height_applied_key"] = h_key
+                            action_height = max(config.MIN_TARGET_ALTITUDE_CM, min(config.MAX_TARGET_ALTITUDE_CM, cur_wp_val))
                     dwell_now = state.waypoint_state["dwell_sec"]
                     is_ot = False
                     waiting_for = None
@@ -274,12 +279,11 @@ def detect_and_annotate(frame, detector, pluto):
                             state.waypoint_state["waiting_id"] = None
                             state.waypoint_state["search_dir"] = None
                             state.waypoint_state["search_start_t"] = 0.0
+                            state.waypoint_state["_height_applied_key"] = None
                             action_land = True
                         else:
                             if not was_overtime and cur_wp_action == "photo":
                                 action_photo = True
-                            elif not was_overtime and cur_wp_action == "set_height":
-                                action_height = max(config.MIN_TARGET_ALTITUDE_CM, min(config.MAX_TARGET_ALTITUDE_CM, cur_wp_val))
                             next_idx = (state.waypoint_state["idx"] + 1) % len(config.WAYPOINT_STEPS)
                             next_id = config.WAYPOINT_STEPS[next_idx]["id"]
                             if next_idx == 0:
@@ -291,6 +295,7 @@ def detect_and_annotate(frame, detector, pluto):
                                     state.waypoint_state["waiting_id"] = None
                                     state.waypoint_state["search_dir"] = None
                                     state.waypoint_state["search_start_t"] = 0.0
+                                    state.waypoint_state["_height_applied_key"] = None
                                     completed_all_loops = True
                             if not completed_all_loops:
                                 if next_id == target_wp_id or next_id in detected_ids:
@@ -301,6 +306,7 @@ def detect_and_annotate(frame, detector, pluto):
                                     state.waypoint_state["waiting_id"] = None
                                     state.waypoint_state["search_dir"] = None
                                     state.waypoint_state["search_start_t"] = 0.0
+                                    state.waypoint_state["_height_applied_key"] = None
                                     switched_to = next_id
                                 else:
                                     step_dir = cur_wp_action
@@ -317,6 +323,7 @@ def detect_and_annotate(frame, detector, pluto):
                                         state.waypoint_state["search_dir"] = step_dir
                                         state.waypoint_state["search_start_t"] = now_wp
                                         state.waypoint_state["search_timeout_sec"] = max(1.0, abs(dist_cm) / 100.0 * config.NAV_SEC_PER_100CM)
+                                        state.waypoint_state["_height_applied_key"] = None
                                         started_search = (step_dir, next_id, state.waypoint_state["search_timeout_sec"])
                                     else:
                                         if not state.waypoint_state["overtime"]:

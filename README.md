@@ -32,9 +32,10 @@ flowchart LR
 | `162926` | Before `INVERT_YAW` fix | 58.4% | 65.3% | 44.7% | 71.0° | 1 |
 | `122231` | Before `rcAUX1 = 1900` (MAG/HEADFREE blocked yaw) | 46.8% | 67.9% | 37.4% | stuck `~102°` | 0 |
 | `122802` | After `rcAUX1 = 1900` (yaw unlocked) | `avg 34.8 px` | `avg 48.2 px` | 52.8% | `+103° → -17.2°` | — |
-| `124846` | Full 7-step route (`wait`, `set_height 100cm`, `overtime`, `photo`, repeat IDs) | **71.4%** | **62.7%** | 47.1%* | **9.1°** | **1** |
+| `124846` | Full 7-step route (`wait`, `set_height 100cm`, `overtime`, `photo`, repeat IDs) | 71.4% | 62.7% | 47.1%* | 9.1° | 1 |
+| **`134106`** | **3-tag loop (best multi-tag hover-only, `KD` reverted)** | **86.0%**† | **75.3%**† | **65.3%**† *(51.3% all)* | **5.9°** | 2 |
 
-*\*Includes all 6 inter-tag transitions during the 7-step mission.*
+*\*Includes all 6 inter-tag transitions during the 7-step mission. †Hover-only (`≤80 px` from tag center); Roll saturation dropped to `1.3%`.*
 
 ---
 
@@ -63,7 +64,7 @@ Routes are stored as an ordered list (`WAYPOINT_STEPS`), allowing **repeated tag
 | | `Pitch Fwd / Back`, `Roll Left / Right` | signed `cm` | Blind-step search if next tag isn't visible (`-` flips direction) |
 | **Tag Action** | `Land` | `—` | Hold for `sec`, then auto-land on this tag |
 | | `Take Photo` | `—` | Hold for `sec`, save one photo to `captures/`, then advance |
-| | `Set Height` | `20–180 cm` | Hold for `sec`, send direct target altitude (MSP 227), then advance |
+| | `Set Height` | `20–180 cm` | Applied **immediately during hover** (once per visit via MSP 227), while continuing to hold for `sec` |
 | **Yaw Align** | `Yaw Left (-90°)`, `Yaw Right (+90°)`, `Yaw 180°` | `—` | Align to preset angle relative to marker top edge during hover |
 | | `Yaw Custom` | `-180..180 deg` | Align to custom angle relative to marker top edge during hover |
 
@@ -72,6 +73,9 @@ Routes are stored as an ordered list (`WAYPOINT_STEPS`), allowing **repeated tag
 
 ### 4. Connection Safety & Web Dashboard (`web_app.py`)
 - **Live MJPEG Feed (`/video_feed`)** with crosshair, waypoint box, dwell/overtime overlay, and telemetry.
+- **Live 2D Hover Radar & Yaw Compass**: Canvas visualization showing real-time `(x_err, y_err)` dot + fading trail inside the `±40 px` green target box, rotating yaw heading arrow, live **`Hover Both ≤40 px %`**, avg pixel error, sample count, and **Reset Stats**.
+- **Visual Route Progress Strip**: Live pill chain (`ID0 · WAIT → ID1 · 100cm → ID2 · PHOTO`) highlighting the active step green (or amber during `OVERTIME` / `SEARCH`).
+- **Mission Presets (`/api/presets`)**: Save, load, and delete step-indexed routes in `mission_presets.json` with one click (`GET/POST /api/presets`, `DELETE /api/presets/<name>`).
 - **Live Tuning (`/api/tuning`)** for PID gains, deadzones, trims, and axis toggles without resetting hover.
 - **Disconnect Detection & Safe Reconnect**: After 3 consecutive socket errors (~`3 s`), marks `pluto.connected = False`, clears airborne/hover flags, and keeps background loops alive so **Connect Drone** reconnects cleanly.
 - **Arm/Takeoff Guards**: Blocks `takeoff`, `land`, and manual nudge commands whenever disconnected (`HTTP 400`).
@@ -85,8 +89,10 @@ Routes are stored as an ordered list (`WAYPOINT_STEPS`), allowing **repeated tag
 |---|---|
 | [`land_aruco_hover/`](land_aruco_hover/) | Active flight controller, web dashboard, PID, vision, telemetry, and `10 cm` marker research scripts (`card_id.py`, `tiny_wp_nav.py`, `record_raw.py`). |
 | [`firmware_ws28py/`](firmware_ws28py/) | Custom `ws28py` firmware (`PlutoPilot.cpp`, compiled `.hex`, laser docs). Upstream `ws28py_source/` is excluded via `.gitignore`. |
+| [`indoor_nav_v1_checkpoint/`](indoor_nav_v1_checkpoint/) | Preserved checkpoint of the step-indexed navigation + hover-only yaw lock (`rcAUX1 = 1900`) + disconnect/reconnect safety build before dashboard upgrades. |
 | [`best_aruco_hover/`](best_aruco_hover/) | Preserved single-tag hover checkpoint (**96.0%** both axes within `±40 px`). |
 | [`aruco_15cm_loop_checkpoint/`](aruco_15cm_loop_checkpoint/) | Preserved 15 cm `0 → 1 → 2` loop + overtime checkpoint. |
+| [`Pluto_ArUco_Autonomous_Drone_Report.pdf`](Pluto_ArUco_Autonomous_Drone_Report.pdf) | Full engineering report with challenges, telemetry charts, flight comparisons, and final architecture. |
 | [`final_pipeline/`](final_pipeline/) | Earlier reference pipeline snapshot. |
 
 ---

@@ -6,6 +6,8 @@ and REST APIs backed by the split hover modules.
 
 import argparse
 import atexit
+import json
+import os
 import signal
 import sys
 import threading
@@ -370,6 +372,58 @@ def api_waypoints():
         return jsonify({"ok": True, "waypoint": telemetry.get_telemetry_snapshot(_pluto)["waypoint"]})
     except Exception as exc:
         return jsonify({"ok": False, "error": str(exc)}), 400
+
+
+_PRESETS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mission_presets.json")
+
+
+def _load_presets():
+    if os.path.exists(_PRESETS_PATH):
+        try:
+            with open(_PRESETS_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
+    return {}
+
+
+def _save_presets(presets):
+    with open(_PRESETS_PATH, "w", encoding="utf-8") as f:
+        json.dump(presets, f, indent=2)
+
+
+@app.route("/api/presets", methods=["GET", "POST"])
+def api_presets():
+    if request.method == "GET":
+        return jsonify({"ok": True, "presets": _load_presets()})
+    data = request.get_json(silent=True) or {}
+    name = str(data.get("name", "")).strip()[:40]
+    items = data.get("items")
+    if not name:
+        return jsonify({"ok": False, "error": "Preset name is required"}), 400
+    if not isinstance(items, list) or not items:
+        return jsonify({"ok": False, "error": "Route items must be a non-empty list"}), 400
+    presets = _load_presets()
+    presets[name] = {
+        "enabled": bool(data.get("enabled", True)),
+        "max_loops": max(0, int(data.get("max_loops", 0) or 0)),
+        "items": items,
+    }
+    _save_presets(presets)
+    logger.log_event("WP", f"Saved mission preset '{name}' ({len(items)} steps)")
+    return jsonify({"ok": True, "presets": presets})
+
+
+@app.route("/api/presets/<path:name>", methods=["DELETE"])
+def api_delete_preset(name):
+    presets = _load_presets()
+    if name not in presets:
+        return jsonify({"ok": False, "error": "Preset not found"}), 404
+    del presets[name]
+    _save_presets(presets)
+    logger.log_event("WP", f"Deleted mission preset '{name}'")
+    return jsonify({"ok": True, "presets": presets})
 
 
 def main():
