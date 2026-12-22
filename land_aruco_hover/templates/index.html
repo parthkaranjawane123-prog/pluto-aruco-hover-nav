@@ -414,6 +414,14 @@
       if (!box) return;
       box.innerHTML = '';
       wpItems.forEach((item, i) => {
+        const act = item.dir || 'forward';
+        const needsVal = ['forward', 'backward', 'left', 'right', 'set_height', 'yaw_custom'].includes(act);
+        const unitLabel = act === 'yaw_custom' ? 'deg' : (needsVal ? 'cm' : '—');
+        const valTitle = act === 'set_height'
+          ? 'Target altitude in cm (20-180)'
+          : (act === 'yaw_custom' ? 'Target yaw offset in deg (-180 to 180)' : 'Signed step distance in cm (+ normal, - reverse)');
+        const minAttr = act === 'set_height' ? 'min="20" max="180"' : (act === 'yaw_custom' ? 'min="-180" max="180"' : '');
+        const stepVal = (act === 'set_height' || act === 'yaw_custom') ? '5' : '10';
         const row = document.createElement('div');
         row.style.cssText = 'display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);padding:5px 8px;border-radius:6px;';
         row.innerHTML = `
@@ -423,17 +431,31 @@
                  onchange="updateWaypointSec(${i}, this.value)"
                  style="width:50px;padding:4px 5px;" title="Hover time (seconds)" />
           <span style="font-size:11px;color:#94a3b8;">s</span>
-          <select onchange="updateWaypointDir(${i}, this.value)" style="padding:4px 4px;font-size:12px;" title="Next direction if tag not in FOV">
-            <option value="wait" ${(item.dir || 'forward') === 'wait' ? 'selected' : ''}>Wait</option>
-            <option value="forward" ${(item.dir || 'forward') === 'forward' ? 'selected' : ''}>Pitch Fwd</option>
-            <option value="backward" ${item.dir === 'backward' ? 'selected' : ''}>Pitch Back</option>
-            <option value="left" ${item.dir === 'left' ? 'selected' : ''}>Roll Left</option>
-            <option value="right" ${item.dir === 'right' ? 'selected' : ''}>Roll Right</option>
+          <select onchange="updateWaypointDir(${i}, this.value)" style="padding:4px 4px;font-size:12px;" title="Action at this tag">
+            <optgroup label="Move / Wait">
+              <option value="wait" ${act === 'wait' ? 'selected' : ''}>Wait</option>
+              <option value="forward" ${act === 'forward' ? 'selected' : ''}>Pitch Fwd</option>
+              <option value="backward" ${act === 'backward' ? 'selected' : ''}>Pitch Back</option>
+              <option value="left" ${act === 'left' ? 'selected' : ''}>Roll Left</option>
+              <option value="right" ${act === 'right' ? 'selected' : ''}>Roll Right</option>
+            </optgroup>
+            <optgroup label="Tag Action">
+              <option value="land" ${act === 'land' ? 'selected' : ''}>Land</option>
+              <option value="photo" ${act === 'photo' ? 'selected' : ''}>Take Photo</option>
+              <option value="set_height" ${act === 'set_height' ? 'selected' : ''}>Set Height</option>
+            </optgroup>
+            <optgroup label="Yaw Align">
+              <option value="yaw_left" ${act === 'yaw_left' ? 'selected' : ''}>Yaw Left (-90°)</option>
+              <option value="yaw_right" ${act === 'yaw_right' ? 'selected' : ''}>Yaw Right (+90°)</option>
+              <option value="yaw_180" ${act === 'yaw_180' ? 'selected' : ''}>Yaw 180°</option>
+              <option value="yaw_custom" ${act === 'yaw_custom' ? 'selected' : ''}>Yaw Custom</option>
+            </optgroup>
           </select>
-          <input type="number" step="10" value="${item.dist_cm ?? 100}"
+          <input type="number" ${minAttr} step="${stepVal}" value="${item.dist_cm ?? 100}"
                  onchange="updateWaypointDist(${i}, this.value)"
-                 style="width:60px;padding:4px 5px;margin-right:auto;" title="Signed step distance in cm (+ normal, - reverse)" />
-          <span style="font-size:11px;color:#94a3b8;">cm</span>
+                 ${needsVal ? '' : 'disabled'}
+                 style="width:60px;padding:4px 5px;margin-right:auto;${needsVal ? '' : 'opacity:0.4;'}" title="${valTitle}" />
+          <span style="font-size:11px;color:#94a3b8;min-width:22px;">${unitLabel}</span>
           <button onclick="moveWaypoint(${i}, -1)" ${i === 0 ? 'disabled' : ''} style="padding:3px 6px;" title="Move up">&#9650;</button>
           <button onclick="moveWaypoint(${i}, 1)" ${i === wpItems.length - 1 ? 'disabled' : ''} style="padding:3px 6px;" title="Move down">&#9660;</button>
           <button class="danger" onclick="removeWaypoint(${i})" ${wpItems.length <= 1 ? 'disabled' : ''} style="padding:3px 6px;" title="Remove">&#10005;</button>
@@ -459,7 +481,6 @@
       const id = parseInt(idEl.value, 10);
       const sec = Math.max(1, parseFloat(secEl.value || '15'));
       if (isNaN(id) || id < 0 || id > 49) return alert('Enter a valid 4x4 Tag ID (0 to 49).');
-      if (wpItems.some(x => x.id === id)) return alert(`Tag ID ${id} is already in the list.`);
       wpItems.push({ id, sec, dir: 'forward', dist_cm: 100 });
       idEl.value = '';
       renderWaypoints();
@@ -468,11 +489,25 @@
 
     function updateWaypointDir(idx, val) {
       wpItems[idx].dir = val;
+      if (val === 'set_height' && (wpItems[idx].dist_cm == null || wpItems[idx].dist_cm < 20 || wpItems[idx].dist_cm > 180)) {
+        wpItems[idx].dist_cm = 120;
+      } else if (val === 'yaw_custom' && (wpItems[idx].dist_cm == null || Math.abs(wpItems[idx].dist_cm) > 180)) {
+        wpItems[idx].dist_cm = 0;
+      }
+      renderWaypoints();
       saveWaypoints();
     }
 
     function updateWaypointDist(idx, val) {
-      wpItems[idx].dist_cm = parseFloat(val || '100');
+      let v = parseFloat(val || '100');
+      const act = wpItems[idx].dir || 'forward';
+      if (act === 'set_height') {
+        v = Math.max(20, Math.min(180, isNaN(v) ? 120 : v));
+      } else if (act === 'yaw_custom') {
+        v = Math.max(-180, Math.min(180, isNaN(v) ? 0 : v));
+      }
+      wpItems[idx].dist_cm = v;
+      renderWaypoints();
       saveWaypoints();
     }
 

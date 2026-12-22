@@ -31,6 +31,11 @@ def telemetry_loop(pluto):
     consecutive_failures = 0
     tof_stale_triggered = False
     while not state.stop_event.is_set():
+        if not getattr(pluto, "connected", False):
+            consecutive_failures = 0
+            tof_stale_triggered = False
+            time.sleep(0.5)
+            continue
         try:
             rx_lock = getattr(pluto, "_rx_lock", None)
             if rx_lock is not None:
@@ -63,11 +68,20 @@ def telemetry_loop(pluto):
             log_event("TELEM", f"baro={altitude}cm tof={tof_str} laser={laser_str} target={get_target_altitude()}cm connected={getattr(pluto, 'connected', False)}")
         except (ConnectionResetError, ConnectionAbortedError, BrokenPipeError, OSError) as exc:
             consecutive_failures += 1
-            log_event("WARN", f"Wi-Fi glitch #{consecutive_failures}/20 ({type(exc).__name__})")
-            if consecutive_failures >= 20:
-                log_event("FATAL", "Lost connection to drone after 20 Wi-Fi retries")
-                state.stop_event.set()
-                break
+            log_event("WARN", f"Wi-Fi glitch #{consecutive_failures}/3 ({type(exc).__name__})")
+            if consecutive_failures >= 3:
+                log_event("WARN", "Connection lost -- marked DISCONNECTED (ready to reconnect)")
+                pluto.connected = False
+                try:
+                    pluto.disconnect()
+                except Exception:
+                    pass
+                with state.airborne_lock:
+                    state.airborne_state["airborne"] = False
+                    state.landing_state["landing"] = False
+                with state.hover_lock:
+                    state.hover_state["active"] = False
+                consecutive_failures = 0
             time.sleep(1.0)
             continue
         except Exception as exc:
@@ -103,21 +117,16 @@ def get_telemetry_snapshot(pluto=None):
         wp_sdir = state.waypoint_state["search_dir"]
         wp_sstart = state.waypoint_state["search_start_t"]
         wp_loops = state.waypoint_state["loops_done"]
-    wp_ids = list(config.WAYPOINT_IDS)
-    cur_id = wp_ids[wp_idx % len(wp_ids)] if (config.WAYPOINT_LOOP_ENABLED and wp_ids) else None
-    cur_hold = float(config.WAYPOINT_HOLD_SECS.get(cur_id, config.WAYPOINT_HOLD_SEC)) if cur_id is not None else config.WAYPOINT_HOLD_SEC
+    wp_steps = list(config.WAYPOINT_STEPS)
+    cur_step = wp_steps[wp_idx % len(wp_steps)] if (config.WAYPOINT_LOOP_ENABLED and wp_steps) else None
+    cur_id = cur_step["id"] if cur_step is not None else None
+    cur_hold = float(cur_step["sec"]) if cur_step is not None else config.WAYPOINT_HOLD_SEC
     snap["waypoint"] = {
         "enabled": config.WAYPOINT_LOOP_ENABLED,
-        "items": [
-            {
-                "id": mid,
-                "sec": float(config.WAYPOINT_HOLD_SECS.get(mid, config.WAYPOINT_HOLD_SEC)),
-                "dir": config.WAYPOINT_NEXT_DIRS.get(mid, "forward"),
-                "dist_cm": float(config.WAYPOINT_STEP_DIST_CM.get(mid, 100.0)),
-            }
-            for mid in wp_ids
-        ],
+        "items": [dict(s) for s in wp_steps],
         "current_id": cur_id,
+        "current_step": (wp_idx % len(wp_steps)) + 1 if wp_steps else 0,
+        "total_steps": len(wp_steps),
         "dwell_sec": wp_dwell,
         "hold_sec": cur_hold,
         "overtime": wp_overtime,

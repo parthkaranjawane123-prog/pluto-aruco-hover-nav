@@ -213,6 +213,10 @@ def api_connect():
         _start_video_if_needed(source=source, usb_device=usb_device)
         pluto = _ensure_pluto()
         if not getattr(pluto, "connected", False):
+            try:
+                pluto.disconnect()
+            except Exception:
+                pass
             if source == "pluto":
                 pluto.cam()
             pluto.connect()
@@ -224,6 +228,7 @@ def api_connect():
                 pluto.rcRoll = config.RC_NEUTRAL + config.ROLL_TRIM
                 pluto.rcYaw = config.RC_NEUTRAL + config.YAW_TRIM
                 pluto.rcThrottle = config.RC_NEUTRAL
+                pluto.rcAUX1 = 1900  # Outside MAG (900-1300) & HEADFREE (1300-1700) so rcYaw works normally
             logger.log_event("WEB", f"Connected to Pluto (source={source})")
         return jsonify({"ok": True})
     except Exception as exc:
@@ -252,9 +257,17 @@ def api_command():
     pluto = _ensure_pluto()
 
     if cmd == "takeoff":
+        if not getattr(pluto, "connected", False):
+            logger.log_event("WARN", "Ignored takeoff/arm -- drone is DISCONNECTED")
+            return jsonify({"ok": False, "error": "Drone is disconnected — connect first"}), 400
         ok = commands.trigger_auto_takeoff()
         return jsonify({"ok": True, "triggered": ok})
     elif cmd == "land":
+        if not getattr(pluto, "connected", False):
+            with state.airborne_lock:
+                state.airborne_state["airborne"] = False
+                state.landing_state["landing"] = False
+            return jsonify({"ok": False, "error": "Drone is disconnected"}), 400
         commands.trigger_auto_land()
         return jsonify({"ok": True})
     elif cmd == "disarm":
@@ -276,6 +289,8 @@ def api_command():
             return jsonify({"ok": True})
         return jsonify({"ok": False, "error": "No frame available"}), 400
     elif cmd in ("forward", "backward", "left", "right", "left_yaw", "right_yaw"):
+        if not getattr(pluto, "connected", False):
+            return jsonify({"ok": False, "error": "Drone is disconnected"}), 400
         commands.pulse_command(cmd)
         return jsonify({"ok": True})
     elif cmd == "yaw_trim_reset":
@@ -315,21 +330,22 @@ def api_waypoints():
     if not isinstance(items, list):
         return jsonify({"ok": False, "error": "items must be a list"}), 400
     try:
-        old_ids = list(config.WAYPOINT_IDS)
+        old_steps = list(config.WAYPOINT_STEPS)
         with state.waypoint_lock:
-            old_cur_id = old_ids[state.waypoint_state["idx"] % len(old_ids)] if old_ids else None
+            old_idx = state.waypoint_state["idx"] % len(old_steps) if old_steps else 0
+            old_cur_id = old_steps[old_idx]["id"] if old_steps else None
         config.set_waypoint_config(items, enabled=enabled, max_loops=max_loops)
         for mid in config.WAYPOINT_IDS:
             state._tag_was_seen.setdefault(mid, False)
         with state.waypoint_lock:
-            if old_cur_id is not None and old_cur_id in config.WAYPOINT_IDS:
+            new_steps = config.WAYPOINT_STEPS
+            if old_cur_id is not None and old_idx < len(new_steps) and new_steps[old_idx]["id"] == old_cur_id:
+                new_idx = old_idx
+                kept_note = f"kept step #{new_idx + 1} (ID{old_cur_id})"
+            elif old_cur_id is not None and old_cur_id in config.WAYPOINT_IDS:
                 new_idx = config.WAYPOINT_IDS.index(old_cur_id)
                 state.waypoint_state["idx"] = new_idx
-                if state.waypoint_state["waiting_id"] is not None and state.waypoint_state["waiting_id"] not in config.WAYPOINT_IDS:
-                    state.waypoint_state["waiting_id"] = config.WAYPOINT_IDS[(new_idx + 1) % len(config.WAYPOINT_IDS)]
-                    state.waypoint_state["search_dir"] = None
-                    state.waypoint_state["search_start_t"] = 0.0
-                kept_note = f"kept ID{old_cur_id}"
+                kept_note = f"kept ID{old_cur_id} (step #{new_idx + 1})"
             else:
                 state.waypoint_state["idx"] = 0
                 state.waypoint_state["dwell_sec"] = 0.0
@@ -340,9 +356,14 @@ def api_waypoints():
                 state.waypoint_state["search_start_t"] = 0.0
                 state.waypoint_state["loops_done"] = 0
                 kept_note = "reset to start"
+            if state.waypoint_state["waiting_id"] is not None and state.waypoint_state["waiting_id"] not in config.WAYPOINT_IDS:
+                cur_i = state.waypoint_state["idx"] % len(new_steps)
+                state.waypoint_state["waiting_id"] = new_steps[(cur_i + 1) % len(new_steps)]["id"]
+                state.waypoint_state["search_dir"] = None
+                state.waypoint_state["search_start_t"] = 0.0
         route_str = " -> ".join(
-            f"ID{m}({config.WAYPOINT_HOLD_SECS.get(m, config.WAYPOINT_HOLD_SEC):.0f}s,{config.WAYPOINT_NEXT_DIRS.get(m, 'wait')})"
-            for m in config.WAYPOINT_IDS
+            f"ID{s['id']}({s['sec']:.0f}s,{s['dir']})"
+            for s in config.WAYPOINT_STEPS
         )
         loop_lbl = "inf" if config.WAYPOINT_MAX_LOOPS == 0 else str(config.WAYPOINT_MAX_LOOPS)
         logger.log_event("WP", f"Updated 4x4 route from Web UI ({kept_note}, enabled={config.WAYPOINT_LOOP_ENABLED}, loops={loop_lbl}): {route_str}")

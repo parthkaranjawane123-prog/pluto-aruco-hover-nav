@@ -36,6 +36,11 @@ AUTO_ACTIONS_ENABLED = True
 WAYPOINT_LOOP_ENABLED = True
 WAYPOINT_IDS = [0, 1, 2]
 WAYPOINT_HOLD_SEC = 5.0
+WAYPOINT_STEPS = [
+    {"id": 0, "sec": 5.0, "dir": "forward", "dist_cm": 100.0},
+    {"id": 1, "sec": 5.0, "dir": "forward", "dist_cm": 100.0},
+    {"id": 2, "sec": 5.0, "dir": "forward", "dist_cm": 100.0},
+]
 WAYPOINT_HOLD_SECS = {0: 5.0, 1: 5.0, 2: 5.0}
 WAYPOINT_NEXT_DIRS = {0: "forward", 1: "forward", 2: "forward"}  # "wait", "forward", "backward", "left", "right"
 WAYPOINT_STEP_DIST_CM = {0: 100.0, 1: 100.0, 2: 100.0}  # signed cm (+ forward/right, - reverse)
@@ -91,12 +96,12 @@ HOVER_PITCH_MAX_ADJUST = 42
 INTEGRAL_PITCH_MAX = 800.0
 
 YAW_HOLD_ENABLED = True
-KP_YAW = 0.90
+KP_YAW = 1.30
 KD_YAW = 0.22
-YAW_DEADZONE_DEG = 5.0
+YAW_DEADZONE_DEG = 8.0
 YAW_DERIV_FILTER = 0.40
 HOVER_YAW_MAX_ADJUST = 60
-YAW_ALIGN_BOX_PX = 80.0
+YAW_ALIGN_BOX_PX = 110.0
 YAW_180_LATCH_ENTER_DEG = 150.0
 YAW_180_LATCH_EXIT_DEG = 120.0
 
@@ -123,7 +128,7 @@ AB_BETA = 0.14
 LATENCY_LEAD_SEC = 0.08
 BRAKE_DEADZONE_VEL_PXS = 135.0
 BRAKE_ZONE_PX = 75.0
-BRAKE_VEL_THRESH = 95.0
+BRAKE_VEL_THRESH = 80.0
 BRAKE_KD_MULT = 1.4
 SOFT_DEADZONE_P_FRAC = 0.25
 BATT_SCALE_ENABLED = False
@@ -173,9 +178,14 @@ def apply_tuning_config(cfg):
 
 
 def set_waypoint_config(items, enabled=True, max_loops=None):
-    """Update 4x4 waypoint sequence, per-tag hold seconds, search direction/distance, max loops, and MARKER_ACTIONS."""
-    global WAYPOINT_LOOP_ENABLED, WAYPOINT_IDS, WAYPOINT_HOLD_SECS, WAYPOINT_NEXT_DIRS, WAYPOINT_STEP_DIST_CM, WAYPOINT_MAX_LOOPS, MARKER_ACTIONS
-    valid_dirs = ("wait", "forward", "backward", "left", "right")
+    """Update step-indexed 4x4 waypoint route (duplicate tag IDs allowed), max loops, and MARKER_ACTIONS."""
+    global WAYPOINT_LOOP_ENABLED, WAYPOINT_STEPS, WAYPOINT_IDS, WAYPOINT_HOLD_SECS, WAYPOINT_NEXT_DIRS, WAYPOINT_STEP_DIST_CM, WAYPOINT_MAX_LOOPS, MARKER_ACTIONS
+    valid_dirs = (
+        "wait", "forward", "backward", "left", "right",
+        "land", "photo", "set_height",
+        "yaw_left", "yaw_right", "yaw_180", "yaw_custom",
+    )
+    clean_steps = []
     clean_ids = []
     clean_secs = {}
     clean_dirs = {}
@@ -187,18 +197,20 @@ def set_waypoint_config(items, enabled=True, max_loops=None):
         if d not in valid_dirs:
             d = "wait"
         dist_cm = float(item.get("dist_cm", 100.0))
-        if 0 <= mid <= 49 and mid not in clean_secs:
+        if 0 <= mid <= 49:
+            clean_steps.append({"id": mid, "sec": sec, "dir": d, "dist_cm": dist_cm})
             clean_ids.append(mid)
             clean_secs[mid] = sec
             clean_dirs[mid] = d
             clean_dists[mid] = dist_cm
-    if not clean_ids:
+    if not clean_steps:
         raise ValueError("At least one valid 4x4 tag (ID 0-49) is required")
+    WAYPOINT_STEPS = clean_steps
     WAYPOINT_IDS = clean_ids
     WAYPOINT_HOLD_SECS = clean_secs
     WAYPOINT_NEXT_DIRS = clean_dirs
     WAYPOINT_STEP_DIST_CM = clean_dists
-    MARKER_ACTIONS = {mid: "auto_hold" for mid in clean_ids}
+    MARKER_ACTIONS = {mid: "auto_hold" for mid in set(clean_ids)}
     WAYPOINT_LOOP_ENABLED = bool(enabled)
     if max_loops is not None:
         WAYPOINT_MAX_LOOPS = max(0, int(max_loops))

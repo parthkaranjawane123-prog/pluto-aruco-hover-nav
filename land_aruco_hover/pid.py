@@ -173,9 +173,9 @@ def pause_yaw_hold(pluto, marker_corners=None):
     return _marker_yaw_deg(marker_corners) if marker_corners is not None else 0.0
 
 
-def run_yaw_hold(pluto, marker_corners):
+def run_yaw_hold(pluto, marker_corners, target_yaw_deg=0.0):
     global _yaw_turn_dir
-    angle_deg = _marker_yaw_deg(marker_corners)
+    angle_deg = _wrap_angle_deg(_marker_yaw_deg(marker_corners) - target_yaw_deg)
 
     now_t = time.time()
     dt = max(1e-3, now_t - _prev_time["yaw"])

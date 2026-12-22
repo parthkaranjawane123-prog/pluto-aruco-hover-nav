@@ -12,7 +12,7 @@ import numpy as np
 import config
 import pid
 import state
-from commands import capture_photo, set_rc_axis, trigger_auto_land, trigger_auto_takeoff
+from commands import capture_photo, set_rc_axis, set_target_altitude, trigger_auto_land, trigger_auto_takeoff
 from logger import _video_writer_loop, log_event
 
 
@@ -40,13 +40,15 @@ def create_aruco_detector():
 def detect_and_annotate(frame, detector, pluto):
     target_wp_id = None
     next_wp_id = None
+    cur_wp_step = None
     need_next_for_overtime = False
-    if config.WAYPOINT_LOOP_ENABLED and config.WAYPOINT_IDS:
+    if config.WAYPOINT_LOOP_ENABLED and config.WAYPOINT_STEPS:
         with state.waypoint_lock:
-            n_wp = len(config.WAYPOINT_IDS)
+            n_wp = len(config.WAYPOINT_STEPS)
             idx_wp = state.waypoint_state["idx"] % n_wp
-            target_wp_id = config.WAYPOINT_IDS[idx_wp]
-            next_wp_id = config.WAYPOINT_IDS[(idx_wp + 1) % n_wp]
+            cur_wp_step = config.WAYPOINT_STEPS[idx_wp]
+            target_wp_id = cur_wp_step["id"]
+            next_wp_id = config.WAYPOINT_STEPS[(idx_wp + 1) % n_wp]["id"]
             need_next_for_overtime = state.waypoint_state["overtime"]
 
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
@@ -202,7 +204,18 @@ def detect_and_annotate(frame, detector, pluto):
 
                 yaw_hover_zone = (abs(raw_x_err) <= config.YAW_ALIGN_BOX_PX and abs(raw_y_err) <= config.YAW_ALIGN_BOX_PX)
                 if config.YAW_HOLD_ENABLED and yaw_hover_zone:
-                    ok_yaw, yaw_deg = pid.run_yaw_hold(pluto, hold_corners)
+                    cur_wp_act = cur_wp_step["dir"] if cur_wp_step is not None else "forward"
+                    if cur_wp_act == "yaw_left":
+                        target_yaw_deg = -90.0
+                    elif cur_wp_act == "yaw_right":
+                        target_yaw_deg = 90.0
+                    elif cur_wp_act == "yaw_180":
+                        target_yaw_deg = 180.0
+                    elif cur_wp_act == "yaw_custom":
+                        target_yaw_deg = float(cur_wp_step["dist_cm"]) if cur_wp_step is not None else 0.0
+                    else:
+                        target_yaw_deg = 0.0
+                    ok_yaw, yaw_deg = pid.run_yaw_hold(pluto, hold_corners, target_yaw_deg=target_yaw_deg)
                 elif config.YAW_HOLD_ENABLED:
                     yaw_deg = pid.pause_yaw_hold(pluto, hold_corners)
                     ok_yaw = True
@@ -232,13 +245,19 @@ def detect_and_annotate(frame, detector, pluto):
             if target_wp_id is not None and is_airborne and not is_landing:
                 now_wp = time.time()
                 in_box = (abs(raw_x_err) <= config.WAYPOINT_BOX_PX and abs(raw_y_err) <= config.WAYPOINT_BOX_PX)
-                hold_sec = float(config.WAYPOINT_HOLD_SECS.get(target_wp_id, config.WAYPOINT_HOLD_SEC))
+                hold_sec = float(cur_wp_step["sec"]) if cur_wp_step is not None else config.WAYPOINT_HOLD_SEC
                 switched_to = None
                 started_search = None
                 entered_overtime_wait = None
                 completed_all_loops = False
+                action_land = False
+                action_photo = False
+                action_height = None
                 with state.waypoint_lock:
-                    if in_box or state.waypoint_state["overtime"]:
+                    cur_wp_action = cur_wp_step["dir"] if cur_wp_step is not None else "forward"
+                    cur_wp_val = float(cur_wp_step["dist_cm"]) if cur_wp_step is not None else 100.0
+                    was_overtime = state.waypoint_state["overtime"]
+                    if in_box or was_overtime:
                         if state.waypoint_state["last_t"] > 0.0:
                             state.waypoint_state["dwell_sec"] += min(0.25, now_wp - state.waypoint_state["last_t"])
                         state.waypoint_state["last_t"] = now_wp
@@ -248,56 +267,78 @@ def detect_and_annotate(frame, detector, pluto):
                     is_ot = False
                     waiting_for = None
                     if dwell_now >= hold_sec:
-                        next_idx = (state.waypoint_state["idx"] + 1) % len(config.WAYPOINT_IDS)
-                        next_id = config.WAYPOINT_IDS[next_idx]
-                        if next_idx == 0:
-                            state.waypoint_state["loops_done"] += 1
-                            if config.WAYPOINT_MAX_LOOPS > 0 and state.waypoint_state["loops_done"] >= config.WAYPOINT_MAX_LOOPS:
-                                state.waypoint_state["dwell_sec"] = 0.0
-                                state.waypoint_state["last_t"] = 0.0
-                                state.waypoint_state["overtime"] = False
-                                state.waypoint_state["waiting_id"] = None
-                                state.waypoint_state["search_dir"] = None
-                                state.waypoint_state["search_start_t"] = 0.0
-                                completed_all_loops = True
-                        if not completed_all_loops:
-                            if next_id == target_wp_id or next_id in detected_ids:
-                                state.waypoint_state["idx"] = next_idx
-                                state.waypoint_state["dwell_sec"] = 0.0
-                                state.waypoint_state["last_t"] = 0.0
-                                state.waypoint_state["overtime"] = False
-                                state.waypoint_state["waiting_id"] = None
-                                state.waypoint_state["search_dir"] = None
-                                state.waypoint_state["search_start_t"] = 0.0
-                                switched_to = next_id
-                            else:
-                                step_dir = config.WAYPOINT_NEXT_DIRS.get(target_wp_id, "forward")
-                                dist_cm = float(config.WAYPOINT_STEP_DIST_CM.get(target_wp_id, 100.0))
-                                if dist_cm < 0.0:
-                                    flip = {"forward": "backward", "backward": "forward", "left": "right", "right": "left"}
-                                    step_dir = flip.get(step_dir, step_dir)
-                                if step_dir in ("forward", "backward", "left", "right") and abs(dist_cm) > 0.0:
+                        if cur_wp_action == "land":
+                            state.waypoint_state["dwell_sec"] = 0.0
+                            state.waypoint_state["last_t"] = 0.0
+                            state.waypoint_state["overtime"] = False
+                            state.waypoint_state["waiting_id"] = None
+                            state.waypoint_state["search_dir"] = None
+                            state.waypoint_state["search_start_t"] = 0.0
+                            action_land = True
+                        else:
+                            if not was_overtime and cur_wp_action == "photo":
+                                action_photo = True
+                            elif not was_overtime and cur_wp_action == "set_height":
+                                action_height = max(config.MIN_TARGET_ALTITUDE_CM, min(config.MAX_TARGET_ALTITUDE_CM, cur_wp_val))
+                            next_idx = (state.waypoint_state["idx"] + 1) % len(config.WAYPOINT_STEPS)
+                            next_id = config.WAYPOINT_STEPS[next_idx]["id"]
+                            if next_idx == 0:
+                                state.waypoint_state["loops_done"] += 1
+                                if config.WAYPOINT_MAX_LOOPS > 0 and state.waypoint_state["loops_done"] >= config.WAYPOINT_MAX_LOOPS:
+                                    state.waypoint_state["dwell_sec"] = 0.0
+                                    state.waypoint_state["last_t"] = 0.0
+                                    state.waypoint_state["overtime"] = False
+                                    state.waypoint_state["waiting_id"] = None
+                                    state.waypoint_state["search_dir"] = None
+                                    state.waypoint_state["search_start_t"] = 0.0
+                                    completed_all_loops = True
+                            if not completed_all_loops:
+                                if next_id == target_wp_id or next_id in detected_ids:
                                     state.waypoint_state["idx"] = next_idx
                                     state.waypoint_state["dwell_sec"] = 0.0
                                     state.waypoint_state["last_t"] = 0.0
                                     state.waypoint_state["overtime"] = False
-                                    state.waypoint_state["waiting_id"] = next_id
-                                    state.waypoint_state["search_dir"] = step_dir
-                                    state.waypoint_state["search_start_t"] = now_wp
-                                    state.waypoint_state["search_timeout_sec"] = max(1.0, abs(dist_cm) / 100.0 * config.NAV_SEC_PER_100CM)
-                                    started_search = (step_dir, next_id, state.waypoint_state["search_timeout_sec"])
+                                    state.waypoint_state["waiting_id"] = None
+                                    state.waypoint_state["search_dir"] = None
+                                    state.waypoint_state["search_start_t"] = 0.0
+                                    switched_to = next_id
                                 else:
-                                    if not state.waypoint_state["overtime"]:
-                                        entered_overtime_wait = next_id
-                                    state.waypoint_state["overtime"] = True
-                                    state.waypoint_state["waiting_id"] = next_id
-                                    is_ot = True
-                                    waiting_for = next_id
+                                    step_dir = cur_wp_action
+                                    dist_cm = cur_wp_val
+                                    if dist_cm < 0.0:
+                                        flip = {"forward": "backward", "backward": "forward", "left": "right", "right": "left"}
+                                        step_dir = flip.get(step_dir, step_dir)
+                                    if step_dir in ("forward", "backward", "left", "right") and abs(dist_cm) > 0.0:
+                                        state.waypoint_state["idx"] = next_idx
+                                        state.waypoint_state["dwell_sec"] = 0.0
+                                        state.waypoint_state["last_t"] = 0.0
+                                        state.waypoint_state["overtime"] = False
+                                        state.waypoint_state["waiting_id"] = next_id
+                                        state.waypoint_state["search_dir"] = step_dir
+                                        state.waypoint_state["search_start_t"] = now_wp
+                                        state.waypoint_state["search_timeout_sec"] = max(1.0, abs(dist_cm) / 100.0 * config.NAV_SEC_PER_100CM)
+                                        started_search = (step_dir, next_id, state.waypoint_state["search_timeout_sec"])
+                                    else:
+                                        if not state.waypoint_state["overtime"]:
+                                            entered_overtime_wait = next_id
+                                        state.waypoint_state["overtime"] = True
+                                        state.waypoint_state["waiting_id"] = next_id
+                                        is_ot = True
+                                        waiting_for = next_id
                     loops_now = state.waypoint_state["loops_done"]
                 loop_tag = f" [L{loops_now}/{config.WAYPOINT_MAX_LOOPS}]" if config.WAYPOINT_MAX_LOOPS > 0 else (f" [L{loops_now}]" if loops_now > 0 else "")
                 if completed_all_loops:
                     log_event("WP", f"Completed {loops_now}/{config.WAYPOINT_MAX_LOOPS} loop(s) -- triggering auto land!")
                     trigger_auto_land()
+                elif action_land:
+                    log_event("WP", f"ID {target_wp_id} held {hold_sec:.0f}s -- action LAND")
+                    trigger_auto_land()
+                elif action_photo:
+                    capture_photo(clean_frame)
+                    log_event("WP", f"ID {target_wp_id} held {hold_sec:.0f}s -- action PHOTO")
+                elif action_height is not None:
+                    set_target_altitude(pluto, action_height)
+                    log_event("WP", f"ID {target_wp_id} held {hold_sec:.0f}s -- action SET_HEIGHT {action_height:.0f}cm")
                 elif is_ot:
                     ot_sec = max(0.0, dwell_now - hold_sec)
                     cv2.putText(frame, f"WP ID {target_wp_id}: OVERTIME +{ot_sec:.1f}s (wait ID {waiting_for}){loop_tag}", (10, 26),

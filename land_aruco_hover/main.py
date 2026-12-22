@@ -73,6 +73,7 @@ def main():
         pluto.rcRoll = config.RC_NEUTRAL + config.ROLL_TRIM
         pluto.rcYaw = config.RC_NEUTRAL + config.YAW_TRIM
         pluto.rcThrottle = config.RC_NEUTRAL
+        pluto.rcAUX1 = 1900  # Outside MAG (900-1300) & HEADFREE (1300-1700) so rcYaw works normally
 
     if config.VIDEO_SOURCE == "pluto":
         cam = camera.LWDrone()
